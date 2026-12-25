@@ -41,6 +41,17 @@
     x.fillStyle = gr; x.fillRect(0, 0, s, s); return c;
   }
   const GLOWS = [makeGlow(255, 46, 64), makeGlow(224, 22, 48), makeGlow(160, 16, 40), makeGlow(255, 200, 204)];
+  function makeOrb(r, g, b) {
+    const s = 48, c = document.createElement('canvas'); c.width = c.height = s;
+    const x = c.getContext('2d'), cx0 = s * .43, cy0 = s * .4, rad = s * .5;
+    const gr = x.createRadialGradient(cx0, cy0, 0, s / 2, s / 2, rad);
+    gr.addColorStop(0, 'rgba(255,255,255,.98)');
+    gr.addColorStop(.16, `rgba(${r},${g},${b},.94)`);
+    gr.addColorStop(.46, `rgba(${r},${g},${b},.34)`);
+    gr.addColorStop(1, `rgba(${r},${g},${b},0)`);
+    x.fillStyle = gr; x.fillRect(0, 0, s, s); return c;
+  }
+  const ORBS = [makeOrb(255, 78, 96), makeOrb(255, 46, 68), makeOrb(255, 196, 204), makeOrb(188, 20, 44)];
   function dot(x, y, r, a, ci) {
     if (a <= .004 || r <= .2) return;
     ctx.globalAlpha = clamp(a, 0, 1);
@@ -83,7 +94,7 @@
     soundHintEl.classList.add('on');
   }
 
-  function typeWhisper(text, ms = 18) {
+  function typeWhisper(text, ms = 30) {
     return new Promise((res) => {
       whisperEl.textContent = ''; whisperEl.classList.add('on');
       const a = Array.from(text); let i = 0;
@@ -95,18 +106,24 @@
   }
   async function say(text, hold = 1800) {
     await typeWhisper(text);
-    await wait(hold);
+    await wait(Math.round(hold * 1.45));
     whisperEl.classList.remove('on');
-    await wait(360);
+    await wait(420);
   }
   function hideWhisper() { whisperEl.classList.remove('on'); }
 
   function makeBg() {
-    const n = Math.min(W, H) < 560 ? 42 : 74;
-    bgStars = Array.from({ length: n }, () => ({
-      x: Math.random(), y: Math.random(), r: rand(.5, 1.6), a: rand(.12, .45),
-      ph: rand(0, TAU), sp: rand(.5, 1.7), glyph: Math.random() < .08, ch: rch()
-    }));
+    const n = Math.min(W, H) < 560 ? 46 : 86;
+    bgStars = Array.from({ length: n }, () => {
+      const z = rand(.32, 1);
+      return {
+        x: Math.random(), y: Math.random(), z,
+        r: rand(.75, 2.2) * (.6 + z * .75),
+        a: rand(.2, .58) * (.55 + z * .5),
+        ph: rand(0, TAU), sp: rand(.5, 1.7),
+        glyph: Math.random() < .07, ch: rch(), ci: (Math.random() * 4) | 0
+      };
+    });
   }
   function drawBg(now) {
     const g = ctx.createRadialGradient(CX, CY, 0, CX, CY, Math.max(W, H) * .62);
@@ -114,10 +131,15 @@
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     ctx.globalCompositeOperation = 'lighter';
     for (const s of bgStars) {
-      const a = s.a * (.55 + .45 * Math.sin(now * s.sp + s.ph));
-      const x = s.x * W, y = s.y * H;
-      if (s.glyph) glyph(s.ch, x, y, 8, a * .5, 2);
-      else { ctx.globalAlpha = a; ctx.fillStyle = '#ff6a76'; ctx.beginPath(); ctx.arc(x, y, s.r, 0, TAU); ctx.fill(); }
+      const a = s.a * (.58 + .42 * Math.sin(now * s.sp + s.ph));
+      const x = s.x * W + Math.sin(now * .17 + s.ph) * 2.2 * s.z;
+      const y = s.y * H + Math.cos(now * .14 + s.ph) * 1.8 * s.z;
+      if (s.glyph) glyph(s.ch, x, y, 8 + s.z * 2, a * .55, 2);
+      else {
+        const sz = s.r * 7.4;
+        ctx.globalAlpha = clamp(a * 1.15, 0, 1);
+        ctx.drawImage(ORBS[s.ci], x - sz / 2, y - sz / 2, sz, sz);
+      }
     }
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
   }
@@ -134,38 +156,102 @@
     ctx.closePath();
   }
   function drawStar(now) {
-    const baseR = clamp(Math.min(W, H) * .068, 24, 46);
+    const baseR = clamp(Math.min(W, H) * .072, 25, 50);
     const kick = starState ? starState.kick : 0;
-    const R = baseR * (.95 + .05 * Math.sin(now * 2.2) + kick * .18);
+    const eng = starState ? clamp(starState.energy || 0, 0, 1) : 0;
+    const R = baseR * (.95 + .05 * Math.sin(now * 2.2) + kick * .16);
     const x = CX, y = CY;
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
-    const halo = ctx.createRadialGradient(x, y, 0, x, y, R * 4.4);
-    halo.addColorStop(0, `rgba(255,195,200,${.34 + .28 * kick})`);
-    halo.addColorStop(.22, `rgba(255,55,80,${.3 + .22 * kick})`);
+    const halo = ctx.createRadialGradient(x, y, 0, x, y, R * (4.6 + eng * 1.1));
+    halo.addColorStop(0, `rgba(255,195,200,${.34 + .28 * kick + .12 * eng})`);
+    halo.addColorStop(.22, `rgba(255,55,80,${.3 + .22 * kick + .12 * eng})`);
     halo.addColorStop(.58, 'rgba(170,14,40,.15)');
     halo.addColorStop(1, 'rgba(120,5,25,0)');
-    ctx.fillStyle = halo; ctx.fillRect(x - R * 4.4, y - R * 4.4, R * 8.8, R * 8.8);
+    ctx.fillStyle = halo; ctx.fillRect(x - R * 5.8, y - R * 5.8, R * 11.6, R * 11.6);
+
+    // энергия частиц вокруг звезды — растёт с каждым тапом
+    if (eng > .015) {
+      const ringR = R * (1.55 + .38 * eng);
+      const eg = ctx.createRadialGradient(x, y, R * .55, x, y, ringR * 1.55);
+      eg.addColorStop(0, 'rgba(255,120,135,0)');
+      eg.addColorStop(.55, `rgba(255,65,90,${.07 * eng})`);
+      eg.addColorStop(.82, `rgba(255,130,142,${.18 * eng})`);
+      eg.addColorStop(1, 'rgba(255,50,75,0)');
+      ctx.fillStyle = eg; ctx.beginPath(); ctx.arc(x, y, ringR * 1.55, 0, TAU); ctx.fill();
+      for (let k = 0; k < 2; k++) {
+        ctx.beginPath();
+        const a0 = now * (.75 + eng * 1.9) + k * Math.PI;
+        for (let j = 0; j <= 48; j++) {
+          const t = j / 48, a = a0 + t * 1.72;
+          const rr = ringR * (1 + .075 * Math.sin(t * 9 + now * 3 + k));
+          const px = x + Math.cos(a) * rr, py = y + Math.sin(a) * rr * (.8 + .1 * Math.sin(a * 2 + now));
+          if (j === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = `rgba(255,${140 - k * 32},${155 - k * 32},${.15 + .34 * eng})`;
+        ctx.lineWidth = 1.3 + 1.3 * eng;
+        ctx.shadowColor = 'rgba(255,50,80,.85)'; ctx.shadowBlur = 11;
+        ctx.stroke(); ctx.shadowBlur = 0;
+      }
+    }
+    const nOrb = Math.floor(eng * 38) + (eng > 0 ? 4 : 0);
+    for (let i = 0; i < nOrb; i++) {
+      const s = (i * 0.6180339) % 1;
+      const dir = i % 2 ? 1 : -1;
+      const a = now * (.65 + eng * 2.2) * dir + i * 2.399;
+      const rr = R * (1.28 + .82 * s + .07 * Math.sin(now * 2.4 + i));
+      const yy = rr * (.72 + .18 * s);
+      const px = x + Math.cos(a) * rr, py = y + Math.sin(a) * yy;
+      const ta = a + dir * .24;
+      const tx = x + Math.cos(ta) * rr, ty = y + Math.sin(ta) * yy;
+      ctx.strokeStyle = `rgba(255,95,118,${.12 + .26 * eng})`;
+      ctx.lineWidth = .75 + .85 * eng;
+      ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(px, py); ctx.stroke();
+      dot(px, py, baseR * (.06 + .05 * s), .42 + .42 * eng, i % 4);
+    }
     for (let i = 0; i < 7; i++) {
       const a = now * .24 + i * TAU / 7, rr = R * (1.75 + .25 * Math.sin(now * 1.6 + i));
-      dot(x + Math.cos(a) * rr, y + Math.sin(a) * rr, baseR * .05, .55 + .2 * Math.sin(now * 2 + i), 3);
+      dot(x + Math.cos(a) * rr, y + Math.sin(a) * rr, baseR * .055, .55 + .2 * Math.sin(now * 2 + i), 3);
     }
+
+    // объёмная звезда: задние слои, грани, блик и сфера в центре
     const ang = now * .65;
     const gr = ctx.createLinearGradient(x - Math.cos(ang) * R, y - Math.sin(ang) * R, x + Math.cos(ang) * R, y + Math.sin(ang) * R);
     gr.addColorStop(0, '#fff1f2'); gr.addColorStop(.25, '#ff7d88'); gr.addColorStop(.55, '#ff243d');
     gr.addColorStop(.8, '#a00f25'); gr.addColorStop(1, '#ff5a6a');
+    const rot = Math.sin(now * .34) * .09;
+    for (let l = 3; l >= 1; l--) {
+      ctx.save();
+      ctx.translate(x + l * R * .035, y + l * R * .05);
+      ctx.rotate(rot + l * .04);
+      traceStar4(0, 0, R * (1 - l * .025), .2);
+      ctx.fillStyle = `rgba(84,4,20,${.36 - l * .05})`;
+      ctx.fill();
+      ctx.restore();
+    }
     ctx.save();
-    ctx.translate(x, y); ctx.rotate(Math.sin(now * .34) * .09);
+    ctx.translate(x, y); ctx.rotate(rot);
     traceStar4(0, 0, R, .2);
-    ctx.shadowColor = 'rgba(255,50,75,.95)'; ctx.shadowBlur = R * .8;
+    ctx.shadowColor = 'rgba(255,50,75,.95)'; ctx.shadowBlur = R * .85;
     ctx.fillStyle = gr; ctx.fill();
     ctx.shadowBlur = 0;
+    ctx.save(); traceStar4(0, 0, R, .2); ctx.clip();
+    const fg = ctx.createLinearGradient(-R, -R, R, R);
+    fg.addColorStop(0, 'rgba(255,255,255,.62)');
+    fg.addColorStop(.42, 'rgba(255,170,180,.12)');
+    fg.addColorStop(.62, 'rgba(40,0,10,.06)');
+    fg.addColorStop(1, 'rgba(20,0,8,.5)');
+    ctx.fillStyle = fg; ctx.fillRect(-R * 1.6, -R * 1.6, R * 3.2, R * 3.2);
+    ctx.restore();
     ctx.rotate(Math.PI / 4);
+    ctx.save(); ctx.translate(-R * .04, -R * .035);
     traceStar4(0, 0, R * .44, .18);
-    ctx.fillStyle = 'rgba(255,226,230,.88)'; ctx.fill();
-    const core = ctx.createRadialGradient(0, 0, 0, 0, 0, R * .62);
-    core.addColorStop(0, 'rgba(255,255,255,.95)'); core.addColorStop(.35, 'rgba(255,180,188,.5)'); core.addColorStop(1, 'rgba(255,60,80,0)');
-    ctx.fillStyle = core; ctx.fillRect(-R * .7, -R * .7, R * 1.4, R * 1.4);
+    ctx.fillStyle = 'rgba(255,232,236,.92)'; ctx.fill();
+    ctx.restore();
+    const core = ctx.createRadialGradient(-R * .1, -R * .12, 0, 0, 0, R * .64);
+    core.addColorStop(0, 'rgba(255,255,255,.98)'); core.addColorStop(.32, 'rgba(255,198,206,.72)');
+    core.addColorStop(.7, 'rgba(255,70,95,.2)'); core.addColorStop(1, 'rgba(255,60,80,0)');
+    ctx.fillStyle = core; ctx.fillRect(-R * .72, -R * .72, R * 1.44, R * 1.44);
     ctx.restore();
     ctx.restore();
   }
@@ -195,45 +281,98 @@
     }
   }
   // ─── галактика ───
-  const galR = () => Math.min(W * (Math.min(W, H) < 560 ? .46 : .38), H * .42, 340);
+  const galR = () => Math.min(W * (Math.min(W, H) < 560 ? .58 : .56), H * .50, 470);
   function makeGalaxy(now) {
     const small = Math.min(W, H) < 560;
-    const N = small ? 620 : 980;
+    const N = small ? 720 : 1140;
     const parts = [];
     for (let i = 0; i < N; i++) {
-      const core = Math.random() < .16;
-      const rn = core ? Math.pow(Math.random(), .8) * .22 : Math.pow(Math.random(), .62);
+      const core = Math.random() < .14;
       const arm = (Math.random() * 3) | 0;
-      const a0 = core ? Math.random() * TAU : arm * TAU / 3 + rn * 5.2 + rand(-.35, .35);
-      parts.push({ rn, a0, glyph: Math.random() < .34, ch: rch(), size: rand(.007, .017), ci: (Math.random() * 5) | 0, tw: rand(0, TAU), twS: rand(.7, 2.2), speed: rand(.8, 1.25), yOff: rand(-.05, .05) });
+      const rn = core ? Math.pow(Math.random(), .82) * .2 : .08 + .92 * Math.pow(Math.random(), .56);
+      const a0 = core
+        ? Math.random() * TAU
+        : arm * TAU / 3 + rn * 8.4 + rand(-.085, .085) * (1 - rn * .3);
+      parts.push({ rn, a0, glyph: Math.random() < .32, ch: rch(), size: rand(.007, .017), ci: (Math.random() * 5) | 0, tw: rand(0, TAU), twS: rand(.7, 2.2), speed: rand(.82, 1.2), yOff: rand(-.045, .045) });
     }
-    const tail = [];
-    const NT = small ? 130 : 230;
-    for (let i = 0; i < NT; i++) tail.push({ s0: Math.random(), lat: rand(-1, 1), glyph: Math.random() < .42, ch: rch(), size: rand(.006, .015), ci: (Math.random() * 5) | 0, flow: rand(.75, 1.3), tw: rand(0, TAU) });
-    galaxyState = { parts, tail, start: now };
-    spawnBurst(CX, CY, 60, true);
+    galaxyState = { parts, start: now };
+    spawnBurst(CX, CY, 74, true);
   }
   function bez(p0, p1, p2, p3, t) {
     const u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t;
     return [a * p0[0] + b * p1[0] + c * p2[0] + d * p3[0], a * p0[1] + b * p1[1] + c * p2[1] + d * p3[1]];
   }
+  function galCenterY(now) {
+    const p = heartState ? easeIO(clamp((now - heartState.start) / 2.4, 0, 1)) : 0;
+    return CY + H * .20 * p;
+  }
+  function drawBlackHole(x, y, Rg, now, alpha) {
+    if (alpha <= .015) return;
+    const r = Math.max(15, Rg * .11);
+    const tilt = -.18;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const hg = ctx.createRadialGradient(x, y, r * .5, x, y, r * 3.8);
+    hg.addColorStop(0, `rgba(255,196,146,${.42 * alpha})`);
+    hg.addColorStop(.26, `rgba(255,92,70,${.3 * alpha})`);
+    hg.addColorStop(.64, `rgba(190,25,45,${.12 * alpha})`);
+    hg.addColorStop(1, 'rgba(100,5,20,0)');
+    ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(x, y, r * 3.8, 0, TAU); ctx.fill();
+    const rr = r * 2.85, rrY = rr * .3;
+    for (let k = 0; k < 3; k++) {
+      ctx.beginPath();
+      ctx.ellipse(x, y, rr * (1 - k * .12), rrY * (1 - k * .14), tilt, Math.PI * 1.02, Math.PI * 1.98);
+      ctx.strokeStyle = k === 0 ? `rgba(255,122,82,${.42 * alpha})` : k === 1 ? `rgba(255,200,152,${.38 * alpha})` : `rgba(255,62,72,${.3 * alpha})`;
+      ctx.lineWidth = r * (.22 - k * .045);
+      ctx.shadowColor = 'rgba(255,80,60,.85)'; ctx.shadowBlur = 16; ctx.stroke();
+    }
+    ctx.shadowBlur = 0;
+    // горизонт событий
+    ctx.globalCompositeOperation = 'source-over';
+    const sg = ctx.createRadialGradient(x - r * .18, y - r * .2, 0, x, y, r * 1.36);
+    sg.addColorStop(0, 'rgba(0,0,0,1)'); sg.addColorStop(.6, 'rgba(0,0,0,1)');
+    sg.addColorStop(.82, 'rgba(16,0,4,.98)'); sg.addColorStop(.93, 'rgba(84,12,10,.5)'); sg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(x, y, r * 1.36, 0, TAU); ctx.fill();
+    // фотонное кольцо
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.beginPath(); ctx.arc(x, y, r * 1.06, 0, TAU);
+    ctx.strokeStyle = `rgba(255,216,174,${.85 * alpha})`;
+    ctx.lineWidth = Math.max(1.2, r * .085);
+    ctx.shadowColor = 'rgba(255,110,70,.95)'; ctx.shadowBlur = 18; ctx.stroke(); ctx.shadowBlur = 0;
+    ctx.beginPath(); ctx.arc(x, y, r * 1.4, Math.PI * 1.1, Math.PI * 1.9);
+    ctx.strokeStyle = `rgba(255,174,124,${.36 * alpha})`; ctx.lineWidth = Math.max(1, r * .06); ctx.stroke();
+    ctx.beginPath(); ctx.arc(x, y, r * 1.36, Math.PI * .1, Math.PI * .9);
+    ctx.strokeStyle = `rgba(255,112,82,${.26 * alpha})`; ctx.lineWidth = Math.max(1, r * .07); ctx.stroke();
+    // вращающиеся горячие сгустки и передняя дуга диска
+    const spin = now * .9;
+    for (let k = 0; k < 5; k++) {
+      const a0 = spin + k * TAU / 5;
+      ctx.beginPath(); ctx.ellipse(x, y, rr * .92, rrY * .9, tilt, a0, a0 + .52);
+      ctx.strokeStyle = `rgba(255,${168 - k * 18},${108 - k * 10},${(.28 + .12 * Math.sin(now * 2 + k)) * alpha})`;
+      ctx.lineWidth = r * .15; ctx.lineCap = 'round'; ctx.stroke();
+    }
+    ctx.beginPath(); ctx.ellipse(x, y, rr * .98, rrY * .96, tilt, Math.PI * .08, Math.PI * .92);
+    ctx.strokeStyle = `rgba(255,192,138,${.42 * alpha})`;
+    ctx.lineWidth = r * .14; ctx.shadowColor = 'rgba(255,90,60,.8)'; ctx.shadowBlur = 12; ctx.stroke(); ctx.shadowBlur = 0;
+    ctx.restore();
+  }
   function drawGalaxy(now) {
     const G = galaxyState; if (!G) return;
-    const Rg = galR(), age = now - G.start, form = easeOut(age / 1.5);
+    const Rg = galR(), age = now - G.start, form = easeOut(age / 1.6);
     const hf = heartState ? easeIO(clamp((now - heartState.start) / 2.2, 0, 1)) : 0;
     const alpha = (1 - .8 * hf) * (textState ? .55 : 1);
-    const gcx = CX, gcy = CY, tilt = -.16, sq = .42;
-    const ct = Math.cos(tilt), st = Math.sin(tilt), rot = age * .16;
+    const gcx = CX, gcy = galCenterY(now), tilt = -.14, sq = .34;
+    const ct = Math.cos(tilt), st = Math.sin(tilt), rot = age * .15;
     const gl = ctx.createRadialGradient(gcx, gcy, 0, gcx, gcy, Rg * .7);
-    gl.addColorStop(0, `rgba(255,180,185,${.5 * alpha})`);
-    gl.addColorStop(.22, `rgba(255,48,70,${.42 * alpha})`);
+    gl.addColorStop(0, `rgba(255,180,185,${.46 * alpha})`);
+    gl.addColorStop(.22, `rgba(255,48,70,${.4 * alpha})`);
     gl.addColorStop(.6, `rgba(160,12,36,${.16 * alpha})`);
     gl.addColorStop(1, 'rgba(90,4,20,0)');
     ctx.fillStyle = gl; ctx.fillRect(gcx - Rg, gcy - Rg, Rg * 2, Rg * 2);
     if (age < 1.8) {
       const p = clamp(age / 1.8, 0, 1);
-      ctx.globalAlpha = (1 - p) * .55; ctx.strokeStyle = '#ff9aa2'; ctx.lineWidth = 1.6;
-      ctx.beginPath(); ctx.ellipse(gcx, gcy, Rg * (.25 + p * 1.3), Rg * (.12 + p * .6), 0, 0, TAU); ctx.stroke();
+      ctx.globalAlpha = (1 - p) * .5; ctx.strokeStyle = '#ff9aa2'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.ellipse(gcx, gcy, Rg * (.25 + p * 1.3), Rg * (.12 + p * .55), 0, 0, TAU); ctx.stroke();
       ctx.globalAlpha = 1;
     }
     for (const p of G.parts) {
@@ -244,23 +383,11 @@
       const x = gcx + lx * ct - ly * st, y = gcy + lx * st + ly * ct;
       const depth = .5 + .5 * Math.sin(ang);
       const tw = .7 + .3 * Math.sin(now * p.twS + p.tw);
-      const a = (.22 + .78 * depth) * alpha * tw * form;
-      if (p.glyph) glyph(p.ch, x, y, clamp(Rg * .034 + p.size * 200, 7, 12), a, p.ci);
-      else dot(x, y, clamp(Rg * .012 * (p.size * 80 + .4), .6, 3), a, p.ci);
+      const a = (.2 + .8 * depth) * alpha * tw * form;
+      if (p.glyph) glyph(p.ch, x, y, clamp(Rg * .029 + p.size * 190, 7, 12), a, p.ci);
+      else dot(x, y, clamp(Rg * .012 * (p.size * 85 + .42), .65, 3.3) * (.7 + .55 * depth), a, p.ci);
     }
-    const p0 = [Rg * .12, -Rg * .02], p1 = [Rg * .98, -Rg * .3], p2 = [Rg * 2.05, Rg * .04], p3 = [Math.max(Rg * 3.1, W * .62), -Rg * .72];
-    for (const t of G.tail) {
-      const s = (t.s0 + age * .035 * t.flow) % 1;
-      const b = bez(p0, p1, p2, p3, s), b2 = bez(p0, p1, p2, p3, Math.min(1, s + .01));
-      let tx = b2[0] - b[0], ty = b2[1] - b[1]; const tl = Math.hypot(tx, ty) || 1; tx /= tl; ty /= tl;
-      const nx = -ty, ny = tx, lat = t.lat * Rg * .1 * (.35 + .9 * Math.sin(Math.PI * s));
-      const x = gcx + b[0] + nx * lat, y = gcy + b[1] + ny * lat;
-      const sv = Math.sin(now * 1.5 + t.tw);
-      const a = smooth(0, .08, s) * (1 - smooth(.72, 1, s)) * alpha * (.45 + .55 * sv * sv) * (.5 + .5 * s);
-      if (a < .01) continue;
-      if (t.glyph) glyph(t.ch, x, y, clamp(Rg * .03 + 3, 7, 12), a, t.ci);
-      else dot(x, y, clamp(Rg * .01, .5, 2.2), a, t.ci);
-    }
+    drawBlackHole(gcx, gcy, Rg, now, form * alpha);
   }
 
   // ─── звезда из кода ───
@@ -274,7 +401,7 @@
       const rr = Math.pow(Math.random(), .55) * (.12 + .88 * lobe);
       pts.push({ dx: Math.cos(th) * rr, dy: Math.sin(th) * rr, glyph: Math.random() < .78, ch: rch(), size: rand(.55, 1), ci: (Math.random() * 5) | 0, tw: rand(0, TAU), twS: rand(1, 2.5) });
     }
-    codeStar = { pts, start: nowS(), cx: CX, cy: CY - Rg * .34, R: clamp(Rg * .24, 30, 62) };
+    codeStar = { pts, start: nowS(), cx: CX, cy: CY - Rg * .58, R: clamp(Rg * .22, 28, 60) };
   }
   function drawCodeStar(now) {
     if (!codeStar) return;
@@ -318,12 +445,14 @@
     }
     return pts;
   }
+  function heartCenter() { return { x: CX, y: H * .26 }; }
+  function heartScale() { return Math.min(W * .38, H * .25, 240); }
   function startHeartPhase() {
     const n = Math.min(W, H) < 560 ? 600 : 900;
     heartState = { pts: buildHeart3D(n), start: nowS() };
   }
   function heartProject(now) {
-    const S = Math.min(W * .36, H * .38, 290) * (1 + .022 * Math.sin(now * 2.4));
+    const S = heartScale() * (1 + .022 * Math.sin(now * 2.4));
     const ang = .4 + (now - heartState.start) * .55;
     return { S, ca: Math.cos(ang), sa: Math.sin(ang) };
   }
@@ -332,23 +461,24 @@
     const age = now - Hs.start, form = easeIO(clamp(age / 2.5, 0, 1));
     const { S, ca, sa } = heartProject(now);
     const Rg = galR();
-    const gl = ctx.createRadialGradient(CX, CY, 0, CX, CY, S * 1.8);
+    const HC = heartCenter();
+    const gl = ctx.createRadialGradient(HC.x, HC.y, 0, HC.x, HC.y, S * 1.8);
     gl.addColorStop(0, `rgba(255,95,110,${.22 * form})`);
     gl.addColorStop(.5, `rgba(190,20,46,${.1 * form})`);
     gl.addColorStop(1, 'rgba(80,4,18,0)');
-    ctx.fillStyle = gl; ctx.fillRect(CX - S * 1.8, CY - S * 1.8, S * 3.6, S * 3.6);
-    const csx = codeStar ? codeStar.cx : CX, csy = codeStar ? codeStar.cy : CY - Rg * .34;
-    const r0 = Math.hypot(csx - CX, csy - CY), th0 = Math.atan2(csy - CY, csx - CX);
+    ctx.fillStyle = gl; ctx.fillRect(HC.x - S * 1.8, HC.y - S * 1.8, S * 3.6, S * 3.6);
+    const csx = codeStar ? codeStar.cx : HC.x, csy = codeStar ? codeStar.cy : CY - Rg * .58;
+    const r0 = Math.hypot(csx - HC.x, csy - HC.y), th0 = Math.atan2(csy - HC.y, csx - HC.x);
     for (const p of Hs.pts) {
       const xr = p.x * ca + p.z * sa, zr = -p.x * sa + p.z * ca, yr = p.y;
       const per = 1 + zr * .16;
-      const tx = CX + xr * S * per, ty = CY - yr * S * per;
+      const tx = HC.x + xr * S * per, ty = HC.y - yr * S * per;
       let x = tx, y = ty;
       if (form < 1) {
-        const r1 = Math.hypot(tx - CX, ty - CY), th1 = Math.atan2(ty - CY, tx - CX);
+        const r1 = Math.hypot(tx - HC.x, ty - HC.y), th1 = Math.atan2(ty - HC.y, tx - HC.x);
         const rr = r0 + (r1 - r0) * form;
         const th = th0 + (th1 - th0) * form + Math.sin(Math.PI * form) * .55 * (p.x >= 0 ? 1 : -1);
-        x = CX + Math.cos(th) * rr; y = CY + Math.sin(th) * rr;
+        x = HC.x + Math.cos(th) * rr; y = HC.y + Math.sin(th) * rr;
       }
       const front = clamp((zr + .4) / .8, 0, 1);
       const tw = .78 + .22 * Math.sin(now * p.twS + p.tw);
@@ -477,15 +607,16 @@
     const n = heartState.pts.length;
     const targets = buildTextTargets('с новым годом)', n);
     const { S, ca, sa } = heartProject(nowS());
+    const HC = heartCenter();
     const from = heartState.pts.map((p) => {
       const xr = p.x * ca + p.z * sa, zr = -p.x * sa + p.z * ca, yr = p.y, per = 1 + zr * .16;
-      return { x: CX + xr * S * per, y: CY - yr * S * per };
+      return { x: HC.x + xr * S * per, y: HC.y - yr * S * per };
     });
     textState = { start: nowS(), targets, from, tw: Math.min(W * .9, 900) };
   }
   function drawText(now) {
     const Ts = textState; if (!Ts || !heartState) return;
-    const age = now - Ts.start, e = easeIO(clamp(age / 2.2, 0, 1));
+    const age = now - Ts.start, e = easeIO(clamp(age / 3.2, 0, 1));
     const tw = Ts.tw, pts = heartState.pts;
     const gl = ctx.createRadialGradient(CX, CY, 0, CX, CY, tw * .55);
     gl.addColorStop(0, `rgba(255,70,90,${.16 * e})`); gl.addColorStop(1, 'rgba(90,4,18,0)');
@@ -512,7 +643,7 @@
     cvs.width = Math.round(W * DPR); cvs.height = Math.round(H * DPR);
     if (ctx) ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     CX = W / 2; CY = H / 2;
-    if (codeStar) { const Rg = galR(); codeStar.cx = CX; codeStar.cy = CY - Rg * .34; }
+    if (codeStar) { const Rg = galR(); codeStar.cx = CX; codeStar.cy = CY - Rg * .58; }
   }
   function render(now, dt) {
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -567,7 +698,8 @@
     const t = performance.now();
     if (t - starState.lastTap < 900) starState.clicks++; else starState.clicks = 1;
     starState.lastTap = t; starState.kick = 1;
-    spawnBurst(x, y, 8, false);
+    starState.energy = clamp((starState.energy || 0) + 1 / 15, 0, 1);
+    spawnBurst(x, y, 10, false);
     updateHint();
     if (starState.clicks >= 15) triggerExplosion();
   }
@@ -577,6 +709,14 @@
     enableAudio();
     soundHintEl.classList.remove('on');
     if (stage === 'star') handleStarTap(e.clientX, e.clientY);
+    else if (stage === 'intro' && starState) {
+      const R = clamp(Math.min(W, H) * .072, 25, 50);
+      if (Math.hypot(e.clientX - CX, e.clientY - CY) <= Math.max(86, R * 2.8)) {
+        starState.energy = clamp((starState.energy || 0) + 1 / 15, 0, 1);
+        starState.kick = 1;
+        spawnBurst(e.clientX, e.clientY, 8, false);
+      }
+    }
   }
   function onKeyDown(e) {
     if (!active) return;
@@ -593,7 +733,7 @@
     await say('и я...', 1200);
     stage = 'star';
     hintEl.classList.add('on'); updateHint();
-    await typeWhisper('быстро нажимай на звезду. Нужно не меньше 15-и быстрых кликов!', 15);
+    await typeWhisper('быстро нажимай на звезду. Нужно не меньше 15-и быстрых кликов!', 24);
     await new Promise((res) => { clickResolve = res; });
     hideWhisper();
     await wait(1000);
@@ -605,13 +745,13 @@
     await say('Правда при создании этой вселенной произошла ошибка, из-за которой вас разделяет 5 960 км...', 3200);
     await say('но всё это исправимо', 2200);
     startHeartPhase();
-    await wait(2000);
+    await wait(2400);
     await say('кажется Korvin хочет тебе что-то передать...', 2000);
     startWavePhase();
     await waveState.done;
     startTextPhase();
+    await wait(3400);
     await wait(2200);
-    await wait(1700);
     overlay.classList.add('fade');
     await wait(1400);
     finish();
@@ -634,7 +774,7 @@
     ensureDOM();
     onResize();
     makeBg();
-    starState = { clicks: 0, lastTap: 0, kick: 0 };
+    starState = { clicks: 0, lastTap: 0, kick: 0, energy: 0 };
     galaxyState = null; codeStar = null; heartState = null; waveState = null; textState = null;
     bursts = [];
     lastTs = performance.now() / 1000;
