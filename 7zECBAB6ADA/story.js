@@ -340,16 +340,16 @@
   const galR = () => Math.min(W * (Math.min(W, H) < 560 ? .58 : .56), H * .50, 470);
   function makeGalaxy(now) {
     const small = Math.min(W, H) < 560;
-    const N = small ? 720 : 1140;
+    const N = small ? 1100 : 1750;
     const parts = [];
     for (let i = 0; i < N; i++) {
-      const core = Math.random() < .14;
+      const core = Math.random() < .12;
       const arm = (Math.random() * 3) | 0;
-      const rn = core ? Math.pow(Math.random(), .82) * .2 : .08 + .92 * Math.pow(Math.random(), .56);
+      const rn = core ? Math.pow(Math.random(), .82) * .18 : .07 + .93 * Math.pow(Math.random(), .55);
       const a0 = core
         ? Math.random() * TAU
-        : arm * TAU / 3 + rn * 8.4 + rand(-.085, .085) * (1 - rn * .3);
-      parts.push({ rn, a0, glyph: Math.random() < .32, ch: rch(), size: rand(.007, .017), ci: (Math.random() * 5) | 0, tw: rand(0, TAU), twS: rand(.7, 2.2), speed: rand(.97, 1.03), yOff: rand(-.045, .045) });
+        : arm * TAU / 3 + rn * 8.7 + rand(-.095, .095) * (1 - rn * .25);
+      parts.push({ rn, a0, glyph: Math.random() < (core ? .22 : .64), ch: rch(), size: rand(.007, .017), ci: (Math.random() * 5) | 0, tw: rand(0, TAU), twS: rand(.7, 2.2), speed: rand(.97, 1.03), yOff: rand(-.045, .045) });
     }
     galaxyState = { parts, start: now };
     spawnBurst(CX, CY, 74, true);
@@ -402,7 +402,7 @@
     ctx.beginPath(); ctx.arc(x, y, r * 1.36, Math.PI * .1, Math.PI * .9);
     ctx.strokeStyle = `rgba(255,112,82,${.26 * alpha})`; ctx.lineWidth = Math.max(1, r * .07); ctx.stroke();
     // вращающиеся горячие сгустки и передняя дуга диска
-    const spin = now * .9;
+    const spin = -now * .9;
     for (let k = 0; k < 5; k++) {
       const a0 = spin + k * TAU / 5;
       ctx.beginPath(); ctx.ellipse(x, y, rr * .92, rrY * .9, tilt, a0, a0 + .52);
@@ -420,7 +420,7 @@
     const hf = heartState ? easeIO(clamp((now - heartState.start) / 2.2, 0, 1)) : 0;
     const alpha = (1 - .8 * hf) * (textState ? .55 : 1);
     const gcx = CX, gcy = galCenterY(now), tilt = -.14, sq = .34;
-    const ct = Math.cos(tilt), st = Math.sin(tilt), rot = age * .15;
+    const ct = Math.cos(tilt), st = Math.sin(tilt), rot = -age * .16;
     const gl = ctx.createRadialGradient(gcx, gcy, 0, gcx, gcy, Rg * .7);
     gl.addColorStop(0, `rgba(255,180,185,${.46 * alpha})`);
     gl.addColorStop(.22, `rgba(255,48,70,${.4 * alpha})`);
@@ -712,13 +712,6 @@
     const gl = ctx.createRadialGradient(CX, CY, 0, CX, CY, tw * .55);
     gl.addColorStop(0, `rgba(255,70,90,${.14 * e})`); gl.addColorStop(1, 'rgba(90,4,18,0)');
     ctx.fillStyle = gl; ctx.fillRect(CX - tw * .55, CY - tw * .55, tw * 1.1, tw * 1.1);
-    if (Ts.sprite) {
-      const sh = tw * (Ts.ratio || .26);
-      ctx.save(); ctx.globalCompositeOperation = 'lighter';
-      ctx.globalAlpha = smooth(.28, 1, e) * (.27 + .05 * Math.sin(now * 2.1));
-      ctx.drawImage(Ts.sprite, CX - tw / 2, CY - sh / 2, tw, sh);
-      ctx.restore();
-    }
     for (let i = 0; i < pts.length; i++) {
       const p = pts[i], tg = Ts.targets[i], fr = Ts.from[i];
       if (!tg) continue;
