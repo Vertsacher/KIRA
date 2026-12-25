@@ -1,4 +1,4 @@
-const CACHE = 'kira-app-v8';
+const CACHE = 'kira-app-v9';
 const ASSETS = [
   './',
   './index.html',
@@ -29,19 +29,39 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).then((resp) => {
-        if (resp && resp.ok && new URL(event.request.url).origin === location.origin) {
+  const url = new URL(event.request.url);
+  if (url.origin !== location.origin) return;
+
+  const isNav = event.request.mode === 'navigate';
+  const isCore = /\/(index\.html|story\.js|manifest\.webmanifest)$/.test(url.pathname);
+
+  if (isNav || isCore) {
+    event.respondWith(
+      fetch(event.request, { cache: 'no-store' }).then((resp) => {
+        if (resp && resp.ok) {
           const copy = resp.clone();
           caches.open(CACHE).then((cache) => cache.put(event.request, copy));
         }
         return resp;
-      }).catch(() => {
-        if (event.request.mode === 'navigate') return caches.match('./index.html');
+      }).catch(() => caches.match(event.request).then((cached) => {
+        if (cached) return cached;
+        if (isNav) return caches.match('./index.html');
         return Response.error();
-      });
+      }))
+    );
+    return;
+  }
+
+  event.respondWith(
+    caches.match(event.request).then((cached) => {
+      if (cached) return cached;
+      return fetch(event.request).then((resp) => {
+        if (resp && resp.ok) {
+          const copy = resp.clone();
+          caches.open(CACHE).then((cache) => cache.put(event.request, copy));
+        }
+        return resp;
+      }).catch(() => Response.error());
     })
   );
 });
