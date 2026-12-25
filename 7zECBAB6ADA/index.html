@@ -390,6 +390,17 @@
   }
   .palette-pop.open { opacity: 1; pointer-events: auto; transform: translate(-50%, 0) scale(1); }
   .palette-pop .swatch { width: 23px; height: 23px; }
+  .boot-universe { width: min(84vw, 620px); text-align: center; }
+  .boot-phrase {
+    font-family: var(--ui-font);
+    font-size: clamp(11px, 1.35vw, 15px);
+    letter-spacing: 0.12em;
+    line-height: 1.7;
+    color: rgba(var(--acc-rgb), .82);
+    text-shadow: 0 0 10px rgba(var(--acc-rgb), .55), 0 0 28px rgba(var(--acc-rgb), .25);
+    margin-bottom: 20px;
+  }
+  .boot-universe .boot-bar { height: 3px; margin-top: 0; }
 </style>
 </head>
 <body>
@@ -413,9 +424,6 @@
     <button type="button" class="icon off" id="soundBtn" aria-label="звук" aria-pressed="false" title="звук (M)">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5c1.2 1 1.2 5 0 6M18.5 6c2.4 2.1 2.4 9.9 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
     </button>
-    <button type="button" class="icon" id="fsBtn" aria-label="на весь экран" title="на весь экран (F)">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2H6v3H4zm11-5h5v5h-2V6h-3V4zM4 15h2v3h3v2H4v-5zm14 0h2v5h-5v-2h3v-3z"/></svg>
-    </button>
   </div>
   <div id="palettePop" class="palette-pop" role="menu" aria-label="цвета">
     <button type="button" class="swatch red active" data-theme="red" aria-label="красный" title="красный"></button>
@@ -428,8 +436,8 @@
 </div>
 
 <div id="boot">
-  <div class="boot-box">
-    <div class="boot-lines" id="bootLines"></div>
+  <div class="boot-universe">
+    <div class="boot-phrase" id="bootPhrase">загрузка вселенной</div>
     <div class="boot-bar"><i id="bootBar"></i></div>
     <div class="boot-skip">нажми, чтобы пропустить и включить звук</div>
   </div>
@@ -446,7 +454,6 @@
   const modeBtns = Array.from(document.querySelectorAll('#dock button.mode'));
   const swatches = Array.from(document.querySelectorAll('#dock .swatch'));
   const soundBtn = document.getElementById('soundBtn');
-  const fsBtn = document.getElementById('fsBtn');
   const paletteBtn = document.getElementById('paletteBtn');
   const palettePop = document.getElementById('palettePop');
   const metaEl = document.getElementById('meta');
@@ -1117,6 +1124,7 @@
   let secret = { active: false, targetsReady: false, holdUntil: 0 };
   let pointer = { x: 0, y: 0, active: false, lastTrail: 0 };
   let clickTimes = [];
+  let storyActive = false;
   let anime = null;
   let lastCssThemeUpdate = 0;
   let lastBeatPhase = -1;
@@ -2466,7 +2474,7 @@
 
   function frame(ms) {
     const now = ms / 1000;
-    if (!bootDone) {
+    if (!bootDone || storyActive) {
       lastNow = now;
       requestAnimationFrame(frame);
       return;
@@ -2662,10 +2670,10 @@
     if (bgmTried) return;
     bgmTried = true;
     let a;
-    try { a = new Audio('kris-mas-klab-minus.mp3'); } catch (err) { return; }
+    try { a = new Audio('music.mp3'); } catch (err) { return; }
     a.loop = true;
     a.preload = 'auto';
-    a.volume = 0.14;
+    a.volume = 0.3;
     let ok = false;
     a.addEventListener('canplaythrough', () => {
       if (ok) return;
@@ -2816,6 +2824,24 @@
     d.textContent = text;
     bootLinesEl.appendChild(d);
   }
+  function beginPrototype() {
+    storyActive = false;
+    document.body.classList.add('live');
+    startTime = performance.now() / 1000;
+    lastNow = startTime;
+    greetingEl.innerHTML = '';
+    greetingEl.classList.remove('show');
+    buildMetaReveal();
+    scheduleGreetings();
+  }
+  function startStoryThenPrototype() {
+    if (window.KiraStory && typeof window.KiraStory.start === 'function') {
+      storyActive = true;
+      window.KiraStory.start(() => beginPrototype());
+    } else {
+      beginPrototype();
+    }
+  }
   function finishBoot() {
     if (bootDone) return;
     bootDone = true;
@@ -2824,13 +2850,7 @@
     if (bootBarTimer) { clearInterval(bootBarTimer); bootBarTimer = null; }
     bootBarEl.style.width = '100%';
     bootEl.classList.add('hide');
-    document.body.classList.add('live');
-    startTime = performance.now() / 1000;
-    lastNow = startTime;
-    greetingEl.innerHTML = '';
-    greetingEl.classList.remove('show');
-    buildMetaReveal();
-    scheduleGreetings();
+    startStoryThenPrototype();
   }
   const GREETINGS = ['Новый год будет ещё лучше', 'С новым годом!)'];
   function showGreetingCode(text) {
@@ -2870,27 +2890,17 @@
   }
   function runBoot() {
     bootDone = false;
-    bootLinesEl.innerHTML = '';
     bootBarEl.style.width = '0%';
-    const count = heartParticles.length;
-    const lines = [
-      [220, '> boot // heart.exe', false],
-      [640, `> сборка частиц … ${count} / ${count}  [ok]`, false],
-      [1100, '> пульс: синхронизирован', false],
-      [1540, '> kira.decrypt … ok', false],
-      [1980, '> память: 15.09.26 — найдено', false],
-      [2420, '> снегопад запущен · С Новым годом!', true],
-      [2860, '> готово ♥', true]
-    ];
-    for (const [t, text, hot] of lines) {
-      bootTimeouts.push(setTimeout(() => bootLine(text, hot), t));
-    }
+    const phrase = document.getElementById('bootPhrase');
+    if (phrase) phrase.textContent = 'загрузка вселенной';
+    bootTimeouts.push(setTimeout(() => { if (phrase) phrase.textContent = 'загрузка вселенной ; создание миров'; }, 1200));
+    bootTimeouts.push(setTimeout(() => { if (phrase) phrase.textContent = 'загрузка вселенной ; создание миров ; создание параллельных вселенных'; }, 2400));
     let tick = 0;
     bootBarTimer = setInterval(() => {
       tick++;
       bootBarEl.style.width = Math.min(95, tick * 4) + '%';
     }, 110);
-    bootTimeouts.push(setTimeout(finishBoot, 3350));
+    bootTimeouts.push(setTimeout(finishBoot, 3650));
   }
 
   // ─── полноэкранный режим ───
@@ -2931,7 +2941,6 @@
     paletteBtn.setAttribute('aria-expanded', 'false');
   }, true);
   soundBtn.addEventListener('click', () => toggleAudio());
-  fsBtn.addEventListener('click', () => toggleFullscreen());
 
   // ─── события сцены ───
   window.addEventListener('pointerdown', (e) => {
@@ -2942,6 +2951,7 @@
       if (!inDock) { enableAudio(); finishBoot(); }
       return;
     }
+    if (storyActive) return;
     if (inDock) {
       if (!isSound && !audioStarted) enableAudio();
       return;
@@ -2967,7 +2977,7 @@
     pointer.x = e.clientX;
     pointer.y = e.clientY;
     pointer.active = true;
-    if (!bootDone) return;
+    if (!bootDone || storyActive) return;
     const now = performance.now() / 1000;
     if (now - pointer.lastTrail > 0.03) {
       pointer.lastTrail = now;
@@ -2988,6 +2998,7 @@
       finishBoot();
       return;
     }
+    if (storyActive) return;
     if (e.code === 'Space' || e.code === 'Enter') {
       e.preventDefault();
       boost = Math.min(2, boost + 1);
@@ -3000,7 +3011,6 @@
     else if (e.code === 'Digit4') setMode('neon');
     else if (e.code === 'KeyL' || e.code === 'KeyK') triggerSecret(performance.now() / 1000);
     else if (e.code === 'KeyM') toggleAudio();
-    else if (e.code === 'KeyF') toggleFullscreen();
     else if (e.code === 'KeyC') {
       const open = !palettePop.classList.contains('open');
       palettePop.classList.toggle('open', open);
@@ -3017,6 +3027,18 @@
     resizeTimer = setTimeout(layout, 160);
   });
 
+  // ─── мост для сюжетной сцены ───
+  window.KiraApp = {
+    enableAudio,
+    getAudio: () => ({
+      ctx: audioCtx,
+      master: masterGain,
+      bgm: bgmAudio,
+      started: audioStarted,
+      on: audioOn
+    })
+  };
+
   // ─── старт ───
   w = window.innerWidth;
   h = window.innerHeight;
@@ -3031,6 +3053,7 @@
   requestAnimationFrame(frame);
 })();
 </script>
+<script src="story.js"></script>
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
   window.addEventListener('load', () => {

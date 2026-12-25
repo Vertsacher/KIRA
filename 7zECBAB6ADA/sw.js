@@ -1,8 +1,10 @@
-const CACHE = 'kira-app-v1';
+const CACHE = 'kira-app-v3';
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './story.js',
+  './music.mp3',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-512-maskable.png',
