@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="screen-orientation" content="portrait">
+<meta name="x5-orientation" content="portrait">
 <title>KIRA</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#000000">
@@ -3060,6 +3062,20 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   });
 }
+</script>
+<script>
+(function () {
+  function lockPortrait() {
+    try {
+      if (screen.orientation && screen.orientation.lock) {
+        var p = screen.orientation.lock('portrait');
+        if (p && p.catch) p.catch(function () {});
+      }
+    } catch (e) {}
+  }
+  window.addEventListener('pointerdown', lockPortrait, { once: true, passive: true });
+  lockPortrait();
+})();
 </script>
 </body>
 </html>
