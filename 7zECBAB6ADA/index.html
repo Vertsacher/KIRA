@@ -1130,6 +1130,8 @@
   let objectTrans = null;
   let starTapTimes = [];
   let starTapFlash = 0;
+  let starSecret = { active: false, holdUntil: 0 };
+  let objectTargetsBuilt = false;
   const OBJECT_TRANS_DUR = 1.55;
   let heart = null;
   let rings = [];
@@ -1787,8 +1789,81 @@
     }
   }
 
+  function ensureObjectTargets() {
+    if (objectTargetsBuilt || !heartParticles.length) return;
+    const Rpx = starRadiusPx();
+    for (let i = 0; i < heartParticles.length; i++) {
+      const p = heartParticles[i];
+      if (!p.galaxyData) {
+        const core = Math.random() < 0.13;
+        const arm = (Math.random() * 3) | 0;
+        const rn = core ? Math.pow(Math.random(), 0.8) * 0.16 : 0.06 + 0.94 * Math.pow(Math.random(), 0.55);
+        const wide = Math.random() < 0.5 ? rand(-0.36, 0.36) : rand(-0.14, 0.14);
+        const angle = core ? Math.random() * TAU : arm * TAU / 3 + rn * 8.6 + wide * (1 - rn * 0.18);
+        const y = core ? rand(-0.09, 0.09) : rand(-0.11, 0.11) * (1 - Math.abs(rn - 0.45) * 0.55);
+        p.galaxyData = { r: rn, angle, y };
+        p.galaxyTarget = {
+          u: 0, v: 0,
+          glyph: Math.random() < (core ? 0.22 : 0.66),
+          glyphSize: rand(0.016, 0.036), glyphLum: rand(0.65, 1),
+          size: rand(0.009, 0.022),
+          alpha: rand(0.62, 0.96), baseAlpha: rand(0.62, 0.96),
+          lum: rand(0.45, 1), hueSeed: rand(0, 360)
+        };
+      }
+      if (!p.targets.star) {
+        const th = Math.random() * TAU;
+        const lobe = Math.pow(Math.abs(Math.cos(2 * th)), 1.6);
+        const edge = 0.1 + 0.9 * lobe;
+        const rr = Math.random() < 0.55 ? (0.72 + 0.3 * Math.random()) * edge : 0.62 * Math.sqrt(Math.random());
+        p.targets.star = {
+          u: (Math.cos(th) * rr * Rpx) / hs,
+          v: (Math.sin(th) * rr * Rpx) / hs,
+          glyph: Math.random() < 0.58, glyphSize: rand(0.014, 0.026), glyphLum: rand(0.65, 1),
+          size: rand(0.010, 0.022),
+          alpha: rand(0.6, 0.95), lum: rand(0.5, 1), hueSeed: rand(0, 360)
+        };
+      }
+    }
+    objectTargetsBuilt = true;
+  }
+  function getActiveParticleMode(now) {
+    ensureObjectTargets();
+    if (objectMode === 'hearts') return viewMode;
+    if (objectMode === 'star') return starSecret.active ? 'classic' : 'star';
+    return 'galaxy';
+  }
+  function triggerStarSecret(now) {
+    if (objectMode !== 'star' || starSecret.active) return;
+    ensureObjectTargets();
+    const elapsed = Math.max(0, now - startTime);
+    for (let i = 0; i < heartParticles.length; i++) {
+      const p = heartParticles[i];
+      const st = particlePos(p, 'star', elapsed, now);
+      p.fromU = st.u; p.fromV = st.v;
+      p.morphStart = now;
+      p.morphDur = rand(1.2, 1.8);
+      p.swirlAmt = rand(0.35, 1.1) * (Math.random() < 0.5 ? -1 : 1);
+    }
+    starSecret.active = true;
+    starSecret.holdUntil = now + 7.5;
+    boost = Math.min(2, boost + 1.2);
+    spawnSparks();
+  }
   function particlePos(p, mode, elapsed, now) {
-    const tgt = p.targets[mode];
+    ensureObjectTargets();
+    let tgt = p.targets[mode];
+    if (mode === 'galaxy') {
+      const G = galaxyBasis();
+      const gd = p.galaxyData, gt = p.galaxyTarget;
+      const pr = projectGalaxyPoint(Math.cos(gd.angle) * gd.r * G.R, gd.y * G.R, Math.sin(gd.angle) * gd.r * G.R, G.cosY, G.sinY, G.cosP, G.sinP, G.focal);
+      gt.u = (pr.x - cx) / hs;
+      gt.v = (pr.y - cy) / hs;
+      const depth = clamp(0.5 + 0.5 * (pr.z / G.R), 0, 1);
+      gt.alpha = gt.baseAlpha * (0.25 + 0.75 * depth);
+      tgt = gt;
+    }
+    if (!tgt) tgt = p.targets.classic || p.targets.anatomical;
     const u0 = tgt.u, v0 = tgt.v;
     if (p.morphStart >= 0) {
       const mp = (now - p.morphStart) / p.morphDur;
@@ -1818,10 +1893,12 @@
 
   function drawParticleHeart(elapsed, now, pulse, beatEnv) {
     if (!heartParticles.length) return;
+    ensureObjectTargets();
     const r = smoothstep(0.25, 1.8, elapsed);
     if (r <= 0) return;
-    const introScale = 0.84 + 0.16 * easeOutBack(r);
-    const beatAmp = viewMode === 'secret' ? 0.022 : 0.05;
+    const isHeartObj = objectMode === 'hearts' || (objectMode === 'star' && starSecret.active);
+    const introScale = objectMode === 'hearts' ? 0.84 + 0.16 * easeOutBack(r) : 1;
+    const beatAmp = (objectMode === 'hearts' && viewMode === 'secret') ? 0.022 : (isHeartObj ? 0.05 : 0.012);
     const beat = 1 + (beatAmp + 0.032 * boost) * pulse * beatEnv;
     const frameSize = hs * introScale * beat;
     const alphaIn = Math.min(1, r * 1.15);
@@ -1829,7 +1906,8 @@
     // аура в цвет темы
     ctx.globalCompositeOperation = 'lighter';
     const acc = themeRgbAt(currentTheme, now, 0.55, 20);
-    const auraR = hs * (0.82 + 0.05 * pulse * beatEnv + 0.03 * boost);
+    const auraBase = objectMode === 'galaxy' ? galaxyBasis().R : (objectMode === 'star' && !starSecret.active ? starRadiusPx() * 1.6 : hs);
+    const auraR = auraBase * (0.82 + 0.05 * pulse * beatEnv + 0.03 * boost);
     const aa = (0.2 + 0.13 * pulse * beatEnv + 0.16 * boost) * alphaIn;
     const aur = ctx.createRadialGradient(cx, cy, 0, cx, cy, auraR);
     aur.addColorStop(0, `rgba(${acc.r},${acc.g},${acc.b},${aa})`);
@@ -1844,10 +1922,10 @@
     const boostA = 1 + 0.45 * pulse * beatEnv + 0.55 * boost;
     const boostS = 1 + 0.06 * pulse * beatEnv + 0.08 * boost;
     const wobMul = frameSize / 350;
-    const view = viewMode;
+    const view = getActiveParticleMode(now);
     const pR = Math.max(78, hs * 0.3);
     const pR2 = pR * pR;
-    const pointerOn = pointer.active && elapsed > 1.2 && bootDone;
+    const pointerOn = pointer.active && elapsed > 1.2 && bootDone && objectMode !== 'galaxy';
     const pointerX = pointer.x, pointerY = pointer.y;
 
     for (const p of heartParticles) {
@@ -2059,6 +2137,82 @@
     ctx.globalCompositeOperation = 'source-over';
   }
 
+  function drawGalaxyBackdrop(now, dt) {
+    initGalaxy3D();
+    if (!galaxyDrag.active) galaxyRot.yaw -= dt * 0.17;
+    const G = galaxyBasis();
+    const R = G.R, cyG = cy, focal = G.focal;
+    const birthP = smoothstep(0, 1, clamp((now - galaxyBornAt) / 2.4, 0, 1));
+    ctx.globalCompositeOperation = 'lighter';
+    const acc = themeRgbAt(currentTheme, now, 0.55, 20);
+    const auraR = R * 1.35;
+    const aur = ctx.createRadialGradient(cx, cyG, 0, cx, cyG, auraR);
+    aur.addColorStop(0, `rgba(${acc.r},${acc.g},${acc.b},0.24)`);
+    aur.addColorStop(0.48, `rgba(${acc.r},${acc.g},${acc.b},0.1)`);
+    aur.addColorStop(1, `rgba(${acc.r},${acc.g},${acc.b},0)`);
+    ctx.fillStyle = aur; ctx.fillRect(cx - auraR, cyG - auraR, auraR * 2, auraR * 2);
+    for (let i = 0; i < galaxy3D.clouds.length; i++) {
+      const c = galaxy3D.clouds[i];
+      const r = c.r * R;
+      const pr = projectGalaxyPoint(Math.cos(c.angle) * r, c.y * R, Math.sin(c.angle) * r, G.cosY, G.sinY, G.cosP, G.sinP, focal);
+      const tw = 0.72 + 0.28 * Math.sin(now * c.twS + c.twP);
+      const sizePx = c.size * R * pr.sc * 2.7;
+      ctx.globalAlpha = clamp(c.alpha * tw * (0.35 + 0.65 * birthP), 0, 1);
+      ctx.drawImage(getThemedSprite(currentTheme, c.lum, now, c.hueSeed), pr.x - sizePx / 2, pr.y - sizePx / 2, sizePx, sizePx);
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  function drawGalaxyBlackHole(now) {
+    const G = galaxyBasis();
+    const R = G.R, cyG = cy;
+    const birthP = smoothstep(0, 1, clamp((now - galaxyBornAt) / 2.4, 0, 1));
+    if (birthP <= 0.01) return;
+    const hi = themeRgbAt(currentTheme, now, 0.97, 10);
+    const ac = themeRgbAt(currentTheme, now, 0.6, 10);
+    const grow = 1 - Math.pow(1 - birthP, 3);
+    const bhR = Math.max(2, R * 0.072 * grow);
+    ctx.globalCompositeOperation = 'lighter';
+    if (birthP < 0.8) {
+      const fp = birthP / 0.8;
+      const br = R * (0.03 + 0.26 * (1 - Math.pow(1 - fp, 2)));
+      const fg = ctx.createRadialGradient(cx, cyG, 0, cx, cyG, br * 1.7);
+      fg.addColorStop(0, `rgba(${hi.r},${hi.g},${hi.b},${0.45 * (1 - fp)})`);
+      fg.addColorStop(1, `rgba(${ac.r},${ac.g},${ac.b},0)`);
+      ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(cx, cyG, br * 1.7, 0, TAU); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx, cyG, br, 0, TAU);
+      ctx.strokeStyle = `rgba(${hi.r},${hi.g},${hi.b},${0.65 * (1 - fp)})`;
+      ctx.lineWidth = 2 + 4 * (1 - fp);
+      ctx.shadowColor = `rgba(${hi.r},${hi.g},${hi.b},0.8)`; ctx.shadowBlur = 14; ctx.stroke(); ctx.shadowBlur = 0;
+    }
+    const hg = ctx.createRadialGradient(cx, cyG, bhR * 0.4, cx, cyG, bhR * 4.6);
+    hg.addColorStop(0, `rgba(${hi.r},${hi.g},${hi.b},0.5)`);
+    hg.addColorStop(0.32, `rgba(${ac.r},${ac.g},${ac.b},0.25)`);
+    hg.addColorStop(1, `rgba(${ac.r},${ac.g},${ac.b},0)`);
+    ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(cx, cyG, bhR * 4.6, 0, TAU); ctx.fill();
+    const discSq = Math.max(0.12, Math.abs(G.cosP));
+    const discTilt = G.sinY * 0.12;
+    for (let k = 0; k < 3; k++) {
+      const dx = R * (0.24 - k * 0.045) * grow, dy = dx * discSq;
+      ctx.beginPath(); ctx.ellipse(cx, cyG, dx, dy, discTilt, 0, TAU);
+      ctx.strokeStyle = `rgba(${hi.r},${hi.g},${hi.b},${0.3 - k * 0.07})`;
+      ctx.lineWidth = Math.max(1.2, bhR * (0.26 - k * 0.05));
+      ctx.shadowColor = `rgba(${hi.r},${hi.g},${hi.b},0.8)`; ctx.shadowBlur = 14; ctx.stroke();
+    }
+    ctx.shadowBlur = 0;
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = '#000';
+    ctx.beginPath(); ctx.arc(cx, cyG, bhR * 1.08, 0, TAU); ctx.fill();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.beginPath(); ctx.arc(cx, cyG, bhR * 1.16, 0, TAU);
+    ctx.strokeStyle = `rgba(${hi.r},${hi.g},${hi.b},0.95)`;
+    ctx.lineWidth = Math.max(1.3, bhR * 0.11);
+    ctx.shadowColor = `rgba(${hi.r},${hi.g},${hi.b},0.95)`; ctx.shadowBlur = 16; ctx.stroke(); ctx.shadowBlur = 0;
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
   function drawStarPrototype(now) {
     const small = Math.min(w, h) < 560;
     const R = Math.min(w * (small ? 0.28 : 0.2), h * 0.24, 190);
@@ -2094,25 +2248,6 @@
     };
     starRays(4, 0, R * 1.35 * pulse, 0.15, 1);
     starRays(4, Math.PI / 4, R * 0.65 * pulse, 0.09, 0.8);
-    const nOrb = small ? 26 : 42;
-    for (let i = 0; i < nOrb; i++) {
-      const a = now * (0.35 + (i % 5) * 0.06) * (i % 2 ? -1 : 1) + i * 2.399;
-      const rr = R * (1.35 + ((i * 0.618) % 1) * 0.95);
-      const yy = rr * (0.42 + 0.3 * Math.sin(i * 1.7));
-      const px = x + Math.cos(a) * rr, py = y + Math.sin(a) * yy;
-      const lum = 0.45 + 0.5 * ((i * 0.37) % 1);
-      if (i % 3 === 0) {
-        ctx.globalAlpha = 0.55 + 0.3 * Math.sin(now * 1.7 + i);
-        ctx.font = `bold ${Math.round(clamp(R * 0.055, 7, 12))}px Consolas, "Courier New", monospace`;
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillStyle = themeCssAt(currentTheme, now, lum, i * 29);
-        ctx.fillText(CHARS[(Math.floor(now * 0.7 + i * 3.1)) % CHARS.length], px, py);
-      } else {
-        const sz = R * 0.06;
-        ctx.globalAlpha = 0.5 + 0.35 * Math.sin(now * 2 + i);
-        ctx.drawImage(getThemedSprite(currentTheme, lum, now, i * 23), px - sz / 2, py - sz / 2, sz, sz);
-      }
-    }
     ctx.globalAlpha = 1;
     const cr = R * 0.5 * pulse;
     const core = ctx.createRadialGradient(x - cr * 0.3, y - cr * 0.34, cr * 0.04, x, y, cr * 1.12);
@@ -2258,6 +2393,13 @@
     const small = Math.min(w, h) < 560;
     hs = Math.min(w * (small ? 0.72 : 0.5), h * 0.5, 560);
     cy = h * 0.43;
+    if (heartParticles.length) {
+      objectTargetsBuilt = false;
+      for (let i = 0; i < heartParticles.length; i++) {
+        if (heartParticles[i].targets) heartParticles[i].targets.star = null;
+      }
+      ensureObjectTargets();
+    }
     initRain();
     initSnow();
     buildKira();
@@ -2830,18 +2972,19 @@
 
     drawRain(dt, now);
 
-    if (objectTrans) {
-      drawObjectTransition(now);
-    } else if (objectMode === 'hearts') {
+    if (objectMode === 'hearts') {
       drawOrbit(false, elapsed, now, pulse, beatEnv);
       drawRings(false, elapsed, now, pulse, beatEnv);
       drawParticleHeart(elapsed, now, pulse, beatEnv);
       drawOrbit(true, elapsed, now, pulse, beatEnv);
       drawRings(true, elapsed, now, pulse, beatEnv);
     } else if (objectMode === 'galaxy') {
-      drawGalaxy3D(elapsed, now, dt);
+      drawGalaxyBackdrop(now, dt);
+      drawParticleHeart(elapsed, now, pulse, beatEnv);
+      drawGalaxyBlackHole(now);
     } else {
-      drawStarPrototype(now);
+      if (!starSecret.active) drawStarPrototype(now);
+      drawParticleHeart(elapsed, now, pulse, beatEnv);
     }
     drawSparks(dt, now);
     drawKira(elapsed, now, pulse, beatEnv);
@@ -2867,6 +3010,21 @@
     if (secret.active && now > secret.holdUntil) {
       secret.active = false;
       switchView(heartMode, 1.6, 2.2);
+    }
+    if (starSecret.active && objectMode === 'star' && now > starSecret.holdUntil) {
+      ensureObjectTargets();
+      const el2 = Math.max(0, now - startTime);
+      for (let i = 0; i < heartParticles.length; i++) {
+        const p = heartParticles[i];
+        const st = particlePos(p, 'classic', el2, now);
+        p.fromU = st.u; p.fromV = st.v;
+        p.morphStart = now;
+        p.morphDur = rand(1.2, 1.8);
+        p.swirlAmt = rand(0.35, 1.1) * (Math.random() < 0.5 ? -1 : 1);
+      }
+      starSecret.active = false;
+      boost = Math.min(2, boost + 0.8);
+      spawnSparks();
     }
     if (currentTheme === 'rainbow' && now - lastCssThemeUpdate > 0.1) {
       lastCssThemeUpdate = now;
@@ -2912,15 +3070,27 @@
   }
   function setObject(obj) {
     if (obj === objectMode) return;
+    ensureObjectTargets();
     const now = performance.now() / 1000;
-    const prev = objectMode;
-    if (secret.active) { secret.active = false; switchView(heartMode, 0.8, 1.2); }
-    if (obj === 'galaxy') initGalaxy3D();
-    startObjectTransition(prev, obj, now);
+    const elapsed = Math.max(0, now - startTime);
+    const prevMode = getActiveParticleMode(now);
+    if (heartParticles.length) {
+      for (let i = 0; i < heartParticles.length; i++) {
+        const p = heartParticles[i];
+        const st = particlePos(p, prevMode, elapsed, now);
+        p.fromU = st.u; p.fromV = st.v;
+        p.morphStart = now;
+        p.morphDur = rand(1.1, 1.7);
+        p.swirlAmt = rand(0.35, 1.1) * (Math.random() < 0.5 ? -1 : 1);
+      }
+    }
+    if (secret.active) { secret.active = false; viewMode = heartMode; }
+    starSecret.active = false;
+    objectTrans = null;
     objectMode = obj;
     objectBtns.forEach(b => b.classList.toggle('active', b.dataset.object === obj));
     if (heartModesRow) heartModesRow.classList.toggle('hidden', obj !== 'hearts');
-    if (obj === 'galaxy') galaxyBornAt = now + OBJECT_TRANS_DUR;
+    if (obj === 'galaxy') { initGalaxy3D(); galaxyBornAt = now + 0.9; }
     starTapTimes = [];
     galaxyDrag.active = false;
     galaxyDrag.id = null;
@@ -3375,15 +3545,14 @@
       return;
     }
     if (objectMode === 'star') {
-      if (objectTrans) return;
       const R = starRadiusPx();
-      if (Math.hypot(e.clientX - cx, e.clientY - cy) <= Math.max(120, R * 1.6)) {
+      if (!starSecret.active && Math.hypot(e.clientX - cx, e.clientY - cy) <= Math.max(120, R * 1.6)) {
         starTapTimes = starTapTimes.filter(t0 => now - t0 < 2.2);
         starTapTimes.push(now);
         starTapFlash = now;
         if (starTapTimes.length >= 3) {
           starTapTimes = [];
-          setObject('hearts');
+          triggerStarSecret(now);
         }
       }
       return;

@@ -1,4 +1,4 @@
-const CACHE = 'kira-app-v7';
+const CACHE = 'kira-app-v8';
 const ASSETS = [
   './',
   './index.html',
