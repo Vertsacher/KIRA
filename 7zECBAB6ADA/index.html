@@ -1,0 +1,3042 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KIRA</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="KIRA">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    overflow: hidden;
+    background: #000;
+    color: #ff2e40;
+    font-family: "Consolas", "Courier New", monospace;
+    -webkit-font-smoothing: antialiased;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  html, body { touch-action: none; }
+
+  /* подпись в правом углу */
+  #signature {
+    position: fixed;
+    top: clamp(14px, 2.4vh, 28px);
+    right: clamp(16px, 2.6vw, 36px);
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: clamp(11px, 1.15vw, 14px);
+    letter-spacing: 0.13em;
+    color: #ff2e40;
+    text-shadow: 0 0 6px rgba(255, 40, 60, .85), 0 0 18px rgba(220, 15, 40, .5);
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    animation:
+      sigIn .9s ease 2.25s forwards,
+      sigPulse 1.06s ease-in-out 3.2s infinite;
+  }
+  #signature span {
+    position: relative;
+    display: inline-block;
+    animation: sigJitter 6.2s steps(1, end) 3.2s infinite;
+  }
+  #signature span::before,
+  #signature span::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  #signature span::before { color: #ff8d8d; clip-path: inset(0 0 55% 0); animation: sigSliceA 5.7s linear 3.6s infinite; }
+  #signature span::after  { color: #a41126; clip-path: inset(52% 0 0 0); animation: sigSliceB 6.4s linear 4.1s infinite; }
+
+  @keyframes sigIn { to { opacity: .92; } }
+  @keyframes sigPulse {
+    0%, 100% { filter: brightness(1); }
+    10% { filter: brightness(1.65); }
+    24% { filter: brightness(1.18); }
+    34% { filter: brightness(1.5); }
+    50%, 98% { filter: brightness(1); }
+    99% { filter: brightness(1.35); }
+  }
+  @keyframes sigJitter {
+    0%, 90%, 100% { transform: translate(0, 0); }
+    91% { transform: translate(-1px, 1px); }
+    92% { transform: translate(2px, -1px); }
+    93% { transform: translate(0, 0); }
+    96% { transform: translate(1px, 0); }
+    97% { transform: translate(0, 0); }
+  }
+  @keyframes sigSliceA {
+    0%, 90%, 100% { opacity: 0; transform: translate(0, 0); }
+    91% { opacity: .75; transform: translate(-3px, -1px); }
+    92% { opacity: 0; transform: translate(0, 0); }
+    94% { opacity: .55; transform: translate(2px, 1px); }
+    95% { opacity: 0; transform: translate(0, 0); }
+    98% { opacity: .4; transform: translate(-1px, 0); }
+    99% { opacity: 0; transform: translate(0, 0); }
+  }
+  @keyframes sigSliceB {
+    0%, 88%, 100% { opacity: 0; transform: translate(0, 0); }
+    89% { opacity: .6; transform: translate(3px, 1px); }
+    90% { opacity: 0; transform: translate(0, 0); }
+    95% { opacity: .5; transform: translate(-2px, 0); }
+    96% { opacity: 0; transform: translate(0, 0); }
+  }
+
+  /* переключатель типа сердца */
+  #controls {
+    position: fixed;
+    top: clamp(14px, 2.4vh, 28px);
+    left: clamp(16px, 2.6vw, 36px);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: clamp(9px, 0.95vw, 11px);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: ctrlIn .8s ease 2.6s forwards;
+    user-select: none;
+  }
+  @keyframes ctrlIn { to { opacity: 1; } }
+  #controls .lbl { color: rgba(255, 80, 95, .34); pointer-events: none; }
+  #controls .sep { color: rgba(255, 80, 95, .28); pointer-events: none; }
+  #controls button {
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    background: none;
+    border: 0;
+    padding: 6px 2px;
+    cursor: pointer;
+    color: rgba(255, 130, 140, .48);
+    transition: color .25s ease, text-shadow .25s ease;
+  }
+  #controls button:hover { color: #ff616d; }
+  #controls button.active {
+    color: #ff3244;
+    text-shadow: 0 0 9px rgba(255, 40, 60, .9), 0 0 22px rgba(220, 15, 40, .5);
+  }
+  #controls button:focus-visible { outline: 1px solid rgba(255, 80, 95, .6); outline-offset: 2px; }
+  @media (max-width: 420px) {
+    #controls .lbl { display: none; }
+  }
+  /* ═══ темы, док управления, мета, заставка ═══ */
+  :root {
+    color-scheme: dark;
+    --acc-rgb: 255, 46, 64;
+    --acc-hi: rgb(255, 138, 143);
+    --ui-font: "Consolas", "Courier New", monospace;
+  }
+  #signature {
+    top: calc(env(safe-area-inset-top, 0px) + clamp(12px, 2.2vh, 26px));
+    right: calc(env(safe-area-inset-right, 0px) + clamp(14px, 2.4vw, 34px));
+    color: rgb(var(--acc-rgb));
+    text-shadow: 0 0 6px rgba(var(--acc-rgb), .85), 0 0 18px rgba(var(--acc-rgb), .5);
+    opacity: 0;
+    animation: none;
+  }
+  body.live #signature {
+    animation: sigIn .9s ease 2.25s forwards, sigPulse 1.06s ease-in-out 3.2s infinite;
+  }
+  #signature span::before { color: var(--acc-hi); }
+  #signature span::after { color: rgba(var(--acc-rgb), .55); }
+  #controls { display: none !important; }
+
+  #meta {
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) + clamp(36px, 5.8vh, 58px));
+    left: calc(env(safe-area-inset-left, 0px) + clamp(14px, 2.4vw, 34px));
+    font-family: var(--ui-font);
+    font-size: clamp(9px, 1.02vw, 12px);
+    line-height: 1.75;
+    letter-spacing: 0.12em;
+    color: rgba(var(--acc-rgb), .74);
+    text-shadow: 0 0 8px rgba(var(--acc-rgb), .45);
+    white-space: pre;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1s ease;
+    z-index: 12;
+  }
+  body.live #meta { opacity: .92; }
+  #meta .dim { opacity: .45; }
+
+  #greeting {
+    position: fixed;
+    left: 50%;
+    transform: translate(-50%, 10px);
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: clamp(16px, 2.2vw, 26px);
+    letter-spacing: 0.05em;
+    color: rgb(var(--acc-rgb));
+    text-shadow: 0 0 12px rgba(var(--acc-rgb), .85), 0 0 34px rgba(var(--acc-rgb), .45);
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.5s ease, transform 1.5s ease;
+    z-index: 11;
+  }
+  #greeting.show { opacity: 1; transform: translate(-50%, 0); }
+  #greeting .star { font-style: normal; font-size: .66em; letter-spacing: .2em; opacity: .8; vertical-align: middle; }
+  #greeting.hidden { display: none; }
+
+  #dock {
+    position: fixed;
+    left: 50%;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(8px, 2vh, 18px));
+    transform: translate(-50%, 14px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 7px 14px;
+    width: max-content;
+    max-width: calc(100vw - 16px);
+    padding: 8px 16px;
+    background: rgba(10, 2, 5, 0.68);
+    border: 1px solid rgba(var(--acc-rgb), .2);
+    border-radius: 999px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .55), 0 0 24px rgba(var(--acc-rgb), .06);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    font-family: var(--ui-font);
+    font-size: clamp(9px, 1vw, 11px);
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: rgba(var(--acc-rgb), .55);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .8s ease, transform .8s ease;
+    z-index: 30;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  body.live #dock { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+  #dock .row { display: flex; align-items: center; gap: 3px; flex-wrap: nowrap; }
+  #dock .row.colors { gap: 7px; }
+  #dock .sep { width: 1px; height: 14px; background: rgba(var(--acc-rgb), .22); flex: none; }
+  #dock button.mode {
+    font: inherit; letter-spacing: inherit; text-transform: inherit;
+    background: none; border: 0; padding: 5px 6px; border-radius: 999px;
+    cursor: pointer; color: rgba(var(--acc-rgb), .5);
+    transition: color .2s ease, background .2s ease, text-shadow .2s ease;
+    white-space: nowrap;
+  }
+  #dock button.mode:hover { color: rgba(var(--acc-rgb), .9); }
+  #dock button.mode.active {
+    color: rgb(var(--acc-rgb));
+    background: rgba(var(--acc-rgb), .1);
+    text-shadow: 0 0 10px rgba(var(--acc-rgb), .8);
+  }
+  #dock .swatch {
+    width: 18px; height: 18px; padding: 0; border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .18);
+    cursor: pointer; position: relative; flex: none;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  #dock .swatch:hover { transform: scale(1.14); }
+  #dock .swatch.active {
+    box-shadow: 0 0 0 2px #0a0205, 0 0 0 3px rgba(255, 255, 255, .72), 0 0 14px rgba(255, 255, 255, .25);
+    transform: scale(1.05);
+  }
+  #dock .swatch.red    { background: radial-gradient(circle at 35% 30%, #ff5a62, #c2172d 55%, #5d0715); }
+  #dock .swatch.gold   { background: radial-gradient(circle at 35% 30%, #fff3b0, #f2b632 55%, #7a4a08); }
+  #dock .swatch.purple { background: radial-gradient(circle at 35% 30%, #d39bff, #8a2be2 55%, #3d0e67); }
+  #dock .swatch.blue   { background: radial-gradient(circle at 35% 30%, #8ec5ff, #2468e8 55%, #0b245e); }
+  #dock .swatch.white  { background: radial-gradient(circle at 35% 30%, #ffffff, #cfd4dd 55%, #7d8494); }
+  #dock .swatch.rainbow {
+    background: conic-gradient(from 0deg, #ff3b4c, #ffb347, #f9f871, #56e39f, #39b9ff, #9d6bff, #ff5ab8, #ff3b4c);
+  }
+  #dock button.icon {
+    width: 30px; height: 30px; padding: 0; border-radius: 50%;
+    background: rgba(var(--acc-rgb), .08);
+    border: 1px solid rgba(var(--acc-rgb), .22);
+    color: rgb(var(--acc-rgb));
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; flex: none;
+    transition: background .2s ease, opacity .2s ease, box-shadow .2s ease;
+  }
+  #dock button.icon:hover { background: rgba(var(--acc-rgb), .18); box-shadow: 0 0 12px rgba(var(--acc-rgb), .35); }
+  #dock button.icon svg { width: 15px; height: 15px; display: block; fill: currentColor; }
+  #dock button.icon.off { opacity: .45; }
+  #dock button.icon.off .wave { display: none; }
+  #dock button:focus-visible, #dock .swatch:focus-visible { outline: 1px solid rgba(var(--acc-rgb), .7); outline-offset: 2px; }
+
+  #boot {
+    position: fixed; inset: 0; z-index: 100;
+    background: #000;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+    font-family: var(--ui-font);
+    transition: opacity .65s ease, visibility .65s ease;
+  }
+  #boot.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+  .boot-box { width: min(86vw, 560px); }
+  .boot-lines {
+    font-size: clamp(11px, 1.3vw, 14px);
+    line-height: 2;
+    letter-spacing: 0.05em;
+    color: rgba(var(--acc-rgb), .78);
+    text-shadow: 0 0 8px rgba(var(--acc-rgb), .4);
+    min-height: 14.5em;
+  }
+  .boot-lines .ln { opacity: 0; transform: translateY(3px); animation: lnIn .22s ease forwards; white-space: pre-wrap; word-break: break-word; }
+  .boot-lines .ln.hot { color: rgb(var(--acc-rgb)); text-shadow: 0 0 12px rgba(var(--acc-rgb), .85), 0 0 30px rgba(var(--acc-rgb), .45); }
+  @keyframes lnIn { to { opacity: 1; transform: none; } }
+  .boot-bar {
+    margin-top: 14px; height: 2px; background: rgba(var(--acc-rgb), .16);
+    position: relative; overflow: hidden;
+  }
+  .boot-bar i {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 0%;
+    background: rgb(var(--acc-rgb));
+    box-shadow: 0 0 12px rgba(var(--acc-rgb), .9);
+    transition: width .3s linear;
+  }
+  .boot-skip {
+    margin-top: 14px;
+    font-size: clamp(9px, 1vw, 11px);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(var(--acc-rgb), .4);
+    animation: skipPulse 2.2s ease-in-out infinite;
+  }
+  @keyframes skipPulse { 0%, 100% { opacity: .45; } 50% { opacity: .95; } }
+
+  @media (max-width: 720px) {
+    #dock {
+      flex-direction: column;
+      gap: 3px;
+      padding: 7px 12px 8px;
+      border-radius: 20px;
+      width: max-content;
+      max-width: calc(100vw - 12px);
+    }
+    #dock .row { gap: 1px; }
+    #dock .row.colors { gap: 7px; padding: 2px 0; }
+    #dock button.mode { padding: 5px 5px; letter-spacing: 0.06em; font-size: 9px; }
+    #dock .swatch { width: 19px; height: 19px; }
+    #dock button.icon { width: 28px; height: 28px; }
+    #dock .sep { display: none; }
+    #meta { line-height: 1.6; }
+  }
+  @media (max-width: 380px) {
+    #dock button.mode { font-size: 8.2px; padding: 5px 4px; letter-spacing: 0.03em; }
+    #dock { padding-left: 9px; padding-right: 9px; }
+  }
+  @media (max-height: 480px) {
+    #greeting { display: none; }
+    #meta { top: calc(env(safe-area-inset-top, 0px) + 30px); line-height: 1.45; font-size: 9px; }
+    #signature { font-size: 10px; }
+    #dock { padding-top: 5px; padding-bottom: 5px; }
+  }
+  /* ═══ правки: код-надпись, палитра-поповер, кнопка цвета ═══ */
+  #greeting {
+    font-family: var(--ui-font);
+    font-style: normal;
+    font-weight: 700;
+    font-size: clamp(13px, 1.95vw, 22px);
+    letter-spacing: 0.05em;
+    white-space: pre;
+    text-transform: none;
+  }
+  #greeting .star { display: none; }
+  #paletteBtn .dot {
+    width: 15px; height: 15px; border-radius: 50%; display: block;
+    border: 1px solid rgba(255, 255, 255, .35);
+  }
+  #paletteBtn[data-theme="red"] .dot    { background: radial-gradient(circle at 35% 30%, #ff5a62, #c2172d 55%, #5d0715); }
+  #paletteBtn[data-theme="gold"] .dot   { background: radial-gradient(circle at 35% 30%, #fff3b0, #f2b632 55%, #7a4a08); }
+  #paletteBtn[data-theme="purple"] .dot { background: radial-gradient(circle at 35% 30%, #d39bff, #8a2be2 55%, #3d0e67); }
+  #paletteBtn[data-theme="blue"] .dot   { background: radial-gradient(circle at 35% 30%, #8ec5ff, #2468e8 55%, #0b245e); }
+  #paletteBtn[data-theme="white"] .dot  { background: radial-gradient(circle at 35% 30%, #ffffff, #cfd4dd 55%, #7d8494); }
+  #paletteBtn[data-theme="rainbow"] .dot{ background: conic-gradient(from 0deg, #ff3b4c, #ffb347, #f9f871, #56e39f, #39b9ff, #9d6bff, #ff5ab8, #ff3b4c); }
+  .palette-pop {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 12px);
+    transform: translate(-50%, 8px) scale(.96);
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px;
+    background: rgba(10, 2, 5, .9);
+    border: 1px solid rgba(var(--acc-rgb), .28);
+    border-radius: 999px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .6), 0 0 24px rgba(var(--acc-rgb), .12);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+    z-index: 40;
+  }
+  .palette-pop.open { opacity: 1; pointer-events: auto; transform: translate(-50%, 0) scale(1); }
+  .palette-pop .swatch { width: 23px; height: 23px; }
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<div id="meta" aria-hidden="true"></div>
+<div id="greeting"></div>
+
+<div id="dock">
+  <div class="row modes">
+    <button type="button" class="mode active" data-mode="anatomical">анатомическое</button>
+    <button type="button" class="mode" data-mode="classic">классическое</button>
+    <button type="button" class="mode" data-mode="code">кодовое</button>
+    <button type="button" class="mode" data-mode="neon">контурное</button>
+  </div>
+  <span class="sep"></span>
+  <div class="row tools">
+    <button type="button" class="icon paletteBtn" id="paletteBtn" data-theme="red" aria-label="выбрать цвет" aria-expanded="false" title="цвета (C)">
+      <span class="dot"></span>
+    </button>
+    <button type="button" class="icon off" id="soundBtn" aria-label="звук" aria-pressed="false" title="звук (M)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5c1.2 1 1.2 5 0 6M18.5 6c2.4 2.1 2.4 9.9 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <button type="button" class="icon" id="fsBtn" aria-label="на весь экран" title="на весь экран (F)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2H6v3H4zm11-5h5v5h-2V6h-3V4zM4 15h2v3h3v2H4v-5zm14 0h2v5h-5v-2h3v-3z"/></svg>
+    </button>
+  </div>
+  <div id="palettePop" class="palette-pop" role="menu" aria-label="цвета">
+    <button type="button" class="swatch red active" data-theme="red" aria-label="красный" title="красный"></button>
+    <button type="button" class="swatch gold" data-theme="gold" aria-label="золотой" title="золотой"></button>
+    <button type="button" class="swatch purple" data-theme="purple" aria-label="фиолетовый" title="фиолетовый"></button>
+    <button type="button" class="swatch blue" data-theme="blue" aria-label="синий" title="синий"></button>
+    <button type="button" class="swatch white" data-theme="white" aria-label="белый" title="белый"></button>
+    <button type="button" class="swatch rainbow" data-theme="rainbow" aria-label="переливающийся" title="переливающийся"></button>
+  </div>
+</div>
+
+<div id="boot">
+  <div class="boot-box">
+    <div class="boot-lines" id="bootLines"></div>
+    <div class="boot-bar"><i id="bootBar"></i></div>
+    <div class="boot-skip">нажми, чтобы пропустить и включить звук</div>
+  </div>
+</div>
+
+<div id="signature"><span data-text="by Korvin&lt;3">by Korvin&lt;3</span></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const canvas = document.getElementById('scene');
+  const ctx = canvas.getContext('2d');
+  const modeBtns = Array.from(document.querySelectorAll('#dock button.mode'));
+  const swatches = Array.from(document.querySelectorAll('#dock .swatch'));
+  const soundBtn = document.getElementById('soundBtn');
+  const fsBtn = document.getElementById('fsBtn');
+  const paletteBtn = document.getElementById('paletteBtn');
+  const palettePop = document.getElementById('palettePop');
+  const metaEl = document.getElementById('meta');
+  const greetingEl = document.getElementById('greeting');
+  const bootEl = document.getElementById('boot');
+  const bootLinesEl = document.getElementById('bootLines');
+  const bootBarEl = document.getElementById('bootBar');
+
+  const TAU = Math.PI * 2;
+  const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&@+=<>*/[]{}?!';
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  const smoothstep = (a, b, x) => {
+    const t = clamp((x - a) / (b - a), 0, 1);
+    return t * t * (3 - 2 * t);
+  };
+  const easeOutBack = (t) => {
+    const c1 = 1.70158, c3 = c1 + 1;
+    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+  };
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // ─── геометрия сердечка (для классического и трейлов) ───
+  function heartXY(t) {
+    const s = Math.sin(t);
+    return [
+      16 * s * s * s,
+      13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)
+    ];
+  }
+  const HEART = (() => {
+    let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+    for (let i = 0; i < 2000; i++) {
+      const p = heartXY((i / 2000) * TAU);
+      if (p[0] < minX) minX = p[0];
+      if (p[0] > maxX) maxX = p[0];
+      if (p[1] < minY) minY = p[1];
+      if (p[1] > maxY) maxY = p[1];
+    }
+    return { midX: (minX + maxX) / 2, midY: (minY + maxY) / 2, width: maxX - minX, height: maxY - minY };
+  })();
+
+  // ─── энергия: палитра и спрайты свечения ───
+  const ENERGY_COLORS = [
+    { r: 255, g: 38,  b: 54,  w: 0.32 },
+    { r: 216, g: 18,  b: 42,  w: 0.24 },
+    { r: 150, g: 14,  b: 36,  w: 0.20 },
+    { r: 255, g: 82,  b: 78,  w: 0.09 },
+    { r: 255, g: 214, b: 206, w: 0.03 },
+    { r: 88,  g: 7,   b: 20,  w: 0.12 }
+  ];
+  function pickEnergy() {
+    let r = Math.random();
+    for (let i = 0; i < ENERGY_COLORS.length; i++) {
+      r -= ENERGY_COLORS[i].w;
+      if (r <= 0) return i;
+    }
+    return 0;
+  }
+  function makeSprite(c, size) {
+    const cv = document.createElement('canvas');
+    cv.width = cv.height = size;
+    const g = cv.getContext('2d');
+    const h = size / 2;
+    const grad = g.createRadialGradient(h, h, 0, h, h, h);
+    grad.addColorStop(0.00, 'rgba(255,255,255,0.95)');
+    grad.addColorStop(0.11, `rgba(${c.r},${c.g},${c.b},0.95)`);
+    grad.addColorStop(0.40, `rgba(${c.r},${c.g},${c.b},0.34)`);
+    grad.addColorStop(1.00, `rgba(${c.r},${c.g},${c.b},0)`);
+    g.fillStyle = grad;
+    g.fillRect(0, 0, size, size);
+    return cv;
+  }
+  // ─── темы и цветные спрайты частиц ───
+  const THEMES = {
+    red:     { hue: 352, sat: 88, l0: 7,  l1: 62, rainbow: false, name: 'красный' },
+    gold:    { hue: 42,  sat: 92, l0: 9,  l1: 60, rainbow: false, name: 'золотой' },
+    purple:  { hue: 278, sat: 86, l0: 8,  l1: 64, rainbow: false, name: 'фиолетовый' },
+    blue:    { hue: 216, sat: 92, l0: 7,  l1: 60, rainbow: false, name: 'синий' },
+    white:   { hue: 222, sat: 8,  l0: 8,  l1: 86, rainbow: false, name: 'белый' },
+    rainbow: { hue: 0,   sat: 92, l0: 8,  l1: 60, rainbow: true,  name: 'переливающийся' }
+  };
+  const THEME_KEYS = Object.keys(THEMES);
+  let currentTheme = 'red';
+  function hslToRgb(h, s, l) {
+    h = ((h % 360) + 360) % 360;
+    s = clamp(s, 0, 100) / 100;
+    l = clamp(l, 0, 100) / 100;
+    const c = (1 - Math.abs(2 * l - 1)) * s;
+    const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+    const m = l - c / 2;
+    let r = 0, g = 0, b = 0;
+    if (h < 60) { r = c; g = x; }
+    else if (h < 120) { r = x; g = c; }
+    else if (h < 180) { g = c; b = x; }
+    else if (h < 240) { g = x; b = c; }
+    else if (h < 300) { r = x; b = c; }
+    else { r = c; b = x; }
+    return { r: Math.round((r + m) * 255), g: Math.round((g + m) * 255), b: Math.round((b + m) * 255) };
+  }
+  function themeHueAt(themeKey, now, seed) {
+    const th = THEMES[themeKey] || THEMES.red;
+    if (!th.rainbow) return th.hue;
+    return (((now * 58 + (seed || 0)) % 360) + 360) % 360;
+  }
+  function themeRgbAt(themeKey, now, lum, seed) {
+    const th = THEMES[themeKey] || THEMES.red;
+    const l = th.l0 + (th.l1 - th.l0) * Math.pow(clamp(lum, 0, 1), 0.9);
+    return hslToRgb(themeHueAt(themeKey, now, seed), th.sat, l);
+  }
+  function themeCssAt(themeKey, now, lum, seed) {
+    const c = themeRgbAt(themeKey, now, lum, seed);
+    return `rgb(${c.r},${c.g},${c.b})`;
+  }
+  function makeTintedSprite(r, g, b) {
+    const size = 64;
+    const cv = document.createElement('canvas');
+    cv.width = cv.height = size;
+    const c2 = cv.getContext('2d');
+    const hh = size / 2;
+    const grad = c2.createRadialGradient(hh, hh, 0, hh, hh, hh);
+    grad.addColorStop(0.00, `rgba(${Math.min(255, r + 110)},${Math.min(255, g + 90)},${Math.min(255, b + 95)},0.95)`);
+    grad.addColorStop(0.16, `rgba(${Math.min(255, r + 30)},${Math.min(255, g + 20)},${Math.min(255, b + 20)},0.95)`);
+    grad.addColorStop(0.42, `rgba(${r},${g},${b},0.4)`);
+    grad.addColorStop(1.00, `rgba(${r},${g},${b},0)`);
+    c2.fillStyle = grad;
+    c2.fillRect(0, 0, size, size);
+    return cv;
+  }
+  const themedSpriteCache = new Map();
+  function getThemedSprite(themeKey, lum, now, seed) {
+    const th = THEMES[themeKey] || THEMES.red;
+    const lumIdx = Math.round(clamp(lum, 0, 1) * 12);
+    let hueQ = 0;
+    if (th.rainbow) hueQ = (Math.round(themeHueAt(themeKey, now, seed) / 15) * 15) % 360;
+    const key = themeKey + '|' + lumIdx + '|' + hueQ;
+    let sp = themedSpriteCache.get(key);
+    if (!sp) {
+      const ql = lumIdx / 12;
+      const hue = th.rainbow ? hueQ : th.hue;
+      const rgb = hslToRgb(hue, th.sat, th.l0 + (th.l1 - th.l0) * Math.pow(ql, 0.9));
+      sp = makeTintedSprite(rgb.r, rgb.g, rgb.b);
+      themedSpriteCache.set(key, sp);
+    }
+    return sp;
+  }
+  const LUM_POOL = [0.14, 0.32, 0.5, 0.68, 0.84, 0.96, 1.0];
+  const LUM_WEIGHTS = [0.13, 0.2, 0.22, 0.2, 0.13, 0.08, 0.04];
+  function pickLum() {
+    let r = Math.random();
+    for (let i = 0; i < LUM_POOL.length; i++) { r -= LUM_WEIGHTS[i]; if (r <= 0) return LUM_POOL[i]; }
+    return 0.8;
+  }
+  function plural(n, one, few, many) {
+    const n10 = n % 10, n100 = n % 100;
+    if (n10 === 1 && n100 !== 11) return one;
+    if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return few;
+    return many;
+  }
+
+  // ─── рисование анатомического сердца (дизайн 480×480) ───
+  function drawAnatomicalHeart(c) {
+    const rnd = mulberry32(20251225);
+    const rr = (a, b) => a + rnd() * (b - a);
+    c.save();
+    c.lineJoin = 'round';
+    c.lineCap = 'round';
+
+    const ARTERY = { outline: 'rgba(18,1,5,0.95)', light: '#f04e5e', base: '#aa152c', dark: '#4c0714', hi: '#ffb6bb' };
+    const PULM   = { outline: 'rgba(16,1,4,0.95)', light: '#ce3548', base: '#8b1124', dark: '#3d0610', hi: '#ff9ba2' };
+    const VEIN   = { outline: 'rgba(12,1,3,0.95)', light: '#93273b', base: '#580f20', dark: '#29040b', hi: '#d67583' };
+
+    function drawTube(pathFn, width, pal) {
+      c.save();
+      pathFn(c);
+      c.strokeStyle = pal.outline;
+      c.lineWidth = width + 6;
+      c.stroke();
+      const g = c.createLinearGradient(90, 30, 410, 330);
+      g.addColorStop(0, pal.light);
+      g.addColorStop(0.42, pal.base);
+      g.addColorStop(1, pal.dark);
+      pathFn(c);
+      c.strokeStyle = g;
+      c.lineWidth = width;
+      c.stroke();
+      c.save();
+      c.translate(-width * 0.15, -width * 0.16);
+      pathFn(c);
+      c.strokeStyle = pal.hi;
+      c.globalAlpha = 0.42;
+      c.lineWidth = Math.max(2, width * 0.24);
+      c.stroke();
+      c.restore();
+      c.restore();
+    }
+    function opening(x, y, rx, ry, rot) {
+      c.save();
+      c.translate(x, y);
+      c.rotate(rot || 0);
+      c.beginPath();
+      c.ellipse(0, 0, rx, ry, 0, 0, TAU);
+      c.fillStyle = '#180306';
+      c.fill();
+      c.strokeStyle = 'rgba(255,110,120,0.5)';
+      c.lineWidth = 1.5;
+      c.stroke();
+      c.restore();
+    }
+
+    // ветви аорты
+    drawTube(k => { k.beginPath(); k.moveTo(299, 100); k.bezierCurveTo(292, 80, 286, 58, 285, 34); }, 13, ARTERY);
+    opening(285, 34, 5.0, 2.2, -0.15);
+    drawTube(k => { k.beginPath(); k.moveTo(323, 90); k.bezierCurveTo(323, 72, 324, 52, 327, 30); }, 12, ARTERY);
+    opening(327, 30, 4.6, 2.1, 0);
+    drawTube(k => { k.beginPath(); k.moveTo(347, 96); k.bezierCurveTo(353, 80, 362, 64, 373, 48); }, 13.5, ARTERY);
+    opening(373, 48, 5.2, 2.3, 0.5);
+
+    // дуга аорты
+    drawTube(k => {
+      k.beginPath();
+      k.moveTo(262, 206);
+      k.bezierCurveTo(250, 168, 248, 130, 266, 104);
+      k.bezierCurveTo(284, 78, 316, 70, 342, 82);
+      k.bezierCurveTo(364, 92, 378, 116, 380, 144);
+      k.bezierCurveTo(381, 162, 378, 180, 370, 198);
+    }, 36, ARTERY);
+
+    // верхняя полая вена (слева на картинке)
+    drawTube(k => {
+      k.beginPath();
+      k.moveTo(140, 42);
+      k.bezierCurveTo(148, 78, 154, 116, 164, 152);
+      k.bezierCurveTo(168, 170, 172, 186, 174, 204);
+    }, 26, VEIN);
+    opening(140, 42, 10.5, 4.2, -0.35);
+
+    // предсердия (позади основной массы)
+    function blobPath(k) {
+      k.beginPath();
+      k.moveTo(150, 198);
+      k.bezierCurveTo(138, 176, 146, 148, 170, 142);
+      k.bezierCurveTo(196, 136, 224, 148, 236, 170);
+      k.bezierCurveTo(236, 190, 216, 206, 190, 210);
+      k.bezierCurveTo(172, 214, 158, 208, 150, 198);
+      k.closePath();
+    }
+    blobPath(c);
+    let g = c.createRadialGradient(172, 162, 6, 176, 172, 86);
+    g.addColorStop(0, '#c62a3d');
+    g.addColorStop(0.55, '#7c1222');
+    g.addColorStop(1, '#3a0711');
+    c.fillStyle = g;
+    c.fill();
+    c.strokeStyle = 'rgba(18,1,4,0.85)';
+    c.lineWidth = 2;
+    c.stroke();
+
+    function blobPath2(k) {
+      k.beginPath();
+      k.moveTo(312, 178);
+      k.bezierCurveTo(328, 150, 362, 146, 386, 164);
+      k.bezierCurveTo(404, 180, 406, 208, 390, 224);
+      k.bezierCurveTo(370, 240, 338, 232, 324, 212);
+      k.bezierCurveTo(316, 200, 312, 190, 312, 178);
+      k.closePath();
+    }
+    blobPath2(c);
+    g = c.createRadialGradient(350, 172, 8, 356, 182, 92);
+    g.addColorStop(0, '#b62035');
+    g.addColorStop(0.55, '#6e1020');
+    g.addColorStop(1, '#32060e');
+    c.fillStyle = g;
+    c.fill();
+    c.strokeStyle = 'rgba(18,1,4,0.85)';
+    c.lineWidth = 2;
+    c.stroke();
+
+    // лёгочный ствол и ветви (спереди)
+    drawTube(k => { k.beginPath(); k.moveTo(212, 160); k.bezierCurveTo(192, 144, 168, 134, 142, 129); }, 16, PULM);
+    opening(142, 129, 6.2, 2.6, -0.35);
+    drawTube(k => { k.beginPath(); k.moveTo(220, 164); k.bezierCurveTo(250, 146, 290, 136, 328, 141); }, 17, PULM);
+    opening(328, 141, 6.5, 2.7, 0.15);
+    drawTube(k => { k.beginPath(); k.moveTo(230, 222); k.bezierCurveTo(224, 196, 214, 174, 206, 152); }, 30, PULM);
+
+    // основная масса желудочков
+    function mainPath(k) {
+      k.beginPath();
+      k.moveTo(182, 176);
+      k.bezierCurveTo(146, 194, 120, 244, 132, 298);
+      k.bezierCurveTo(142, 346, 168, 398, 210, 432);
+      k.bezierCurveTo(222, 441, 239, 438, 250, 426);
+      k.bezierCurveTo(284, 390, 328, 344, 352, 290);
+      k.bezierCurveTo(372, 244, 372, 204, 346, 182);
+      k.bezierCurveTo(322, 162, 286, 158, 254, 170);
+      k.bezierCurveTo(226, 180, 200, 168, 182, 176);
+      k.closePath();
+    }
+    c.save();
+    mainPath(c);
+    const baseG = c.createLinearGradient(150, 175, 330, 420);
+    baseG.addColorStop(0, '#8e1427');
+    baseG.addColorStop(0.45, '#6b0e1d');
+    baseG.addColorStop(1, '#33050e');
+    c.fillStyle = baseG;
+    c.fill();
+    mainPath(c);
+    c.clip();
+
+    // объём и свет
+    let rg = c.createRadialGradient(192, 238, 10, 196, 250, 190);
+    rg.addColorStop(0, 'rgba(255,105,118,0.55)');
+    rg.addColorStop(0.5, 'rgba(255,80,96,0.18)');
+    rg.addColorStop(1, 'rgba(255,70,90,0)');
+    c.fillStyle = rg; c.fillRect(100, 150, 300, 310);
+
+    rg = c.createRadialGradient(152, 292, 4, 156, 296, 135);
+    rg.addColorStop(0, 'rgba(255,78,96,0.28)');
+    rg.addColorStop(1, 'rgba(255,78,96,0)');
+    c.fillStyle = rg; c.fillRect(100, 150, 300, 310);
+
+    rg = c.createRadialGradient(322, 352, 10, 318, 342, 230);
+    rg.addColorStop(0, 'rgba(6,0,2,0.82)');
+    rg.addColorStop(0.55, 'rgba(8,0,2,0.45)');
+    rg.addColorStop(1, 'rgba(10,0,3,0)');
+    c.fillStyle = rg; c.fillRect(100, 150, 300, 320);
+
+    const topSh = c.createLinearGradient(0, 160, 0, 245);
+    topSh.addColorStop(0, 'rgba(10,0,2,0.5)');
+    topSh.addColorStop(1, 'rgba(10,0,2,0)');
+    c.fillStyle = topSh; c.fillRect(100, 150, 300, 120);
+
+    // борозда под переднюю межжелудочковую артерию
+    c.beginPath();
+    c.moveTo(252, 188);
+    c.bezierCurveTo(246, 224, 236, 252, 228, 284);
+    c.bezierCurveTo(220, 318, 214, 358, 217, 400);
+    c.bezierCurveTo(218, 414, 224, 424, 230, 432);
+    c.strokeStyle = 'rgba(14,0,3,0.30)';
+    c.lineWidth = 20;
+    c.stroke();
+    c.strokeStyle = 'rgba(10,0,2,0.35)';
+    c.lineWidth = 7;
+    c.stroke();
+
+    // мышечные волокна
+    for (let i = 0; i < 130; i++) {
+      const x = rr(136, 362);
+      const y = rr(184, 426);
+      const len = rr(8, 34);
+      const ang = Math.PI / 2 + rr(-0.9, 0.5) + (x - 240) * 0.004;
+      c.beginPath();
+      c.moveTo(x, y);
+      c.quadraticCurveTo(
+        x + Math.cos(ang + 0.5) * len * 0.5, y + Math.sin(ang + 0.5) * len * 0.5,
+        x + Math.cos(ang) * len, y + Math.sin(ang) * len
+      );
+      c.strokeStyle = rnd() < 0.5 ? 'rgba(255,130,140,0.075)' : 'rgba(10,0,0,0.18)';
+      c.lineWidth = rr(0.6, 1.8);
+      c.stroke();
+    }
+
+    // глянцевые блики
+    function gloss(x, y, r, a) {
+      const gg = c.createRadialGradient(x, y, 0, x, y, r);
+      gg.addColorStop(0, `rgba(255,228,228,${a})`);
+      gg.addColorStop(0.45, `rgba(255,170,175,${a * 0.35})`);
+      gg.addColorStop(1, 'rgba(255,150,160,0)');
+      c.fillStyle = gg;
+      c.beginPath();
+      c.arc(x, y, r, 0, TAU);
+      c.fill();
+    }
+    gloss(180, 206, 48, 0.36);
+    gloss(197, 224, 17, 0.5);
+    gloss(300, 254, 42, 0.14);
+    gloss(168, 306, 26, 0.12);
+
+    // светлый контур по краю
+    mainPath(c);
+    c.strokeStyle = 'rgba(255,88,102,0.34)';
+    c.lineWidth = 2.4;
+    c.stroke();
+    c.restore();
+
+    // тёмный контур силуэта
+    mainPath(c);
+    c.strokeStyle = 'rgba(16,1,4,0.8)';
+    c.lineWidth = 2.2;
+    c.stroke();
+
+    // ушки предсердий (спереди)
+    // левое (на картинке)
+    c.beginPath();
+    c.moveTo(198, 178);
+    c.bezierCurveTo(178, 164, 148, 164, 126, 184);
+    c.bezierCurveTo(118, 192, 120, 202, 132, 202);
+    c.bezierCurveTo(146, 202, 156, 206, 164, 214);
+    c.bezierCurveTo(172, 202, 186, 196, 202, 198);
+    c.bezierCurveTo(208, 192, 206, 184, 198, 178);
+    c.closePath();
+    g = c.createLinearGradient(126, 168, 202, 212);
+    g.addColorStop(0, '#c02338');
+    g.addColorStop(0.55, '#8a1526');
+    g.addColorStop(1, '#530b18');
+    c.fillStyle = g;
+    c.fill();
+    c.strokeStyle = 'rgba(16,1,4,0.8)';
+    c.lineWidth = 2;
+    c.stroke();
+    rg = c.createRadialGradient(154, 182, 2, 156, 184, 34);
+    rg.addColorStop(0, 'rgba(255,225,225,0.42)');
+    rg.addColorStop(1, 'rgba(255,200,200,0)');
+    c.fillStyle = rg;
+    c.beginPath();
+    c.arc(156, 184, 34, 0, TAU);
+    c.fill();
+
+    // правое (на картинке)
+    c.beginPath();
+    c.moveTo(330, 182);
+    c.bezierCurveTo(350, 164, 384, 170, 398, 196);
+    c.bezierCurveTo(406, 210, 402, 226, 388, 232);
+    c.bezierCurveTo(380, 224, 370, 222, 360, 232);
+    c.bezierCurveTo(352, 218, 340, 206, 322, 200);
+    c.bezierCurveTo(322, 192, 324, 186, 330, 182);
+    c.closePath();
+    g = c.createLinearGradient(322, 166, 404, 236);
+    g.addColorStop(0, '#cb2b40');
+    g.addColorStop(0.5, '#8e1627');
+    g.addColorStop(1, '#560b18');
+    c.fillStyle = g;
+    c.fill();
+    c.strokeStyle = 'rgba(16,1,4,0.85)';
+    c.lineWidth = 2.2;
+    c.stroke();
+    rg = c.createRadialGradient(358, 188, 3, 360, 192, 40);
+    rg.addColorStop(0, 'rgba(255,220,220,0.4)');
+    rg.addColorStop(1, 'rgba(255,190,190,0)');
+    c.fillStyle = rg;
+    c.beginPath();
+    c.arc(360, 192, 40, 0, TAU);
+    c.fill();
+
+    // коронарные сосуды
+    function vessel(pathFn, w) {
+      c.save();
+      c.lineCap = 'round';
+      c.lineJoin = 'round';
+      pathFn(c);
+      c.strokeStyle = 'rgba(22,1,5,0.9)';
+      c.lineWidth = w + 4.5;
+      c.stroke();
+      pathFn(c);
+      c.strokeStyle = '#b31428';
+      c.lineWidth = w + 1.2;
+      c.stroke();
+    }
+    function vesselCore(pathFn, w) {
+      c.save();
+      c.lineCap = 'round';
+      c.lineJoin = 'round';
+      c.shadowColor = 'rgba(255,40,60,0.75)';
+      c.shadowBlur = 6;
+      pathFn(c);
+      c.strokeStyle = '#ff2f42';
+      c.lineWidth = w;
+      c.stroke();
+      c.shadowBlur = 0;
+      pathFn(c);
+      c.strokeStyle = 'rgba(255,175,170,0.75)';
+      c.lineWidth = Math.max(0.8, w * 0.34);
+      c.stroke();
+      c.restore();
+    }
+
+    const lad = k => {
+      k.beginPath();
+      k.moveTo(252, 190);
+      k.bezierCurveTo(246, 224, 236, 252, 228, 284);
+      k.bezierCurveTo(220, 318, 214, 358, 217, 400);
+      k.bezierCurveTo(218, 412, 224, 422, 232, 430);
+    };
+    const d1 = k => { k.beginPath(); k.moveTo(241, 246); k.bezierCurveTo(224, 254, 205, 270, 186, 293); };
+    const d1b = k => { k.beginPath(); k.moveTo(212, 268); k.bezierCurveTo(200, 277, 192, 290, 188, 306); };
+    const d2 = k => { k.beginPath(); k.moveTo(230, 300); k.bezierCurveTo(252, 306, 276, 322, 292, 346); };
+    const d2b = k => { k.beginPath(); k.moveTo(282, 330); k.bezierCurveTo(294, 340, 302, 352, 306, 368); };
+    const rc = k => {
+      k.beginPath();
+      k.moveTo(244, 200);
+      k.bezierCurveTo(222, 206, 198, 220, 176, 242);
+      k.bezierCurveTo(158, 262, 148, 288, 146, 318);
+    };
+    const rcB = k => { k.beginPath(); k.moveTo(176, 244); k.bezierCurveTo(164, 256, 154, 272, 150, 292); };
+    const brR = k => { k.beginPath(); k.moveTo(258, 206); k.bezierCurveTo(280, 214, 298, 228, 314, 248); k.bezierCurveTo(320, 262, 328, 276, 338, 290); };
+    const brR2 = k => { k.beginPath(); k.moveTo(300, 232); k.bezierCurveTo(316, 240, 330, 252, 340, 268); };
+
+    [lad, d1, d1b, d2, d2b, rc, rcB, brR, brR2].forEach(fn => vessel(fn, 3.4));
+    [lad, d1, d2, rc, brR].forEach(fn => vesselCore(fn, 2.2));
+
+    c.restore();
+  }
+
+  // ─── классическое сердце ───
+  function drawClassicHeart(c) {
+    const W = 338;
+    const s = W / HEART.width;
+    const ox = 240, oy = 250;
+    const path = (k) => {
+      k.beginPath();
+      const N = 180;
+      for (let i = 0; i <= N; i++) {
+        const t = (i / N) * TAU;
+        const p = heartXY(t);
+        const x = ox + (p[0] - HEART.midX) * s;
+        const y = oy - (p[1] - HEART.midY) * s;
+        if (i === 0) k.moveTo(x, y); else k.lineTo(x, y);
+      }
+      k.closePath();
+    };
+    c.save();
+    c.lineJoin = 'round';
+    // мягкое внешнее свечение
+    c.save();
+    c.shadowColor = 'rgba(255,30,55,0.85)';
+    c.shadowBlur = 28;
+    path(c);
+    c.fillStyle = '#43060f';
+    c.fill();
+    c.restore();
+
+    path(c);
+    const bg = c.createLinearGradient(110, 110, 360, 410);
+    bg.addColorStop(0, '#e32e42');
+    bg.addColorStop(0.35, '#b2162c');
+    bg.addColorStop(0.72, '#780d1d');
+    bg.addColorStop(1, '#3b0510');
+    c.fillStyle = bg;
+    c.fill();
+
+    c.save();
+    path(c);
+    c.clip();
+
+    // тень справа снизу
+    let rg = c.createRadialGradient(334, 352, 12, 328, 342, 230);
+    rg.addColorStop(0, 'rgba(6,0,2,0.72)');
+    rg.addColorStop(0.6, 'rgba(8,0,2,0.35)');
+    rg.addColorStop(1, 'rgba(10,0,3,0)');
+    c.fillStyle = rg; c.fillRect(50, 60, 390, 390);
+
+    // свет сверху слева
+    rg = c.createRadialGradient(186, 178, 8, 196, 196, 170);
+    rg.addColorStop(0, 'rgba(255,120,130,0.55)');
+    rg.addColorStop(0.55, 'rgba(255,90,100,0.16)');
+    rg.addColorStop(1, 'rgba(255,80,96,0)');
+    c.fillStyle = rg; c.fillRect(50, 60, 390, 390);
+
+    // глянцевые блики
+    rg = c.createRadialGradient(176, 168, 2, 178, 172, 62);
+    rg.addColorStop(0, 'rgba(255,235,235,0.62)');
+    rg.addColorStop(0.4, 'rgba(255,190,195,0.22)');
+    rg.addColorStop(1, 'rgba(255,170,175,0)');
+    c.fillStyle = rg; c.beginPath(); c.arc(178, 172, 62, 0, TAU); c.fill();
+
+    c.strokeStyle = 'rgba(255,230,230,0.4)';
+    c.lineWidth = 6;
+    c.lineCap = 'round';
+    c.beginPath();
+    c.moveTo(142, 196);
+    c.bezierCurveTo(146, 164, 168, 138, 200, 128);
+    c.stroke();
+    c.strokeStyle = 'rgba(255,230,230,0.16)';
+    c.lineWidth = 10;
+    c.beginPath();
+    c.moveTo(292, 162);
+    c.bezierCurveTo(316, 172, 334, 192, 344, 216);
+    c.stroke();
+
+    // светлый рант внутри
+    path(c);
+    c.strokeStyle = 'rgba(255,95,110,0.4)';
+    c.lineWidth = 2.6;
+    c.stroke();
+
+    // нижний отблеск
+    rg = c.createRadialGradient(212, 398, 4, 212, 390, 110);
+    rg.addColorStop(0, 'rgba(255,64,84,0.25)');
+    rg.addColorStop(1, 'rgba(255,40,70,0)');
+    c.fillStyle = rg; c.fillRect(50, 220, 390, 230);
+    c.restore();
+
+    path(c);
+    c.strokeStyle = 'rgba(16,1,4,0.72)';
+    c.lineWidth = 2.5;
+    c.stroke();
+    c.restore();
+  }
+
+  // ─── спрайты сердца + свечение ───
+  const DES = 480;
+  const heartCache = {};
+  function buildHeartSprites(mode) {
+    const q = 2;
+    const cv = document.createElement('canvas');
+    cv.width = cv.height = DES * q;
+    const c = cv.getContext('2d');
+    c.scale(q, q);
+    if (mode === 'classic') drawClassicHeart(c);
+    else drawAnatomicalHeart(c);
+
+    const gl = document.createElement('canvas');
+    gl.width = gl.height = DES * q;
+    const gc = gl.getContext('2d');
+    let filterOK = false;
+    if ('filter' in gc) {
+      gc.filter = 'blur(22px)';
+      filterOK = gc.filter === 'blur(22px)';
+    }
+    if (filterOK) {
+      gc.filter = 'blur(24px) brightness(1.28) saturate(1.35)';
+      gc.drawImage(cv, 0, 0);
+      gc.filter = 'blur(12px) brightness(1.15)';
+      gc.globalAlpha = 0.45;
+      gc.drawImage(cv, 0, 0);
+      gc.filter = 'none';
+      gc.globalAlpha = 1;
+    } else {
+      gc.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < 6; i++) {
+        const sc = 1 + i * 0.028;
+        gc.globalAlpha = 0.16;
+        gc.drawImage(cv, -(sc - 1) * DES * q / 2, -(sc - 1) * DES * q / 2, DES * q * sc, DES * q * sc);
+      }
+      gc.globalAlpha = 1;
+    }
+    return { sprite: cv, glow: gl };
+  }
+  function getHeart(mode) {
+    const key = mode === 'anatomical' ? 'anatomical' : 'classic';
+    if (!heartCache[key]) heartCache[key] = buildHeartSprites(key);
+    return heartCache[key];
+  }
+
+  // ─── состояние сцены ───
+  let w = 0, h = 0, dpr = 1;
+  let cx = 0, cy = 0, hs = 0;
+  let heartMode = 'anatomical';
+  let viewMode = 'anatomical';
+  let heart = null;
+  let rings = [];
+  let sparks = [];
+  let rain = [];
+  let snow = [];
+  let kira = null;
+  let startTime = 0;
+  let lastNow = 0;
+  let boost = 0;
+  let heartParticles = [];
+  let bootDone = false;
+  let secret = { active: false, targetsReady: false, holdUntil: 0 };
+  let pointer = { x: 0, y: 0, active: false, lastTrail: 0 };
+  let clickTimes = [];
+  let anime = null;
+  let lastCssThemeUpdate = 0;
+  let lastBeatPhase = -1;
+  const START_DATE = new Date(2026, 8, 15);
+
+  // ─── энергетическое кольцо ───
+  function initRing() {
+    const small = Math.min(w, h) < 560;
+    const defs = [
+      { radius: 0.60, squash: 0.40, tilt: -0.28, count: small ? 150 : 250, sizeMul: 1.0, alphaMul: 1.0, dir: 1, offsetY: 0.015 },
+      { radius: 0.70, squash: 0.34, tilt: 0.30,  count: small ? 58 : 92,   sizeMul: 0.75, alphaMul: 0.5, dir: -1, offsetY: -0.01 }
+    ];
+    rings = defs.map(def => {
+      const parts = [];
+      for (let i = 0; i < def.count; i++) {
+        const fast = Math.random() < 0.07;
+        const speed = (fast ? rand(1.25, 2.0) : rand(0.32, 0.78)) * def.dir;
+        parts.push({
+          angle: Math.random() * TAU,
+          speed,
+          rJit: 1 + rand(-0.075, 0.075),
+          yOff: rand(-0.5, 0.5),
+          size: (fast ? rand(1.4, 2.4) : rand(0.75, 1.6)) * def.sizeMul,
+          trail: fast ? 14 : Math.floor(rand(4, 9)),
+          alpha: (fast ? rand(0.7, 1) : rand(0.35, 0.85)) * def.alphaMul,
+          lum: pickLum(),
+          hueSeed: rand(0, 360),
+          delay: rand(0.15, 1.5),
+          dur: rand(1.8, 2.8),
+          twS: rand(0.8, 2.6),
+          twP: rand(0, TAU),
+          radPhase: rand(0, TAU),
+          radSpeed: rand(0.5, 1.4)
+        });
+      }
+      return Object.assign({}, def, { parts });
+    });
+  }
+
+  function drawOrbit(front, elapsed, now, pulse, beatEnv) {
+    if (!rings.length || !hs) return;
+    const rev = smoothstep(0.6, 2.2, elapsed);
+    if (rev <= 0) return;
+    const cA = themeRgbAt(currentTheme, now, 0.5, 0);
+    const cB = themeRgbAt(currentTheme, now, 0.85, 60);
+    ctx.globalCompositeOperation = 'lighter';
+    for (let li = 0; li < rings.length; li++) {
+      const layer = rings[li];
+      const R = layer.radius * hs * (1 + 0.02 * pulse * beatEnv);
+      const a0 = front ? 0 : Math.PI;
+      const a1 = front ? Math.PI : TAU;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(layer.tilt);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, R, R * layer.squash, 0, a0, a1);
+      ctx.strokeStyle = `rgba(${cA.r},${cA.g},${cA.b},${(0.05 + 0.03 * pulse * beatEnv) * rev * layer.alphaMul})`;
+      ctx.lineWidth = 7;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.ellipse(0, 0, R, R * layer.squash, 0, a0, a1);
+      ctx.strokeStyle = `rgba(${cB.r},${cB.g},${cB.b},${(0.15 + 0.06 * pulse * beatEnv) * rev * layer.alphaMul})`;
+      ctx.lineWidth = 1.3;
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  function drawRings(front, elapsed, now, pulse, beatEnv) {
+    if (!rings.length || !hs) return;
+    ctx.globalCompositeOperation = 'lighter';
+    for (const layer of rings) {
+      const ct = Math.cos(layer.tilt), st = Math.sin(layer.tilt);
+      for (const p of layer.parts) {
+        const reveal = smoothstep(p.delay, p.delay + p.dur, elapsed);
+        if (reveal <= 0.001) continue;
+        const baseAng = p.angle + elapsed * p.speed;
+        const s0 = Math.sin(baseAng);
+        if (front !== (s0 >= 0)) continue;
+        const swirlIn = 1 - reveal;
+        const R = layer.radius * hs * (1 + swirlIn * 1.35) *
+          (1 + 0.014 * Math.sin(now * p.radSpeed + p.radPhase)) *
+          (1 + 0.02 * pulse * beatEnv);
+        const sign = p.speed >= 0 ? 1 : -1;
+        const trailTotal = (0.10 + Math.abs(p.speed) * 0.055) * (1 + 0.25 * boost);
+        const step = trailTotal / (p.trail + 1);
+        const tw = 0.78 + 0.22 * Math.sin(now * p.twS + p.twP);
+        const sprite = getThemedSprite(currentTheme, p.lum, now, p.hueSeed);
+        for (let k = p.trail; k >= 0; k--) {
+          const ang = baseAng - sign * k * step + swirlIn * 1.2 * sign;
+          const sA = Math.sin(ang);
+          const r = R * p.rJit;
+          const lx = Math.cos(ang) * r;
+          const ly = sA * r * layer.squash + p.yOff * layer.radius * hs * 0.35;
+          const x = cx + lx * ct - ly * st;
+          const y = cy + lx * st + ly * ct;
+          if (x < -30 || x > w + 30 || y < -30 || y > h + 30) continue;
+          const depth = 0.45 + 0.55 * ((sA + 1) / 2);
+          const fade = k === 0 ? 1 : Math.pow(1 - k / (p.trail + 1), 2.1);
+          const sizeMul = (k === 0 ? 1 : 0.82) * (0.82 + 0.3 * ((sA + 1) / 2));
+          const alpha = p.alpha * fade * reveal * depth * tw * (1 + 0.45 * boost);
+          if (alpha <= 0.004) continue;
+          ctx.globalAlpha = Math.min(1, alpha);
+          const sz = p.size * sizeMul * 6.4;
+          ctx.drawImage(sprite, x - sz / 2, y - sz / 2, sz, sz);
+        }
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // ─── искры по клику ───
+  function spawnSparks() {
+    if (!rings.length || !hs) return;
+    const layer = rings[0];
+    const ct = Math.cos(layer.tilt), st = Math.sin(layer.tilt);
+    for (let i = 0; i < 26; i++) {
+      const ang = Math.random() * TAU;
+      const R = layer.radius * hs * rand(0.95, 1.08);
+      const lx = Math.cos(ang) * R;
+      const ly = Math.sin(ang) * R * layer.squash;
+      const px = cx + lx * ct - ly * st;
+      const py = cy + lx * st + ly * ct;
+      const out = Math.atan2(py - cy, px - cx);
+      const sp = rand(40, 170);
+      sparks.push({
+        x: px, y: py,
+        vx: Math.cos(out) * sp + rand(-25, 25),
+        vy: Math.sin(out) * sp * 0.6 + rand(-40, 20),
+        life: 0, maxLife: rand(0.45, 1.05),
+        size: rand(0.9, 2.1),
+        lum: rand(0.5, 1), hueSeed: rand(0, 360)
+      });
+    }
+  }
+  function spawnTrailSpark(x, y) {
+    if (sparks.length > 210) return;
+    sparks.push({
+      x: x + rand(-5, 5), y: y + rand(-5, 5),
+      vx: rand(-22, 22), vy: rand(-26, 8),
+      life: 0, maxLife: rand(0.35, 0.8),
+      size: rand(0.35, 0.9),
+      lum: rand(0.55, 1), hueSeed: rand(0, 360)
+    });
+  }
+  function drawSparks(dt, now) {
+    if (!sparks.length) return;
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const sp = sparks[i];
+      sp.life += dt;
+      if (sp.life >= sp.maxLife) { sparks.splice(i, 1); continue; }
+      sp.x += sp.vx * dt;
+      sp.y += sp.vy * dt;
+      const drag = Math.exp(-1.8 * dt);
+      sp.vx *= drag; sp.vy *= drag;
+      const a = (1 - sp.life / sp.maxLife) * 0.95;
+      ctx.globalAlpha = a;
+      const sz = sp.size * 6.3;
+      ctx.drawImage(getThemedSprite(currentTheme, sp.lum, now, sp.hueSeed), sp.x - sz / 2, sp.y - sz / 2, sz, sz);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // ─── фоновый «дождь» из символов ───
+  function initRain() {
+    rain = [];
+    const step = Math.min(w, h) < 560 ? 66 : 78;
+    const cols = Math.ceil(w / step);
+    for (let i = 0; i < cols; i++) {
+      if (Math.random() < 0.3) continue;
+      const len = 5 + Math.floor(Math.random() * 9);
+      const chars = [];
+      for (let j = 0; j < len; j++) chars.push(CHARS[Math.floor(Math.random() * CHARS.length)]);
+      rain.push({
+        x: i * step + rand(8, step - 22),
+        y: rand(-h * 0.6, h),
+        speed: rand(13, 38),
+        len, chars,
+        font: Math.random() < 0.25 ? 13 : 11,
+        lum: Math.random() < 0.3 ? 0.85 : 0.42,
+        hueSeed: rand(0, 360),
+        alphaMul: rand(0.035, 0.10)
+      });
+    }
+  }
+  function drawRain(dt, now) {
+    if (!rain.length) return;
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    for (const col of rain) {
+      col.y += col.speed * dt;
+      const lineH = col.font + 3;
+      if (col.y - col.len * lineH > h + 20) {
+        col.y = rand(-260, -30);
+        col.x = Math.random() * w;
+        col.speed = rand(13, 38);
+      }
+      ctx.font = `bold ${col.font}px Consolas, "Courier New", monospace`;
+      const rgb = themeRgbAt(currentTheme, now, col.lum, col.hueSeed);
+      for (let j = 0; j < col.len; j++) {
+        if (Math.random() < dt * 1.4) col.chars[j] = CHARS[Math.floor(Math.random() * CHARS.length)];
+        const y = col.y - j * lineH;
+        if (y < -20 || y > h + 20) continue;
+        const a = col.alphaMul * Math.pow(1 - j / col.len, 1.7);
+        if (a <= 0.003) continue;
+        ctx.fillStyle = `rgba(${rgb.r},${rgb.g},${rgb.b},${a.toFixed(3)})`;
+        ctx.fillText(col.chars[j], col.x, y);
+      }
+    }
+  }
+
+  // ─── KIRA из меняющихся символов ───
+  const KC = [
+    { c: '#ff2d3f', w: 0.46 },
+    { c: '#ff5d63', w: 0.20 },
+    { c: '#b31428', w: 0.20 },
+    { c: '#ffe1dd', w: 0.05 },
+    { c: '#7c0d1e', w: 0.09 }
+  ];
+  function pickKiraColor() {
+    let r = Math.random();
+    for (const k of KC) { r -= k.w; if (r <= 0) return k.c; }
+    return KC[0].c;
+  }
+  function buildKira() {
+    const fontPx = Math.round(clamp(Math.min(h * 0.145, w * 0.19), 40, 132));
+    const font = `bold ${fontPx}px Arial, "Segoe UI", Helvetica, sans-serif`;
+    const meas = document.createElement('canvas').getContext('2d');
+    meas.font = font;
+    const text = 'KIRA';
+    const spacing = Math.round(fontPx * 0.12);
+    const widths = [...text].map(ch => meas.measureText(ch).width);
+    const totalW = widths.reduce((a, b) => a + b, 0) + spacing * (text.length - 1);
+    const cw = Math.ceil(totalW + fontPx * 0.6);
+    const chh = Math.ceil(fontPx * 1.5);
+    const mask = document.createElement('canvas');
+    mask.width = cw; mask.height = chh;
+    const mc = mask.getContext('2d');
+    mc.font = font;
+    mc.textBaseline = 'middle';
+    mc.textAlign = 'left';
+    mc.fillStyle = '#fff';
+    let tx = fontPx * 0.3;
+    for (let i = 0; i < text.length; i++) {
+      mc.fillText(text[i], tx, chh / 2);
+      tx += widths[i] + spacing;
+    }
+    const data = mc.getImageData(0, 0, cw, chh).data;
+    let x0 = cw, y0 = chh, x1 = 0, y1 = 0;
+    for (let yy = 0; yy < chh; yy++) {
+      for (let xx = 0; xx < cw; xx++) {
+        if (data[(yy * cw + xx) * 4 + 3] > 50) {
+          if (xx < x0) x0 = xx;
+          if (xx > x1) x1 = xx;
+          if (yy < y0) y0 = yy;
+          if (yy > y1) y1 = yy;
+        }
+      }
+    }
+    const bw = x1 - x0 + 1, bh = y1 - y0 + 1;
+    const cell = Math.max(5, Math.round(fontPx / 13));
+    const cols = Math.floor(bw / cell), rows = Math.floor(bh / cell);
+    const offX = x0 + (bw - cols * cell) / 2;
+    const offY = y0 + (bh - rows * cell) / 2;
+    const alphaAt = (x, y) => {
+      const xi = Math.min(cw - 1, Math.max(0, Math.round(x)));
+      const yi = Math.min(chh - 1, Math.max(0, Math.round(y)));
+      return data[(yi * cw + xi) * 4 + 3];
+    };
+    const cells = [];
+    for (let gy = 0; gy < rows; gy++) {
+      for (let gx = 0; gx < cols; gx++) {
+        const px = offX + gx * cell + cell / 2;
+        const py = offY + gy * cell + cell / 2;
+        const q = cell * 0.16;
+        const aMax = Math.max(
+          alphaAt(px, py),
+          alphaAt(px - q, py), alphaAt(px + q, py),
+          alphaAt(px, py - q), alphaAt(px, py + q)
+        );
+        if (aMax < 60) continue;
+        cells.push({
+          x: gx * cell + cell / 2,
+          y: gy * cell + cell / 2,
+          ch: CHARS[Math.floor(Math.random() * CHARS.length)],
+          next: 0,
+          rnd: Math.random(),
+          br: rand(0.45, 0.95),
+          lumCol: rand(0.55, 1),
+          hueSeed: rand(0, 360),
+          tw: rand(0.8, 2.4),
+          ph: rand(0, TAU)
+        });
+      }
+    }
+    const pad = cell * 2;
+    const wordW = cols * cell, wordH = rows * cell;
+    const LW = wordW + pad * 2, LH = wordH + pad * 2;
+    const kcv = document.createElement('canvas');
+    kcv.width = Math.round(LW * dpr);
+    kcv.height = Math.round(LH * dpr);
+    const kctx = kcv.getContext('2d');
+
+    // свечение слова для каждой темы
+    const whiteMask = document.createElement('canvas');
+    whiteMask.width = cw; whiteMask.height = chh;
+    const wm = whiteMask.getContext('2d');
+    wm.drawImage(mask, 0, 0);
+    wm.globalCompositeOperation = 'source-in';
+    wm.fillStyle = '#fff';
+    wm.fillRect(0, 0, cw, chh);
+    const glows = {};
+    const blurPx = Math.max(5, Math.round(cell * 1.05));
+    for (const key of THEME_KEYS) {
+      const th = THEMES[key];
+      const tinted = document.createElement('canvas');
+      tinted.width = cw; tinted.height = chh;
+      const tc = tinted.getContext('2d');
+      tc.drawImage(whiteMask, 0, 0);
+      tc.globalCompositeOperation = 'source-in';
+      if (th.rainbow) {
+        const gr = tc.createLinearGradient(0, 0, cw, 0);
+        for (let s = 0; s <= 6; s++) {
+          const rgb = hslToRgb(s * 60, 90, 58);
+          gr.addColorStop(s / 6, `rgb(${rgb.r},${rgb.g},${rgb.b})`);
+        }
+        tc.fillStyle = gr;
+      } else {
+        const rgb = hslToRgb(th.hue, th.sat, Math.min(70, th.l1));
+        tc.fillStyle = `rgb(${rgb.r},${rgb.g},${rgb.b})`;
+      }
+      tc.fillRect(0, 0, cw, chh);
+      const gcv = document.createElement('canvas');
+      gcv.width = Math.max(1, Math.round(LW));
+      gcv.height = Math.max(1, Math.round(LH));
+      const gc = gcv.getContext('2d');
+      let fOK = false;
+      if ('filter' in gc) {
+        gc.filter = `blur(${blurPx}px)`;
+        fOK = gc.filter === `blur(${blurPx}px)`;
+      }
+      if (fOK) {
+        gc.filter = `blur(${blurPx}px) brightness(1.25)`;
+        gc.drawImage(tinted, pad - offX, pad - offY);
+        gc.filter = 'none';
+      } else {
+        gc.globalAlpha = 0.4;
+        gc.drawImage(tinted, pad - offX, pad - offY, cw * 1.03, chh * 1.03);
+        gc.globalAlpha = 1;
+      }
+      glows[key] = gcv;
+    }
+
+    const wordX = Math.round(cx - wordW / 2);
+    let wordY = Math.round(cy + hs * 0.54 + h * 0.02);
+    wordY = Math.min(wordY, Math.round(h - wordH - Math.max(22, h * 0.06)));
+    kira = {
+      cells, cols, rows, cell, pad, LW, LH,
+      wordW, wordH, wordX, wordY,
+      originX: wordX - pad, originY: wordY - pad,
+      canvas: kcv, ctx: kctx, glows, res: dpr,
+      glyphFont: `bold ${Math.round(cell * 1.05)}px Consolas, "Courier New", monospace`,
+      nextGlitch: performance.now() / 1000 + rand(4.5, 8),
+      glitchUntil: 0
+    };
+  }
+
+  function drawKira(elapsed, now, pulse, beatEnv) {
+    if (!kira) return;
+    const kr = kira;
+    const kc = kr.ctx;
+    kc.setTransform(kr.res, 0, 0, kr.res, 0, 0);
+    kc.clearRect(0, 0, kr.LW, kr.LH);
+    if (now > kr.nextGlitch) {
+      kr.glitchUntil = now + rand(0.12, 0.28);
+      kr.nextGlitch = now + rand(3.6, 8.5);
+    }
+    const glitching = now < kr.glitchUntil;
+    kc.font = kr.glyphFont;
+    kc.textAlign = 'center';
+    kc.textBaseline = 'middle';
+    const introStart = 1.2, introSpan = 1.6;
+    for (const cell of kr.cells) {
+      const rt = introStart + cell.rnd * introSpan;
+      if (elapsed < rt) continue;
+      const age = elapsed - rt;
+      if (now > cell.next) {
+        cell.ch = CHARS[Math.floor(Math.random() * CHARS.length)];
+        cell.next = now + (glitching ? 0.04 : (age < 0.55 ? rand(0.04, 0.14) : rand(0.18, 1.3)));
+      }
+      let br = cell.br * (glitching ? rand(0.45, 1.2) : (0.78 + 0.22 * Math.sin(now * cell.tw + cell.ph)));
+      if (age < 0.3) br *= 1.35;
+      let ox = 0, oy = 0;
+      if (glitching && Math.random() < 0.22) {
+        ox = (Math.random() - 0.5) * kr.cell * 1.5;
+        oy = (Math.random() - 0.5) * kr.cell * 0.8;
+      }
+      const dimK = viewMode === 'secret' ? 0.4 : 1;
+      kc.globalAlpha = clamp(br, 0, 1) * dimK;
+      kc.fillStyle = themeCssAt(currentTheme, now, cell.lumCol, cell.hueSeed);
+      kc.fillText(cell.ch, kr.pad + cell.x + ox, kr.pad + cell.y + oy);
+    }
+    kc.globalAlpha = 1;
+
+    const cr = smoothstep(1.15, 1.6, elapsed);
+    if (cr <= 0) return;
+    const dimK = viewMode === 'secret' ? 0.4 : 1;
+    // свечение-подложка
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalAlpha = Math.min(1, cr * dimK * (0.34 + 0.18 * pulse * beatEnv + 0.2 * boost + (glitching ? 0.22 : 0)));
+    ctx.drawImage(kr.glows[currentTheme] || kr.glows.red, kr.originX, kr.originY, kr.LW, kr.LH);
+    // чёткие символы
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = cr * dimK;
+    ctx.drawImage(kr.canvas, kr.originX, kr.originY, kr.LW, kr.LH);
+    // дыхание яркости в такт пульсу
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalAlpha = Math.min(1, cr * (0.07 + 0.13 * pulse * beatEnv + 0.12 * boost));
+    ctx.drawImage(kr.canvas, kr.originX, kr.originY, kr.LW, kr.LH);
+    if (glitching) {
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalAlpha = 0.8;
+      const slices = 3 + Math.floor(Math.random() * 3);
+      const sx = kr.pad, sw = kr.wordW;
+      for (let i = 0; i < slices; i++) {
+        const sy = kr.pad + Math.random() * Math.max(1, kr.wordH - kr.cell);
+        const sh = Math.max(2, Math.random() * kr.cell * 2.2);
+        const dx = kr.originX + sx + rand(-14, 14);
+        const dy = kr.originY + sy + rand(-1, 1);
+        ctx.drawImage(
+          kr.canvas,
+          Math.round(sx * kr.res), Math.round(sy * kr.res),
+          Math.round(sw * kr.res), Math.round(sh * kr.res),
+          dx, dy, sw, sh
+        );
+      }
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  // ─── сердцебиение ───
+  function heartbeat(t) {
+    const period = 1.06;
+    const x = (((t % period) + period) % period) / period;
+    const a = Math.exp(-Math.pow((x - 0.10) / 0.055, 2));
+    const b = 0.62 * Math.exp(-Math.pow((x - 0.28) / 0.07, 2));
+    return Math.min(1, a + b);
+  }
+
+  // ─── сердце из частиц и кода ───
+  function sampleMask(spr) {
+    const W = spr.width, H = spr.height;
+    const data = spr.getContext('2d').getImageData(0, 0, W, H).data;
+    const alphaAt = (x, y) => {
+      if (x < 0 || y < 0 || x >= W || y >= H) return 0;
+      return data[(y * W + x) * 4 + 3];
+    };
+    return { W, H, data, alphaAt };
+  }
+  function scanEdges(m, step, rad) {
+    const pts = [];
+    for (let y = 0; y < m.H; y += step) {
+      for (let x = 0; x < m.W; x += step) {
+        if (m.data[(y * m.W + x) * 4 + 3] < 170) continue;
+        if (m.alphaAt(x + rad, y) < 150 || m.alphaAt(x - rad, y) < 150 ||
+            m.alphaAt(x, y + rad) < 150 || m.alphaAt(x, y - rad) < 150) pts.push(x, y);
+      }
+    }
+    return pts;
+  }
+  function baseTarget(o) {
+    return Object.assign({
+      u: 0, v: 0, glyph: false, size: 0.02, alpha: 0.7,
+      lum: 0.8, glyphLum: 0.8, glyphSize: 0.025, hueSeed: rand(0, 360)
+    }, o);
+  }
+  function edgeTarget(m, edgePts, glyphChance, alphaLo, alphaHi, sizeLo, sizeHi) {
+    const n = edgePts.length / 2;
+    const k = ((Math.random() * n) | 0) * 2;
+    const u = clamp((edgePts[k] + rand(-2, 2)) / m.W - 0.5, -0.5, 0.5);
+    const v = clamp((edgePts[k + 1] + rand(-2, 2)) / m.H - 0.5, -0.5, 0.5);
+    if (Math.random() < glyphChance) {
+      return baseTarget({ u, v, glyph: true, lum: rand(0.85, 1), glyphLum: rand(0.7, 1), glyphSize: rand(0.018, 0.03), alpha: rand(Math.max(alphaLo, 0.6), alphaHi) });
+    }
+    return baseTarget({ u, v, lum: rand(0.72, 1), size: rand(sizeLo, sizeHi), alpha: rand(alphaLo, alphaHi) });
+  }
+  function innerTarget(m, glyphChance, opts) {
+    for (let tries = 0; tries < 200; tries++) {
+      const x = (Math.random() * m.W) | 0;
+      const y = (Math.random() * m.H) | 0;
+      const idx = (y * m.W + x) * 4;
+      if (m.data[idx + 3] < 100) continue;
+      const r = m.data[idx], g = m.data[idx + 1], b = m.data[idx + 2];
+      const lum = clamp((0.3 * r + 0.59 * g + 0.11 * b) / 255, 0, 1);
+      const u = x / m.W - 0.5 + rand(-0.0015, 0.0015);
+      const v = y / m.H - 0.5 + rand(-0.0015, 0.0015);
+      if (Math.random() < glyphChance) {
+        return baseTarget({ u, v, glyph: true, lum: rand(0.75, 1), glyphLum: rand(0.55, 0.98), glyphSize: rand(0.016, 0.028), alpha: clamp(0.55 + lum * 0.35 + rand(0, 0.07), 0.45, 0.95) });
+      }
+      if (opts && opts.dust) {
+        return baseTarget({ u, v, lum: rand(0.35, 0.8), size: rand(0.006, 0.013), alpha: rand(0.04, 0.13) });
+      }
+      if (opts && opts.neonDust) {
+        return baseTarget({ u, v, lum: rand(0.4, 0.7), size: rand(0.005, 0.011), alpha: rand(0.015, 0.05) });
+      }
+      if (opts && opts.secret) {
+        return baseTarget({ u, v, lum: clamp(0.45 + lum * 1.1 + rand(0, 0.1), 0.3, 1), size: rand(0.011, 0.024), alpha: rand(0.55, 0.9) });
+      }
+      return baseTarget({
+        u, v, lum: clamp(0.12 + lum * 0.95, 0.08, 1),
+        size: 0.008 + lum * 0.024 + rand(0, 0.005),
+        alpha: clamp(0.16 + lum * 0.68 + rand(0, 0.07), 0.12, 0.95)
+      });
+    }
+    return baseTarget({ u: rand(-0.2, 0.2), v: rand(-0.2, 0.2), alpha: 0.2, lum: 0.4, size: 0.01 });
+  }
+  function buildHeartTargets(mode, count) {
+    const m = sampleMask(getHeart(mode).sprite);
+    const edgePts = scanEdges(m, 4, 6);
+    const edgeTotal = edgePts.length / 2;
+    const targets = new Array(count);
+    const edgeCount = edgeTotal ? Math.min(Math.floor(count * 0.28), edgeTotal) : 0;
+    for (let i = 0; i < edgeCount; i++) targets[i] = edgeTarget(m, edgePts, 0.1, 0.5, 0.92, 0.015, 0.032);
+    for (let i = edgeCount; i < count; i++) targets[i] = innerTarget(m, 0.11);
+    return targets;
+  }
+  function buildCodeTargets(count) {
+    const m = sampleMask(getHeart('classic').sprite);
+    let hits = 0, total = 0;
+    for (let y = 0; y < m.H; y += 8) {
+      for (let x = 0; x < m.W; x += 8) {
+        total++;
+        if (m.data[(y * m.W + x) * 4 + 3] > 100) hits++;
+      }
+    }
+    const area = (hits / total) * m.W * m.H;
+    const targetCells = Math.max(120, Math.floor(count * 0.5));
+    const step = Math.max(9, Math.sqrt(area / targetCells));
+    const cells = [];
+    for (let y = step * 0.5; y < m.H; y += step) {
+      for (let x = step * 0.5; x < m.W; x += step) {
+        const xi = Math.round(x), yi = Math.round(y);
+        if (m.data[(yi * m.W + xi) * 4 + 3] > 110) cells.push(x, y);
+      }
+    }
+    const totalCells = cells.length / 2;
+    const targets = new Array(count);
+    const idxs = new Array(totalCells);
+    for (let i = 0; i < totalCells; i++) idxs[i] = i;
+    for (let i = totalCells - 1; i > 0; i--) {
+      const j = (Math.random() * (i + 1)) | 0;
+      const t = idxs[i]; idxs[i] = idxs[j]; idxs[j] = t;
+    }
+    const glyphCount = Math.min(totalCells, count);
+    for (let i = 0; i < glyphCount; i++) {
+      const k = idxs[i] * 2;
+      const u = cells[k] / m.W - 0.5;
+      const v = cells[k + 1] / m.H - 0.5;
+      targets[i] = baseTarget({
+        u, v, glyph: true, glyphSize: rand(0.017, 0.024),
+        glyphLum: rand(0.7, 1), lum: rand(0.7, 1),
+        alpha: rand(0.72, 0.98)
+      });
+    }
+    for (let i = glyphCount; i < count; i++) targets[i] = innerTarget(m, 0, { dust: true });
+    return targets;
+  }
+  function buildNeonTargets(count) {
+    const m = sampleMask(getHeart('classic').sprite);
+    const edgePts = scanEdges(m, 4, 6);
+    const edgeTotal = edgePts.length / 2;
+    const targets = new Array(count);
+    const edgeCount = edgeTotal ? Math.floor(count * 0.34) : 0;
+    for (let i = 0; i < edgeCount; i++) {
+      const t = edgeTarget(m, edgePts, 0.07, 0.4, 0.75, 0.012, 0.027);
+      t.lum = rand(0.8, 1);
+      targets[i] = t;
+    }
+    for (let i = edgeCount; i < count; i++) targets[i] = innerTarget(m, 0, { neonDust: true });
+    return targets;
+  }
+  function buildSecretTargets(count) {
+    const cv = document.createElement('canvas');
+    cv.width = cv.height = 960;
+    const g = cv.getContext('2d');
+    g.fillStyle = '#fff';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    const family = 'Georgia, "Times New Roman", serif';
+    const drawFit = (text, maxW, size, y) => {
+      let fs = size;
+      g.font = `italic bold ${fs}px ${family}`;
+      while (fs > 30 && g.measureText(text).width > maxW) { fs -= 4; g.font = `italic bold ${fs}px ${family}`; }
+      g.fillText(text, 480, y);
+    };
+    drawFit('Love', 760, 250, 330);
+    drawFit('forever', 800, 205, 620);
+    const data = g.getImageData(0, 0, 960, 960).data;
+    const m = {
+      W: 960, H: 960, data,
+      alphaAt: (x, y) => (x < 0 || y < 0 || x >= 960 || y >= 960) ? 0 : data[(y * 960 + x) * 4 + 3]
+    };
+    const edgePts = scanEdges(m, 4, 5);
+    const edgeTotal = edgePts.length / 2;
+    const targets = new Array(count);
+    const edgeCount = edgeTotal ? Math.floor(count * 0.34) : 0;
+    for (let i = 0; i < edgeCount; i++) {
+      const t = edgeTarget(m, edgePts, 0.12, 0.55, 0.95, 0.015, 0.028);
+      t.lum = rand(0.7, 1);
+      targets[i] = t;
+    }
+    for (let i = edgeCount; i < count; i++) targets[i] = innerTarget(m, 0.12, { secret: true });
+    return targets;
+  }
+  function initHeartParticles() {
+    const small = Math.min(w, h) < 560;
+    const count = small ? 1500 : 2600;
+    heartParticles = [];
+    const anat = buildHeartTargets('anatomical', count);
+    const classic = buildHeartTargets('classic', count);
+    const code = buildCodeTargets(count);
+    const neon = buildNeonTargets(count);
+    for (let i = 0; i < count; i++) {
+      heartParticles.push({
+        targets: { anatomical: anat[i], classic: classic[i], code: code[i], neon: neon[i] },
+        fromU: 0, fromV: 0,
+        morphStart: -1, morphDur: 0.8,
+        swirlAmt: rand(0.35, 1.1),
+        delay: rand(0.3, 1.5),
+        dur: rand(1.4, 2.4),
+        twS: rand(0.5, 1.8), twP: rand(0, TAU),
+        wobS: rand(0.35, 1.3), wobP: rand(0, TAU), wobAmp: rand(0.3, 1.05),
+        glyphChar: CHARS[(Math.random() * CHARS.length) | 0],
+        glyphNext: 0
+      });
+    }
+  }
+
+  function particlePos(p, mode, elapsed, now) {
+    const tgt = p.targets[mode];
+    const u0 = tgt.u, v0 = tgt.v;
+    if (p.morphStart >= 0) {
+      const mp = (now - p.morphStart) / p.morphDur;
+      if (mp < 1) {
+        const m = clamp(mp, 0, 1);
+        const e = m * m * (3 - 2 * m);
+        const r0 = Math.hypot(p.fromU, p.fromV), th0 = Math.atan2(p.fromV, p.fromU);
+        const r1 = Math.hypot(u0, v0), th1 = Math.atan2(v0, u0);
+        let dth = th1 - th0;
+        while (dth > Math.PI) dth -= TAU;
+        while (dth < -Math.PI) dth += TAU;
+        const rr = r0 + (r1 - r0) * e;
+        const arc = Math.sin(Math.PI * e);
+        const th = th0 + dth * e + p.swirlAmt * arc;
+        return { u: Math.cos(th) * rr, v: Math.sin(th) * rr, tgt, reveal: 1 };
+      }
+    }
+    const reveal = smoothstep(p.delay, p.delay + p.dur, elapsed);
+    if (reveal < 1) {
+      const r = Math.hypot(u0, v0), th = Math.atan2(v0, u0);
+      const rr = r * (1 + (1 - reveal) * 1.55);
+      const thh = th + p.swirlAmt * (1 - reveal);
+      return { u: Math.cos(thh) * rr, v: Math.sin(thh) * rr, tgt, reveal };
+    }
+    return { u: u0, v: v0, tgt, reveal: 1 };
+  }
+
+  function drawParticleHeart(elapsed, now, pulse, beatEnv) {
+    if (!heartParticles.length) return;
+    const r = smoothstep(0.25, 1.8, elapsed);
+    if (r <= 0) return;
+    const introScale = 0.84 + 0.16 * easeOutBack(r);
+    const beatAmp = viewMode === 'secret' ? 0.022 : 0.05;
+    const beat = 1 + (beatAmp + 0.032 * boost) * pulse * beatEnv;
+    const frameSize = hs * introScale * beat;
+    const alphaIn = Math.min(1, r * 1.15);
+
+    // аура в цвет темы
+    ctx.globalCompositeOperation = 'lighter';
+    const acc = themeRgbAt(currentTheme, now, 0.55, 20);
+    const auraR = hs * (0.82 + 0.05 * pulse * beatEnv + 0.03 * boost);
+    const aa = (0.2 + 0.13 * pulse * beatEnv + 0.16 * boost) * alphaIn;
+    const aur = ctx.createRadialGradient(cx, cy, 0, cx, cy, auraR);
+    aur.addColorStop(0, `rgba(${acc.r},${acc.g},${acc.b},${aa})`);
+    aur.addColorStop(0.55, `rgba(${acc.r},${acc.g},${acc.b},${aa * 0.34})`);
+    aur.addColorStop(1, `rgba(${acc.r},${acc.g},${acc.b},0)`);
+    ctx.fillStyle = aur;
+    ctx.fillRect(cx - auraR, cy - auraR, auraR * 2, auraR * 2);
+
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const boostA = 1 + 0.45 * pulse * beatEnv + 0.55 * boost;
+    const boostS = 1 + 0.06 * pulse * beatEnv + 0.08 * boost;
+    const wobMul = frameSize / 350;
+    const view = viewMode;
+    const pR = Math.max(78, hs * 0.3);
+    const pR2 = pR * pR;
+    const pointerOn = pointer.active && elapsed > 1.2 && bootDone;
+    const pointerX = pointer.x, pointerY = pointer.y;
+
+    for (const p of heartParticles) {
+      const st = particlePos(p, view, elapsed, now);
+      const rev = st.reveal;
+      if (rev <= 0.001) continue;
+      const tgt = st.tgt;
+      let px = cx + st.u * frameSize + Math.sin(now * p.wobS + p.wobP) * p.wobAmp * wobMul;
+      let py = cy + st.v * frameSize + Math.cos(now * p.wobS * 0.83 + p.wobP * 1.7) * p.wobAmp * wobMul;
+      let hot = 0;
+      if (pointerOn) {
+        const dx = px - pointerX, dy = py - pointerY;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < pR2 && d2 > 0.0001) {
+          const d = Math.sqrt(d2);
+          const f = 1 - d / pR;
+          const force = f * f * 30 * wobMul;
+          px += (dx / d) * force;
+          py += (dy / d) * force;
+          hot = f;
+        }
+      }
+      if (px < -30 || px > w + 30 || py < -30 || py > h + 30) continue;
+      const tw = 0.75 + 0.25 * Math.sin(now * p.twS + p.twP);
+      if (tgt.glyph) {
+        if (now > p.glyphNext) {
+          p.glyphChar = CHARS[(Math.random() * CHARS.length) | 0];
+          p.glyphNext = now + rand(0.08, 0.85);
+        }
+        const a = tgt.alpha * rev * tw * boostA * alphaIn * (1 + hot * 0.7);
+        if (a <= 0.01) continue;
+        const fontPx = Math.round(clamp(tgt.glyphSize * frameSize * boostS, 6, 15));
+        ctx.font = `bold ${fontPx}px Consolas, "Courier New", monospace`;
+        ctx.globalAlpha = Math.min(1, a);
+        ctx.fillStyle = themeCssAt(currentTheme, now, tgt.glyphLum, p.hueSeed);
+        ctx.fillText(p.glyphChar, px, py);
+      } else {
+        const a = tgt.alpha * rev * tw * boostA * alphaIn * (1 + hot * 0.8);
+        if (a <= 0.005) continue;
+        ctx.globalAlpha = Math.min(1, a);
+        const sz = tgt.size * frameSize * boostS * (1 + hot * 0.25);
+        const sp = getThemedSprite(currentTheme, tgt.lum, now, tgt.hueSeed);
+        ctx.drawImage(sp, px - sz / 2, py - sz / 2, sz, sz);
+      }
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  // ─── разметка ───
+  function layout() {
+    w = window.innerWidth;
+    h = window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.round(w * dpr));
+    canvas.height = Math.max(1, Math.round(h * dpr));
+    cx = w / 2;
+    const small = Math.min(w, h) < 560;
+    hs = Math.min(w * (small ? 0.72 : 0.5), h * 0.5, 560);
+    cy = h * 0.43;
+    initRain();
+    initSnow();
+    buildKira();
+    if (kira) {
+      const gTop = Math.round(kira.wordY + kira.wordH + Math.max(6, h * 0.018));
+      greetingEl.style.top = gTop + 'px';
+      const reserved = w <= 720 ? 98 : 62;
+      greetingEl.classList.toggle('hidden', gTop + 34 > h - reserved);
+    }
+  }
+
+  // ─── снежинки ───
+  function initSnow() {
+    const small = Math.min(w, h) < 560;
+    const count = small ? 26 : 42;
+    snow = Array.from({ length: count }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * (h + 20) - 10,
+      r: rand(1.6, 4.0),
+      speed: rand(7, 20),
+      swayAmp: rand(8, 30),
+      swaySpeed: rand(0.25, 0.65),
+      phase: rand(0, TAU),
+      rot: rand(0, TAU),
+      rotSpeed: rand(-0.7, 0.7),
+      alpha: rand(0.28, 0.72),
+      lum: rand(0.6, 0.95),
+      hueSeed: rand(0, 360),
+      flake: Math.random() < 0.72
+    }));
+  }
+  function drawSnow(elapsed, now, dt) {
+    if (!snow.length) return;
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.lineCap = 'round';
+    for (const f of snow) {
+      f.y += f.speed * dt;
+      f.rot += f.rotSpeed * dt;
+      if (f.y > h + 14) { f.y = -14; f.x = Math.random() * w; }
+      const x = f.x + Math.sin(now * f.swaySpeed + f.phase) * f.swayAmp;
+      const y = f.y;
+      const col = themeRgbAt(currentTheme, now, f.lum, f.hueSeed);
+      const tw = 0.72 + 0.28 * Math.sin(now * 1.4 + f.phase);
+      const a = f.alpha * tw;
+      const glow = getThemedSprite(currentTheme, f.lum, now, f.hueSeed);
+      if (f.flake) {
+        const gs = f.r * 5.2;
+        ctx.globalAlpha = Math.min(1, a * 0.42);
+        ctx.drawImage(glow, x - gs / 2, y - gs / 2, gs, gs);
+        ctx.globalAlpha = 1;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(f.rot);
+        ctx.strokeStyle = `rgba(${col.r},${col.g},${col.b},${Math.min(1, a)})`;
+        ctx.lineWidth = Math.max(0.7, f.r * 0.3);
+        ctx.beginPath();
+        for (let k = 0; k < 3; k++) {
+          const ang = k * Math.PI / 3;
+          const dx = Math.cos(ang) * f.r, dy = Math.sin(ang) * f.r;
+          ctx.moveTo(-dx, -dy);
+          ctx.lineTo(dx, dy);
+        }
+        ctx.stroke();
+        ctx.restore();
+      } else {
+        const sz = f.r * 3.2;
+        ctx.globalAlpha = Math.min(1, a * 1.15);
+        ctx.drawImage(glow, x - sz / 2, y - sz / 2, sz, sz);
+        ctx.globalAlpha = 1;
+      }
+    }
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  // ─── аниме-глаза и волосы на фоне (только контур + физика) ───
+  function initAnime() {
+    if (!w || !h || !hs) return;
+    const small = Math.min(w, h) < 560;
+    const d = Math.min(w * (small ? 0.58 : 0.48), hs * 1.32, h * 0.72);
+    const eyeY = cy - hs * 0.03;
+    const a = d * 0.27, b = d * 0.115;
+    const count = small ? 11 : 16;
+    const strands = [];
+    for (let i = 0; i < count; i++) {
+      const t = i / (count - 1);
+      const spread = (t - 0.5) * 2;
+      const rootX = cx + spread * d * 0.78;
+      const rootY = eyeY - d * 0.43 - Math.sin(t * Math.PI) * d * 0.035 - Math.abs(spread) * d * 0.02;
+      let len = d * (0.34 + 0.12 * Math.abs(Math.sin(t * Math.PI * 2.2)) + 0.08 * Math.random());
+      if (Math.abs(Math.abs(spread) - 0.32) < 0.13) len = d * (0.47 + Math.random() * 0.09);
+      if (Math.abs(spread) > 0.86) len = d * (0.5 + Math.random() * 0.1);
+      const N = 6;
+      const seg = len / N;
+      const bias = spread * d * 0.055 + rand(-d * 0.035, d * 0.035);
+      const nodes = [];
+      for (let j = 0; j < N; j++) {
+        const x = rootX + bias * (j / N) * (j / N) + Math.sin(j * 0.8 + t * 9) * d * 0.012;
+        const y = rootY + seg * j;
+        nodes.push({ x, y, px: x, py: y });
+      }
+      strands.push({
+        nodes, seg, rootX, rootY, len, bias,
+        baseW: d * (0.024 + Math.random() * 0.012),
+        phase: Math.random() * TAU,
+        windBias: rand(0.75, 1.25)
+      });
+    }
+    anime = {
+      d, eyeY, a, b, strands,
+      gx: 0, gy: 0, gvx: 0, gvy: 0,
+      blink: 0, blinkPhase: 0, blinking: false,
+      nextBlink: 1.4 + Math.random() * 2.2,
+      lastPx: pointer.x, lastPy: pointer.y
+    };
+  }
+
+  function updateAnime(now, dt) {
+    if (!anime) return;
+    const A = anime;
+    const step = Math.min(dt, 0.033);
+    // физика взгляда: пружина к курсору/пальцу или медленный дрейф
+    let tx, ty;
+    if (pointer.active) {
+      tx = clamp((pointer.x - cx) / (w * 0.35), -1, 1);
+      ty = clamp((pointer.y - A.eyeY) / (h * 0.3), -1, 1);
+    } else {
+      tx = Math.sin(now * 0.35) * 0.5;
+      ty = Math.cos(now * 0.29) * 0.25;
+    }
+    A.gvx += ((tx - A.gx) * 22 - A.gvx * 6.5) * step;
+    A.gvy += ((ty - A.gy) * 22 - A.gvy * 6.5) * step;
+    A.gx = clamp(A.gx + A.gvx * step, -1, 1);
+    A.gy = clamp(A.gy + A.gvy * step, -1, 1);
+    // моргание
+    if (!A.blinking) {
+      A.nextBlink -= step;
+      if (A.nextBlink <= 0) { A.blinking = true; A.blinkPhase = 0; }
+    } else {
+      A.blinkPhase += step;
+      const closeT = 0.07, openT = 0.13;
+      if (A.blinkPhase < closeT) A.blink = A.blinkPhase / closeT;
+      else if (A.blinkPhase < closeT + openT) A.blink = 1 - (A.blinkPhase - closeT) / openT;
+      else {
+        A.blink = 0;
+        A.blinking = false;
+        A.nextBlink = Math.random() < 0.2 ? 0.28 : 2.2 + Math.random() * 3.4;
+      }
+    }
+    // физика волос: verlet-цепочки с ветром, гравитацией и реакцией на курсор
+    const pvx = clamp(pointer.x - A.lastPx, -38, 38);
+    A.lastPx = pointer.x;
+    A.lastPy = pointer.y;
+    const d = A.d;
+    const dt2 = step * step;
+    const grav = d * 4.2 * 0.5;
+    for (const s of A.strands) {
+      const nodes = s.nodes;
+      const wind = d * s.windBias * (
+        Math.sin(now * 0.72 + s.phase) * 0.55 +
+        Math.sin(now * 1.55 + s.phase * 1.7) * 0.2
+      ) + pvx * 14;
+      for (let i = 1; i < nodes.length; i++) {
+        const nd = nodes[i];
+        let ax = wind;
+        let ay = grav;
+        if (pointer.active) {
+          const dx = nd.x - pointer.x, dy = nd.y - pointer.y;
+          const dist2 = dx * dx + dy * dy;
+          const R = Math.max(110, d * 0.36);
+          if (dist2 < R * R && dist2 > 1) {
+            const dist = Math.sqrt(dist2);
+            const f = 1 - dist / R;
+            const push = f * f * d * 8;
+            ax += (dx / dist) * push;
+            ay += (dy / dist) * push;
+          }
+        }
+        const vx = (nd.x - nd.px) * 0.982;
+        const vy = (nd.y - nd.py) * 0.982;
+        nd.px = nd.x;
+        nd.py = nd.y;
+        nd.x += vx + ax * dt2;
+        nd.y += vy + ay * dt2;
+      }
+      const root = nodes[0];
+      root.x = s.rootX; root.y = s.rootY; root.px = s.rootX; root.py = s.rootY;
+      for (let pass = 0; pass < 3; pass++) {
+        for (let i = 1; i < nodes.length; i++) {
+          const p0 = nodes[i - 1], p1 = nodes[i];
+          let dx = p1.x - p0.x, dy = p1.y - p0.y;
+          const dist = Math.hypot(dx, dy) || 0.0001;
+          const diff = (dist - s.seg) / dist;
+          if (i === 1) {
+            p1.x -= dx * diff;
+            p1.y -= dy * diff;
+          } else {
+            p0.x += dx * diff * 0.5;
+            p0.y += dy * diff * 0.5;
+            p1.x -= dx * diff * 0.5;
+            p1.y -= dy * diff * 0.5;
+          }
+        }
+        root.x = s.rootX; root.y = s.rootY;
+      }
+    }
+  }
+
+  function traceAnimeSmooth(pts) {
+    if (!pts || pts.length < 2) return;
+    ctx.moveTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < pts.length - 1; i++) {
+      const xm = (pts[i].x + pts[i + 1].x) / 2;
+      const ym = (pts[i].y + pts[i + 1].y) / 2;
+      ctx.quadraticCurveTo(pts[i].x, pts[i].y, xm, ym);
+    }
+    const last = pts[pts.length - 1];
+    ctx.lineTo(last.x, last.y);
+  }
+
+  function drawAnimeEyes(now) {
+    if (!anime) return;
+    const A = anime;
+    const col = themeRgbAt(currentTheme, now, 0.72, 12);
+    const hiCol = themeRgbAt(currentTheme, now, 1.0, 12);
+    const lineBase = `rgba(${col.r},${col.g},${col.b},`;
+    const lw = Math.max(1, A.d * 0.0034);
+    const a = A.a, b = A.b, bl = A.blink;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    for (const side of [-1, 1]) {
+      const eyeAlpha = 0.4;
+      ctx.save();
+      ctx.translate(cx + side * A.d * 0.5, A.eyeY + Math.sin(now * 0.8) * A.d * 0.004);
+      ctx.scale(-side, 1);
+
+      const yOuter = b * (0.05 + 0.79 * bl);
+      const yInner = b * (0.16 + 0.68 * bl);
+      const topY = (rest) => rest * (1 - bl) + b * 0.86 * bl;
+      const upper = () => {
+        ctx.beginPath();
+        ctx.moveTo(-a * 1.07, yOuter);
+        ctx.bezierCurveTo(-a * 0.93, topY(-b * 0.55), -a * 0.46, topY(-b * 1.12), a * 0.03, topY(-b * 1.08));
+        ctx.bezierCurveTo(a * 0.45, topY(-b * 1.03), a * 0.82, topY(-b * 0.44), a * 1.02, yInner);
+      };
+      const lowerFromInner = () => {
+        ctx.bezierCurveTo(a * 0.78, b * 0.78, a * 0.26, b * 1.03, -a * 0.25, b * 0.95);
+        ctx.bezierCurveTo(-a * 0.65, b * 0.87, -a * 0.93, b * 0.45, -a * 1.07, yOuter);
+      };
+      const eyeShape = () => {
+        upper();
+        lowerFromInner();
+        ctx.closePath();
+      };
+
+      // радужка и зрачок внутри контура глаза
+      ctx.save();
+      eyeShape();
+      ctx.clip();
+      const ix = A.gx * a * 0.18;
+      const iy = A.gy * b * 0.16 + b * 0.05;
+      const ri = b * 0.84;
+      ctx.strokeStyle = lineBase + (eyeAlpha * 0.85) + ')';
+      ctx.lineWidth = lw * 1.4;
+      ctx.beginPath(); ctx.arc(ix, iy, ri, 0, TAU); ctx.stroke();
+      ctx.strokeStyle = lineBase + (eyeAlpha * 0.5) + ')';
+      ctx.lineWidth = lw * 0.9;
+      ctx.beginPath(); ctx.arc(ix, iy, ri * 0.62, 0, TAU); ctx.stroke();
+      ctx.fillStyle = lineBase + (eyeAlpha * 0.28) + ')';
+      ctx.beginPath(); ctx.arc(ix, iy, ri * 0.34, 0, TAU); ctx.fill();
+      ctx.strokeStyle = lineBase + (eyeAlpha * 0.8) + ')';
+      ctx.lineWidth = lw;
+      ctx.beginPath(); ctx.arc(ix, iy, ri * 0.34, 0, TAU); ctx.stroke();
+      ctx.strokeStyle = lineBase + (eyeAlpha * 0.42) + ')';
+      ctx.lineWidth = Math.max(0.8, lw * 0.7);
+      ctx.beginPath();
+      for (let k = 0; k < 14; k++) {
+        const ang = (k / 14) * TAU + 0.11;
+        const r1 = ri * 0.44;
+        const r2 = ri * (0.82 + 0.07 * Math.sin(k * 2.3));
+        ctx.moveTo(ix + Math.cos(ang) * r1, iy + Math.sin(ang) * r1);
+        ctx.lineTo(ix + Math.cos(ang) * r2, iy + Math.sin(ang) * r2);
+      }
+      ctx.stroke();
+      ctx.fillStyle = `rgba(${Math.min(255, hiCol.r + 40)},${Math.min(255, hiCol.g + 40)},${Math.min(255, hiCol.b + 40)},${0.55 + 0.15 * (1 - bl)})`;
+      ctx.beginPath();
+      ctx.arc(ix - ri * 0.32, iy - ri * 0.34, ri * 0.15, 0, TAU);
+      ctx.fill();
+      ctx.fillStyle = lineBase + (eyeAlpha * 0.7) + ')';
+      ctx.beginPath();
+      ctx.arc(ix + ri * 0.36, iy + ri * 0.3, ri * 0.065, 0, TAU);
+      ctx.fill();
+      ctx.restore();
+
+      // верхнее веко и ресницы
+      upper();
+      ctx.strokeStyle = lineBase + '0.52)';
+      ctx.lineWidth = lw * 2.6;
+      ctx.stroke();
+      ctx.strokeStyle = lineBase + '0.48)';
+      ctx.lineWidth = lw * 1.5;
+      ctx.beginPath();
+      ctx.moveTo(-a * 0.98, topY(-b * 0.34) + b * 0.02 * (1 - bl));
+      ctx.quadraticCurveTo(-a * 1.16, topY(-b * 0.44), -a * 1.27, topY(-b * 0.24));
+      ctx.moveTo(-a * 0.86, topY(-b * 0.86));
+      ctx.quadraticCurveTo(-a * 1.04, topY(-b * 0.95), -a * 1.13, topY(-b * 0.78));
+      ctx.stroke();
+
+      // нижнее веко и складка
+      lowerFromInner();
+      ctx.strokeStyle = lineBase + '0.32)';
+      ctx.lineWidth = lw * 1.1;
+      ctx.stroke();
+      ctx.strokeStyle = lineBase + '0.22)';
+      ctx.lineWidth = lw * 0.9;
+      ctx.beginPath();
+      ctx.moveTo(-a * 0.72, topY(-b * 0.8) - b * 0.16);
+      ctx.quadraticCurveTo(0, topY(-b * 1.42) - b * 0.12, a * 0.68, topY(-b * 0.82) - b * 0.08);
+      ctx.stroke();
+
+      // бровь
+      ctx.strokeStyle = lineBase + '0.42)';
+      ctx.lineWidth = lw * 2.2;
+      ctx.beginPath();
+      ctx.moveTo(-a * 0.98, -b * 1.95 + bl * b * 0.12);
+      ctx.quadraticCurveTo(-a * 0.05, -b * 2.12 + bl * b * 0.12, a * 0.95, -b * 1.72 + bl * b * 0.12);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // волосы: контурные пряди с физикой
+    const hairCol = themeRgbAt(currentTheme, now, 0.64, 70);
+    const hairStyle = `rgba(${hairCol.r},${hairCol.g},${hairCol.b},0.28)`;
+    ctx.strokeStyle = hairStyle;
+    ctx.lineWidth = lw;
+    const roots = A.strands.map(s => ({ x: s.rootX, y: s.rootY }));
+    ctx.beginPath();
+    traceAnimeSmooth(roots);
+    ctx.stroke();
+    const topPts = roots.map((p, i) => ({
+      x: p.x,
+      y: p.y - A.d * (0.025 + 0.02 * Math.sin((i / Math.max(1, roots.length - 1)) * Math.PI))
+    }));
+    ctx.globalAlpha = 0.6;
+    ctx.beginPath();
+    traceAnimeSmooth(topPts);
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+    for (const s of A.strands) {
+      const nodes = s.nodes;
+      const n = nodes.length - 1;
+      const left = [], right = [];
+      for (let i = 0; i <= n; i++) {
+        const prev = nodes[Math.max(0, i - 1)];
+        const next = nodes[Math.min(n, i + 1)];
+        let tx = next.x - prev.x, ty = next.y - prev.y;
+        const tl = Math.hypot(tx, ty) || 1;
+        tx /= tl; ty /= tl;
+        const nx = -ty, ny = tx;
+        const taper = Math.pow(1 - i / n, 0.72);
+        const w = s.baseW * (0.35 + 0.65 * taper) * (i === n ? 0.05 : 1);
+        left.push({ x: nodes[i].x + nx * w, y: nodes[i].y + ny * w });
+        right.push({ x: nodes[i].x - nx * w, y: nodes[i].y - ny * w });
+      }
+      ctx.beginPath();
+      traceAnimeSmooth(left);
+      ctx.stroke();
+      ctx.beginPath();
+      traceAnimeSmooth(right);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // ─── аниме-глаза: тонкий светящийся контур в стиле подписи, без волос ───
+  function initAnime2() {
+    if (!w || !h || !hs) return;
+    const small = Math.min(w, h) < 560;
+    const d = Math.min(w * (small ? 0.56 : 0.5), hs * 1.36, h * 0.72);
+    const eyeY = cy - hs * 0.25;
+    const a = d * 0.275, b = d * 0.092;
+    anime = {
+      d, eyeY, a, b,
+      gx: 0, gy: 0, gvx: 0, gvy: 0,
+      blink: 0, blinkPhase: 0, blinking: false,
+      nextBlink: 2.2 + Math.random() * 3.2
+    };
+  }
+
+  function updateAnime2(now, dt) {
+    if (!anime) return;
+    const A = anime;
+    const step = Math.min(dt, 0.033);
+    // спокойный взгляд: мягкая пружина к курсору/пальцу или медленный дрейф
+    let tx, ty;
+    if (pointer.active) {
+      tx = clamp((pointer.x - cx) / (w * 0.42), -0.8, 0.8);
+      ty = clamp((pointer.y - A.eyeY) / (h * 0.36), -0.55, 0.55);
+    } else {
+      tx = Math.sin(now * 0.24) * 0.28;
+      ty = Math.cos(now * 0.2) * 0.12;
+    }
+    A.gvx += ((tx - A.gx) * 13 - A.gvx * 6.2) * step;
+    A.gvy += ((ty - A.gy) * 13 - A.gvy * 6.2) * step;
+    A.gx = clamp(A.gx + A.gvx * step, -0.9, 0.9);
+    A.gy = clamp(A.gy + A.gvy * step, -0.7, 0.7);
+    // редкое спокойное моргание
+    if (!A.blinking) {
+      A.nextBlink -= step;
+      if (A.nextBlink <= 0) { A.blinking = true; A.blinkPhase = 0; }
+    } else {
+      A.blinkPhase += step;
+      const closeT = 0.085, openT = 0.17;
+      if (A.blinkPhase < closeT) A.blink = A.blinkPhase / closeT;
+      else if (A.blinkPhase < closeT + openT) A.blink = 1 - (A.blinkPhase - closeT) / openT;
+      else {
+        A.blink = 0;
+        A.blinking = false;
+        A.nextBlink = Math.random() < 0.14 ? 0.32 : 3.2 + Math.random() * 3.8;
+      }
+    }
+  }
+
+  function drawAnimeEyes2(now, pulse, beatEnv) {
+    if (!anime) return;
+    const A = anime;
+    const a = A.a, b = A.b, bl = A.blink;
+    const lw = Math.max(1, A.d * 0.0028);
+    const col = themeRgbAt(currentTheme, now, 0.78, 0);
+    const hiCol = themeRgbAt(currentTheme, now, 1.0, 0);
+    const rgb = `${col.r},${col.g},${col.b}`;
+    // мягкое «дыхание» яркости в такт сердцу — как у подписи by Korvin
+    const glowPulse = clamp(0.8 + 0.16 * pulse * beatEnv + 0.07 * Math.sin(now * 1.7 + 1.0), 0.66, 1.0);
+
+    const strokeGlow = (pathFn, width, alpha) => {
+      pathFn();
+      ctx.strokeStyle = `rgba(${rgb},${(alpha * 0.055 * glowPulse).toFixed(3)})`;
+      ctx.lineWidth = width * 6.2;
+      ctx.stroke();
+      pathFn();
+      ctx.strokeStyle = `rgba(${rgb},${(alpha * 0.16 * glowPulse).toFixed(3)})`;
+      ctx.lineWidth = width * 2.9;
+      ctx.stroke();
+      pathFn();
+      ctx.strokeStyle = `rgba(${rgb},${(alpha * glowPulse).toFixed(3)})`;
+      ctx.lineWidth = width;
+      ctx.stroke();
+    };
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    for (const side of [-1, 1]) {
+      ctx.save();
+      ctx.translate(cx + side * A.d * 0.5, A.eyeY + Math.sin(now * 0.55) * A.d * 0.0022);
+      ctx.scale(-side, 1);
+
+      const yOuter = b * (0.03 + 0.64 * bl);
+      const yInner = b * (0.2 + 0.5 * bl);
+      const topY = (rest) => rest * (1 - bl) + b * 0.7 * bl;
+      const upperLid = () => {
+        ctx.beginPath();
+        ctx.moveTo(-a * 1.08, yOuter);
+        ctx.bezierCurveTo(-a * 0.84, topY(-b * 0.72), -a * 0.36, topY(-b * 0.9), a * 0.05, topY(-b * 0.84));
+        ctx.bezierCurveTo(a * 0.42, topY(-b * 0.8), a * 0.84, topY(-b * 0.36), a * 1.02, yInner);
+      };
+      const lowerAppend = () => {
+        ctx.bezierCurveTo(a * 0.68, b * 0.62, a * 0.2, b * 0.78, -a * 0.28, b * 0.72);
+        ctx.bezierCurveTo(-a * 0.68, b * 0.62, -a * 0.94, b * 0.3, -a * 1.08, yOuter);
+      };
+      const eyeShape = () => {
+        upperLid();
+        lowerAppend();
+        ctx.closePath();
+      };
+      const lowerOnly = () => {
+        ctx.beginPath();
+        ctx.moveTo(a * 1.02, yInner);
+        lowerAppend();
+      };
+
+      // радужка внутри контура глаза
+      ctx.save();
+      eyeShape();
+      ctx.clip();
+      const ix = A.gx * a * 0.14;
+      const iy = A.gy * b * 0.12 + b * 0.05;
+      const ri = b * 0.82;
+      strokeGlow(() => { ctx.beginPath(); ctx.arc(ix, iy, ri, 0, TAU); }, lw * 1.0, 0.78);
+      strokeGlow(() => { ctx.beginPath(); ctx.arc(ix, iy, ri * 0.6, 0, TAU); }, lw * 0.7, 0.5);
+      strokeGlow(() => { ctx.beginPath(); ctx.arc(ix, iy, ri * 0.3, 0, TAU); }, lw * 0.9, 0.72);
+      ctx.fillStyle = `rgba(${rgb},${(0.16 * glowPulse).toFixed(3)})`;
+      ctx.beginPath(); ctx.arc(ix, iy, ri * 0.3, 0, TAU); ctx.fill();
+      strokeGlow(() => {
+        ctx.beginPath();
+        for (let k = 0; k < 12; k++) {
+          const ang = (k / 12) * TAU + 0.17;
+          const r1 = ri * 0.46;
+          const r2 = ri * (0.8 + 0.06 * Math.sin(k * 2.1));
+          ctx.moveTo(ix + Math.cos(ang) * r1, iy + Math.sin(ang) * r1);
+          ctx.lineTo(ix + Math.cos(ang) * r2, iy + Math.sin(ang) * r2);
+        }
+      }, lw * 0.55, 0.38);
+      ctx.fillStyle = `rgba(${Math.min(255, hiCol.r + 55)},${Math.min(255, hiCol.g + 55)},${Math.min(255, hiCol.b + 55)},${(0.78 + 0.12 * (1 - bl)).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(ix - ri * 0.34, iy - ri * 0.36, ri * 0.12, 0, TAU);
+      ctx.fill();
+      ctx.fillStyle = `rgba(${rgb},${(0.65 * glowPulse).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(ix + ri * 0.36, iy + ri * 0.3, ri * 0.055, 0, TAU);
+      ctx.fill();
+      ctx.restore();
+
+      // верхнее веко — тонкий чёткий контур с острым внешним уголком
+      strokeGlow(() => {
+        upperLid();
+        ctx.moveTo(-a * 1.08, yOuter);
+        ctx.lineTo(-a * 1.17, yOuter - b * 0.07 * (1 - bl));
+      }, lw * 1.25, 0.92);
+
+      // нижнее веко — тоньше и спокойнее
+      strokeGlow(lowerOnly, lw * 0.8, 0.62);
+
+      // лёгкая складка века
+      strokeGlow(() => {
+        ctx.beginPath();
+        ctx.moveTo(-a * 0.62, topY(-b * 0.68) - b * 0.1);
+        ctx.quadraticCurveTo(0.02 * a, topY(-b * 1.12) - b * 0.08, a * 0.62, topY(-b * 0.66) - b * 0.05);
+      }, lw * 0.6, 0.32);
+
+      // прямая мужская бровь — низко и спокойно
+      const browDrop = bl * b * 0.06;
+      strokeGlow(() => {
+        ctx.beginPath();
+        ctx.moveTo(-a * 0.98, -b * 1.62 + browDrop);
+        ctx.quadraticCurveTo(-a * 0.06, -b * 1.74 + browDrop, a * 0.94, -b * 1.44 + browDrop);
+      }, lw * 1.5, 0.8);
+
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  // ─── рендер ───
+  function render(elapsed, now, dt) {
+    const beatEnv = smoothstep(1.35, 2.35, elapsed);
+    const pulse = heartbeat(elapsed - 1.05);
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, w, h);
+
+    // дымка в цвет темы
+    ctx.globalCompositeOperation = 'lighter';
+    const accA = themeRgbAt(currentTheme, now, 0.42, 10);
+    const auraR = Math.max(w, h) * 0.56;
+    const aura = ctx.createRadialGradient(cx, cy, 0, cx, cy, auraR);
+    aura.addColorStop(0, `rgba(${accA.r},${accA.g},${accA.b},${0.2 + 0.05 * pulse * beatEnv})`);
+    aura.addColorStop(0.5, `rgba(${accA.r},${accA.g},${accA.b},0.08)`);
+    aura.addColorStop(1, `rgba(${accA.r},${accA.g},${accA.b},0)`);
+    ctx.fillStyle = aura;
+    ctx.fillRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'source-over';
+
+    drawRain(dt, now);
+
+    drawOrbit(false, elapsed, now, pulse, beatEnv);
+    drawRings(false, elapsed, now, pulse, beatEnv);
+    drawParticleHeart(elapsed, now, pulse, beatEnv);
+    drawOrbit(true, elapsed, now, pulse, beatEnv);
+    drawRings(true, elapsed, now, pulse, beatEnv);
+    drawSparks(dt, now);
+    drawKira(elapsed, now, pulse, beatEnv);
+    drawSnow(elapsed, now, dt);
+
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  function frame(ms) {
+    const now = ms / 1000;
+    if (!bootDone) {
+      lastNow = now;
+      requestAnimationFrame(frame);
+      return;
+    }
+    const dt = Math.min(0.05, Math.max(0, now - lastNow));
+    lastNow = now;
+    const elapsed = Math.max(0, now - startTime);
+    boost *= Math.exp(-dt * 2.2);
+    if (boost < 0.002) boost = 0;
+
+    if (secret.active && now > secret.holdUntil) {
+      secret.active = false;
+      switchView(heartMode, 1.6, 2.2);
+    }
+    if (currentTheme === 'rainbow' && now - lastCssThemeUpdate > 0.1) {
+      lastCssThemeUpdate = now;
+      updateCssTheme(now);
+    }
+    const beatEnv = smoothstep(1.35, 2.35, elapsed);
+    updateHeartSound(elapsed, beatEnv);
+    render(elapsed, now, dt);
+    requestAnimationFrame(frame);
+  }
+
+  // ─── переключение вида/сердца ───
+  function switchView(newMode, durMin, durMax) {
+    if (newMode === viewMode) return;
+    const now = performance.now() / 1000;
+    const elapsed = Math.max(0, now - startTime);
+    const prev = viewMode;
+    if (!heartParticles.length) { viewMode = newMode; return; }
+    for (const p of heartParticles) {
+      const st = particlePos(p, prev, elapsed, now);
+      p.fromU = st.u;
+      p.fromV = st.v;
+      p.morphStart = now;
+      p.morphDur = rand(durMin, durMax);
+      p.swirlAmt = rand(0.35, 1.1) * (Math.random() < 0.5 ? -1 : 1);
+    }
+    viewMode = newMode;
+  }
+  function setMode(mode) {
+    if (!heartParticles.length || mode === heartMode) return;
+    heartMode = mode;
+    heart = getHeart(mode);
+    modeBtns.forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+    if (!secret.active) switchView(mode, 1.1, 1.7);
+    boost = Math.min(2, boost + 0.7);
+    spawnSparks();
+  }
+  function cycleMode() {
+    const order = ['anatomical', 'classic', 'code', 'neon'];
+    const i = order.indexOf(heartMode);
+    setMode(order[(i + 1) % order.length]);
+  }
+
+  // ─── секретное послание ───
+  function ensureSecretTargets() {
+    if (secret.targetsReady || !heartParticles.length) return;
+    const arr = buildSecretTargets(heartParticles.length);
+    for (let i = 0; i < heartParticles.length; i++) heartParticles[i].targets.secret = arr[i];
+    secret.targetsReady = true;
+  }
+  function triggerSecret(now) {
+    if (!bootDone || secret.active || !heartParticles.length) return;
+    ensureSecretTargets();
+    secret.active = true;
+    switchView('secret', 2.2, 3.0);
+    secret.holdUntil = now + 8.2;
+    boost = Math.min(2, boost + 1.2);
+    spawnSparks();
+  }
+
+  // ─── цветовые темы ───
+  function updateCssTheme(now) {
+    const c = themeRgbAt(currentTheme, now, 0.78, 0);
+    const hi = themeRgbAt(currentTheme, now, 1.0, 0);
+    document.documentElement.style.setProperty('--acc-rgb', `${c.r}, ${c.g}, ${c.b}`);
+    document.documentElement.style.setProperty('--acc-hi', `rgb(${hi.r}, ${hi.g}, ${hi.b})`);
+  }
+  function setTheme(key) {
+    if (!THEMES[key] || key === currentTheme) return;
+    currentTheme = key;
+    swatches.forEach(b => b.classList.toggle('active', b.dataset.theme === key));
+    if (paletteBtn) paletteBtn.dataset.theme = key;
+    const now = performance.now() / 1000;
+    lastCssThemeUpdate = now;
+    updateCssTheme(now);
+    boost = Math.min(2, boost + 0.5);
+    spawnSparks();
+  }
+
+  // ─── звук ───
+  let audioCtx = null, masterGain = null, audioOn = false, audioStarted = false;
+  let bgmTimer = null, bgmAudio = null, bgmTried = false, bgmGain = null, bgmStep = 0, bgmNext = 0;
+  function makeAudio() {
+    if (audioCtx) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try {
+      audioCtx = new AC();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0.0001;
+      masterGain.connect(audioCtx.destination);
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 420;
+      filter.Q.value = 0.6;
+      const padGain = audioCtx.createGain();
+      padGain.gain.value = 0.045;
+      padGain.connect(filter);
+      filter.connect(masterGain);
+      const lfo = audioCtx.createOscillator();
+      lfo.frequency.value = 0.07;
+      const lfoGain = audioCtx.createGain();
+      lfoGain.gain.value = 0.012;
+      lfo.connect(lfoGain);
+      lfoGain.connect(padGain.gain);
+      lfo.start();
+      const freqs = [55, 82.41, 110, 164.81];
+      for (const f of freqs) {
+        const o = audioCtx.createOscillator();
+        o.type = 'triangle';
+        o.frequency.value = f;
+        const g = audioCtx.createGain();
+        g.gain.value = f < 80 ? 0.5 : 0.26;
+        o.connect(g);
+        g.connect(padGain);
+        o.start();
+      }
+    } catch (err) {
+      audioCtx = null;
+    }
+  }
+  function playSoftNote(freq, when, dur, vol) {
+    if (!audioCtx || !bgmGain) return;
+    const o = audioCtx.createOscillator();
+    const o2 = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    const g2 = audioCtx.createGain();
+    const f = audioCtx.createBiquadFilter();
+    f.type = 'lowpass';
+    f.frequency.value = 1350;
+    o.type = 'triangle';
+    o.frequency.value = freq;
+    o2.type = 'sine';
+    o2.frequency.value = freq * 2.005;
+    g2.gain.value = 0.16;
+    o.connect(g);
+    o2.connect(g2);
+    g2.connect(g);
+    g.connect(f);
+    f.connect(bgmGain);
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.exponentialRampToValueAtTime(vol, when + 0.05);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+    o.start(when);
+    o2.start(when);
+    o.stop(when + dur + 0.05);
+    o2.stop(when + dur + 0.05);
+  }
+  function startBgmLoop() {
+    if (!audioCtx || bgmTimer || bgmAudio) return;
+    if (!bgmGain) {
+      bgmGain = audioCtx.createGain();
+      bgmGain.gain.value = 0.8;
+      bgmGain.connect(masterGain);
+    }
+    const chords = [[57, 60, 64, 67], [53, 57, 60, 64], [60, 64, 67, 71], [55, 59, 62, 66]];
+    const pattern = [0, 1, 2, 3, 2, 1, 2, 1];
+    const stepDur = 0.34;
+    bgmNext = audioCtx.currentTime + 0.08;
+    bgmTimer = setInterval(() => {
+      if (!audioCtx) return;
+      if (audioCtx.state !== 'running' || !audioOn) {
+        bgmNext = audioCtx.currentTime + 0.08;
+        return;
+      }
+      while (bgmNext < audioCtx.currentTime + 0.25) {
+        const chord = chords[Math.floor(bgmStep / 8) % chords.length];
+        const idx = pattern[bgmStep % 8];
+        const midi = chord[idx] + (bgmStep % 16 >= 8 ? 12 : 0);
+        playSoftNote(440 * Math.pow(2, (midi - 69) / 12), bgmNext, 0.72, 0.044);
+        if (bgmStep % 8 === 0) {
+          playSoftNote(440 * Math.pow(2, (chord[0] - 12 - 69) / 12), bgmNext, 1.8, 0.048);
+        }
+        bgmNext += stepDur;
+        bgmStep++;
+      }
+    }, 110);
+  }
+  function tryLocalMinus() {
+    if (bgmTried) return;
+    bgmTried = true;
+    let a;
+    try { a = new Audio('kris-mas-klab-minus.mp3'); } catch (err) { return; }
+    a.loop = true;
+    a.preload = 'auto';
+    a.volume = 0.14;
+    let ok = false;
+    a.addEventListener('canplaythrough', () => {
+      if (ok) return;
+      ok = true;
+      bgmAudio = a;
+      if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+      a.play().catch(() => {});
+    }, { once: true });
+    a.addEventListener('error', () => { if (!ok) bgmAudio = null; }, { once: true });
+    try { a.load(); } catch (err) {}
+  }
+  function enableAudio() {
+    makeAudio();
+    if (!audioCtx) return;
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    audioStarted = true;
+    audioOn = true;
+    if (masterGain) masterGain.gain.setTargetAtTime(0.5, audioCtx.currentTime, 0.4);
+    soundBtn.classList.remove('off');
+    soundBtn.setAttribute('aria-pressed', 'true');
+    startBgmLoop();
+    tryLocalMinus();
+    if (bgmAudio) { try { bgmAudio.play(); } catch (err) {} }
+  }
+  function disableAudio() {
+    audioOn = false;
+    if (masterGain && audioCtx) masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.15);
+    if (bgmAudio) { try { bgmAudio.pause(); } catch (err) {} }
+    soundBtn.classList.add('off');
+    soundBtn.setAttribute('aria-pressed', 'false');
+  }
+  function toggleAudio() {
+    if (!audioCtx || !audioStarted) enableAudio();
+    else if (audioOn) disableAudio();
+    else enableAudio();
+  }
+  function playThump(strength) {
+    if (!audioCtx || !audioOn) return;
+    const t = audioCtx.currentTime;
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    const lp = audioCtx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.value = 180;
+    o.type = 'sine';
+    o.frequency.setValueAtTime(62, t);
+    o.frequency.exponentialRampToValueAtTime(34, t + 0.16);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.14 * strength, t + 0.016);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
+    o.connect(lp);
+    lp.connect(g);
+    g.connect(masterGain);
+    o.start(t);
+    o.stop(t + 0.32);
+  }
+  function playChime(up) {
+    if (!audioCtx || !audioOn) return;
+    const t = audioCtx.currentTime;
+    const notes = up ? [523.25, 659.25, 783.99, 1046.5] : [783.99, 587.33];
+    notes.forEach((f, i) => {
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = 'sine';
+      o.frequency.value = f;
+      const st = t + i * 0.09;
+      g.gain.setValueAtTime(0.0001, st);
+      g.gain.exponentialRampToValueAtTime(0.085, st + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, st + 0.65);
+      o.connect(g);
+      g.connect(masterGain);
+      o.start(st);
+      o.stop(st + 0.7);
+    });
+  }
+  function updateHeartSound(elapsed, beatEnv) {
+    if (!audioOn || !audioCtx) { lastBeatPhase = -1; return; }
+    const tt = elapsed - 1.05;
+    const period = 1.06;
+    const phase = (((tt % period) + period) % period) / period;
+    if (beatEnv > 0.5 && lastBeatPhase >= 0) {
+      if (lastBeatPhase < 0.10 && phase >= 0.10) playThump(1.0);
+      if (lastBeatPhase < 0.28 && phase >= 0.28) playThump(0.62);
+    }
+    lastBeatPhase = phase;
+  }
+
+  // ─── дата и счётчик дней ───
+  function computeTogether() {
+    const nowD = new Date();
+    const today = new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate());
+    const anchor = (m) => new Date(START_DATE.getFullYear(), START_DATE.getMonth() + m, START_DATE.getDate());
+    let months = (today.getFullYear() - START_DATE.getFullYear()) * 12 + (today.getMonth() - START_DATE.getMonth());
+    while (months > 0 && anchor(months) > today) months--;
+    if (months < 0) months = 0;
+    let days = Math.floor((today - anchor(months)) / 86400000);
+    if (days < 0) days = 0;
+    const totalDays = Math.max(0, Math.floor((today - START_DATE) / 86400000));
+    return { months, days, totalDays };
+  }
+  function scrambleText(el, finalText, dur) {
+    const set = CHARS + 'АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЭЮЯ';
+    const t0 = performance.now();
+    const timer = setInterval(() => {
+      const p = clamp((performance.now() - t0) / dur, 0, 1);
+      const shown = Math.floor(finalText.length * p);
+      let out = '';
+      for (let i = 0; i < finalText.length; i++) {
+        const ch = finalText[i];
+        if (i < shown || ch === ' ') out += ch;
+        else out += set[(Math.random() * set.length) | 0];
+      }
+      el.textContent = out;
+      if (p >= 1) {
+        el.textContent = finalText;
+        clearInterval(timer);
+      }
+    }, 45);
+  }
+  function buildMetaReveal() {
+    const info = computeTogether();
+    const rows = [
+      { k: 'start', v: '15.09.26' },
+      { k: 'вместе', v: `${info.months} ${plural(info.months, 'месяц', 'месяца', 'месяцев')} ${info.days} ${plural(info.days, 'день', 'дня', 'дней')}` },
+      { k: 'дней', v: `${info.totalDays} ${plural(info.totalDays, 'день', 'дня', 'дней')}` }
+    ];
+    metaEl.innerHTML = '';
+    rows.forEach((row, idx) => {
+      const div = document.createElement('div');
+      const k = document.createElement('span');
+      k.className = 'dim';
+      k.textContent = '> ' + row.k + ': ';
+      const v = document.createElement('span');
+      v.textContent = '';
+      div.appendChild(k);
+      div.appendChild(v);
+      metaEl.appendChild(div);
+      setTimeout(() => scrambleText(v, row.v, 900), 420 + idx * 430);
+    });
+  }
+
+  // ─── вступительная заставка ───
+  const bootTimeouts = [];
+  let bootBarTimer = null;
+  function bootLine(text, hot) {
+    const d = document.createElement('div');
+    d.className = 'ln' + (hot ? ' hot' : '');
+    d.textContent = text;
+    bootLinesEl.appendChild(d);
+  }
+  function finishBoot() {
+    if (bootDone) return;
+    bootDone = true;
+    bootTimeouts.forEach(clearTimeout);
+    bootTimeouts.length = 0;
+    if (bootBarTimer) { clearInterval(bootBarTimer); bootBarTimer = null; }
+    bootBarEl.style.width = '100%';
+    bootEl.classList.add('hide');
+    document.body.classList.add('live');
+    startTime = performance.now() / 1000;
+    lastNow = startTime;
+    greetingEl.innerHTML = '';
+    greetingEl.classList.remove('show');
+    buildMetaReveal();
+    scheduleGreetings();
+  }
+  const GREETINGS = ['Новый год будет ещё лучше', 'С новым годом!)'];
+  function showGreetingCode(text) {
+    greetingEl.innerHTML = '';
+    const sym = CHARS + 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ';
+    const spans = [];
+    for (const ch of text) {
+      const sp = document.createElement('span');
+      sp.textContent = ch === ' ' ? ' ' : sym[(Math.random() * sym.length) | 0];
+      greetingEl.appendChild(sp);
+      spans.push({ el: sp, ch });
+    }
+    greetingEl.classList.add('show');
+    const t0 = performance.now();
+    const dur = 1200;
+    const iv = setInterval(() => {
+      const p = clamp((performance.now() - t0) / dur, 0, 1);
+      for (let i = 0; i < spans.length; i++) {
+        const o = spans[i];
+        if (o.ch === ' ') continue;
+        const done = p >= 0.35 + (i / spans.length) * 0.65;
+        o.el.textContent = done ? o.ch : sym[(Math.random() * sym.length) | 0];
+      }
+      if (p >= 1) {
+        for (const o of spans) o.el.textContent = o.ch;
+        clearInterval(iv);
+      }
+    }, 50);
+  }
+  function scheduleGreetings() {
+    setTimeout(() => showGreetingCode(GREETINGS[0]), 3050);
+    setTimeout(() => {
+      greetingEl.style.transition = 'opacity .5s ease, transform .5s ease';
+      greetingEl.classList.remove('show');
+      setTimeout(() => showGreetingCode(GREETINGS[1]), 540);
+    }, 5650);
+  }
+  function runBoot() {
+    bootDone = false;
+    bootLinesEl.innerHTML = '';
+    bootBarEl.style.width = '0%';
+    const count = heartParticles.length;
+    const lines = [
+      [220, '> boot // heart.exe', false],
+      [640, `> сборка частиц … ${count} / ${count}  [ok]`, false],
+      [1100, '> пульс: синхронизирован', false],
+      [1540, '> kira.decrypt … ok', false],
+      [1980, '> память: 15.09.26 — найдено', false],
+      [2420, '> снегопад запущен · С Новым годом!', true],
+      [2860, '> готово ♥', true]
+    ];
+    for (const [t, text, hot] of lines) {
+      bootTimeouts.push(setTimeout(() => bootLine(text, hot), t));
+    }
+    let tick = 0;
+    bootBarTimer = setInterval(() => {
+      tick++;
+      bootBarEl.style.width = Math.min(95, tick * 4) + '%';
+    }, 110);
+    bootTimeouts.push(setTimeout(finishBoot, 3350));
+  }
+
+  // ─── полноэкранный режим ───
+  function toggleFullscreen() {
+    const d = document;
+    const el = d.documentElement;
+    if (!d.fullscreenElement && !d.webkitFullscreenElement) {
+      const req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (req) { try { const p = req.call(el); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+    } else {
+      const ex = d.exitFullscreen || d.webkitExitFullscreen;
+      if (ex) { try { const p = ex.call(d); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+    }
+  }
+
+  // ─── элементы интерфейса ───
+  modeBtns.forEach(btn => {
+    btn.addEventListener('click', () => setMode(btn.dataset.mode));
+  });
+  swatches.forEach(sw => {
+    sw.addEventListener('click', () => {
+      setTheme(sw.dataset.theme);
+      palettePop.classList.remove('open');
+      paletteBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+  paletteBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = !palettePop.classList.contains('open');
+    palettePop.classList.toggle('open', open);
+    paletteBtn.setAttribute('aria-expanded', String(open));
+  });
+  window.addEventListener('pointerdown', (e) => {
+    if (!palettePop.classList.contains('open')) return;
+    const t = e.target;
+    if (t && t.closest && (t.closest('#palettePop') || t.closest('#paletteBtn'))) return;
+    palettePop.classList.remove('open');
+    paletteBtn.setAttribute('aria-expanded', 'false');
+  }, true);
+  soundBtn.addEventListener('click', () => toggleAudio());
+  fsBtn.addEventListener('click', () => toggleFullscreen());
+
+  // ─── события сцены ───
+  window.addEventListener('pointerdown', (e) => {
+    const t = e.target;
+    const inDock = t && t.closest && t.closest('#dock');
+    const isSound = t && t.closest && t.closest('#soundBtn');
+    if (!bootDone) {
+      if (!inDock) { enableAudio(); finishBoot(); }
+      return;
+    }
+    if (inDock) {
+      if (!isSound && !audioStarted) enableAudio();
+      return;
+    }
+    if (!audioStarted) enableAudio();
+    pointer.x = e.clientX;
+    pointer.y = e.clientY;
+    pointer.active = true;
+    boost = Math.min(2, boost + 1);
+    spawnSparks();
+    const now = performance.now() / 1000;
+    const inHeart = Math.hypot(e.clientX - cx, e.clientY - cy) < hs * 0.47;
+    if (inHeart) {
+      clickTimes = clickTimes.filter(t0 => now - t0 < 1.5);
+      clickTimes.push(now);
+      if (clickTimes.length >= 3) {
+        clickTimes = [];
+        triggerSecret(now);
+      }
+    }
+  });
+  window.addEventListener('pointermove', (e) => {
+    pointer.x = e.clientX;
+    pointer.y = e.clientY;
+    pointer.active = true;
+    if (!bootDone) return;
+    const now = performance.now() / 1000;
+    if (now - pointer.lastTrail > 0.03) {
+      pointer.lastTrail = now;
+      spawnTrailSpark(e.clientX, e.clientY);
+      spawnTrailSpark(e.clientX, e.clientY);
+    }
+  });
+  window.addEventListener('pointerup', (e) => {
+    if (e.pointerType !== 'mouse') pointer.active = false;
+  });
+  window.addEventListener('pointercancel', () => { pointer.active = false; });
+  window.addEventListener('blur', () => { pointer.active = false; });
+  document.documentElement.addEventListener('mouseleave', () => { pointer.active = false; });
+
+  window.addEventListener('keydown', (e) => {
+    if (!bootDone) {
+      enableAudio();
+      finishBoot();
+      return;
+    }
+    if (e.code === 'Space' || e.code === 'Enter') {
+      e.preventDefault();
+      boost = Math.min(2, boost + 1);
+      spawnSparks();
+    } else if (e.code === 'KeyH') {
+      cycleMode();
+    } else if (e.code === 'Digit1') setMode('anatomical');
+    else if (e.code === 'Digit2') setMode('classic');
+    else if (e.code === 'Digit3') setMode('code');
+    else if (e.code === 'Digit4') setMode('neon');
+    else if (e.code === 'KeyL' || e.code === 'KeyK') triggerSecret(performance.now() / 1000);
+    else if (e.code === 'KeyM') toggleAudio();
+    else if (e.code === 'KeyF') toggleFullscreen();
+    else if (e.code === 'KeyC') {
+      const open = !palettePop.classList.contains('open');
+      palettePop.classList.toggle('open', open);
+      paletteBtn.setAttribute('aria-expanded', String(open));
+    } else if (e.code === 'Escape') {
+      palettePop.classList.remove('open');
+      paletteBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  let resizeTimer = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(layout, 160);
+  });
+
+  // ─── старт ───
+  w = window.innerWidth;
+  h = window.innerHeight;
+  initRing();
+  getHeart('anatomical');
+  getHeart('classic');
+  heart = getHeart('anatomical');
+  initHeartParticles();
+  layout();
+  updateCssTheme(0);
+  runBoot();
+  requestAnimationFrame(frame);
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
