@@ -340,18 +340,29 @@
   const galR = () => Math.min(W * (Math.min(W, H) < 560 ? .58 : .56), H * .50, 470);
   function makeGalaxy(now) {
     const small = Math.min(W, H) < 560;
-    const N = small ? 1100 : 1750;
-    const parts = [];
+    const N = small ? 1200 : 1900;
+    const parts = [], clouds = [];
     for (let i = 0; i < N; i++) {
       const core = Math.random() < .12;
       const arm = (Math.random() * 3) | 0;
       const rn = core ? Math.pow(Math.random(), .82) * .18 : .07 + .93 * Math.pow(Math.random(), .55);
+      const wide = Math.random() < .45 ? rand(-.34, .34) : rand(-.13, .13);
       const a0 = core
         ? Math.random() * TAU
-        : arm * TAU / 3 + rn * 8.7 + rand(-.095, .095) * (1 - rn * .25);
-      parts.push({ rn, a0, glyph: Math.random() < (core ? .22 : .64), ch: rch(), size: rand(.007, .017), ci: (Math.random() * 5) | 0, tw: rand(0, TAU), twS: rand(.7, 2.2), speed: rand(.97, 1.03), yOff: rand(-.045, .045) });
+        : arm * TAU / 3 + rn * 8.5 + wide * (1 - rn * .2);
+      parts.push({ rn, a0, glyph: Math.random() < (core ? .22 : .66), ch: rch(), size: rand(.007, .017), ci: (Math.random() * 5) | 0, tw: rand(0, TAU), twS: rand(.7, 2.2), speed: rand(.97, 1.03), yOff: rand(-.065, .065) });
     }
-    galaxyState = { parts, start: now };
+    const nc = small ? 46 : 76;
+    for (let i = 0; i < nc; i++) {
+      const arm = (Math.random() * 3) | 0;
+      const rn = .12 + .86 * Math.pow(Math.random(), .62);
+      clouds.push({
+        rn, a0: arm * TAU / 3 + rn * 8.5 + rand(-.42, .42),
+        size: rand(.09, .215), alpha: rand(.07, .17), ci: (Math.random() * 4) | 0,
+        tw: rand(0, TAU), twS: rand(.35, 1.1)
+      });
+    }
+    galaxyState = { parts, clouds, start: now };
     spawnBurst(CX, CY, 74, true);
   }
   function bez(p0, p1, p2, p3, t) {
@@ -362,13 +373,26 @@
     const p = heartState ? easeIO(clamp((now - heartState.start) / 2.4, 0, 1)) : 0;
     return CY + H * .20 * p;
   }
-  function drawBlackHole(x, y, Rg, now, alpha) {
-    if (alpha <= .015) return;
-    const r = Math.max(15, Rg * .11);
+  function drawBlackHole(x, y, Rg, now, alpha, grow = 1) {
+    const gp = clamp(grow, 0, 1);
+    if (alpha <= .015 || gp <= .015) return;
+    const r = Math.max(2, Rg * .11 * (1 - Math.pow(1 - gp, 3)));
     const tilt = -.18;
     ctx.save();
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'lighter';
+    if (gp < .85) {
+      const bp = 1 - gp / .85;
+      const br = Rg * (.05 + .24 * bp);
+      const fl = ctx.createRadialGradient(x, y, 0, x, y, br * 1.9);
+      fl.addColorStop(0, `rgba(255,225,195,${.5 * bp * alpha})`);
+      fl.addColorStop(.4, `rgba(255,105,75,${.24 * bp * alpha})`);
+      fl.addColorStop(1, 'rgba(255,60,50,0)');
+      ctx.fillStyle = fl; ctx.fillRect(x - br * 1.9, y - br * 1.9, br * 3.8, br * 3.8);
+      ctx.beginPath(); ctx.arc(x, y, br, 0, TAU);
+      ctx.strokeStyle = `rgba(255,214,178,${.55 * bp * alpha})`;
+      ctx.lineWidth = 2 + 3 * bp; ctx.stroke();
+    }
     const hg = ctx.createRadialGradient(x, y, r * .5, x, y, r * 3.8);
     hg.addColorStop(0, `rgba(255,196,146,${.42 * alpha})`);
     hg.addColorStop(.26, `rgba(255,92,70,${.3 * alpha})`);
@@ -433,6 +457,14 @@
       ctx.beginPath(); ctx.ellipse(gcx, gcy, Rg * (.25 + p * 1.3), Rg * (.12 + p * .55), 0, 0, TAU); ctx.stroke();
       ctx.globalAlpha = 1;
     }
+    for (const c of G.clouds) {
+      const ang = c.a0 + rot * .96 + (1 - form) * 2.6;
+      const rad = Rg * c.rn * form;
+      const lx = Math.cos(ang) * rad, ly = Math.sin(ang) * rad * sq;
+      const x = gcx + lx * ct - ly * st, y = gcy + lx * st + ly * ct;
+      const tw = .72 + .28 * Math.sin(now * c.twS + c.tw);
+      dot(x, y, Math.max(8, Rg * c.size * (.55 + .45 * form)), c.alpha * alpha * form * tw, c.ci);
+    }
     for (const p of G.parts) {
       const spin = rot * p.speed;
       const ang = p.a0 + spin + (1 - form) * 2.6;
@@ -445,7 +477,8 @@
       if (p.glyph) glyph(p.ch, x, y, clamp(Rg * .029 + p.size * 190, 7, 12), a, p.ci);
       else dot(x, y, clamp(Rg * .012 * (p.size * 85 + .42), .65, 3.3) * (.7 + .55 * depth), a, p.ci);
     }
-    drawBlackHole(gcx, gcy, Rg, now, form * alpha);
+    const bhGrow = easeOut(clamp((age - .5) / 2.6, 0, 1));
+    drawBlackHole(gcx, gcy, Rg, now, form * alpha, bhGrow);
   }
 
   // ─── звезда из кода ───

@@ -1125,7 +1125,12 @@
   let objectMode = 'hearts';
   let galaxy3D = null;
   let galaxyRot = { yaw: 0.35, pitch: 1.02 };
-  let galaxyDrag = { active: false, x: 0, y: 0 };
+  let galaxyDrag = { active: false, id: null, x: 0, y: 0 };
+  let galaxyBornAt = 0;
+  let objectTrans = null;
+  let starTapTimes = [];
+  let starTapFlash = 0;
+  const OBJECT_TRANS_DUR = 1.55;
   let heart = null;
   let rings = [];
   let sparks = [];
@@ -1896,17 +1901,18 @@
   function initGalaxy3D() {
     if (galaxy3D) return;
     const small = Math.min(w, h) < 560;
-    const count = small ? 900 : 1500;
-    const parts = [];
+    const count = small ? 1250 : 1950;
+    const parts = [], clouds = [];
     for (let i = 0; i < count; i++) {
       const core = Math.random() < 0.13;
       const arm = (Math.random() * 3) | 0;
-      const rn = core ? Math.pow(Math.random(), 0.8) * 0.16 : 0.06 + 0.94 * Math.pow(Math.random(), 0.56);
-      const angle = core ? Math.random() * TAU : arm * TAU / 3 + rn * 8.8 + rand(-0.085, 0.085) * (1 - rn * 0.25);
-      const y = core ? rand(-0.06, 0.06) : rand(-0.045, 0.045) * (1 - rn * 0.55);
+      const rn = core ? Math.pow(Math.random(), 0.8) * 0.16 : 0.06 + 0.94 * Math.pow(Math.random(), 0.55);
+      const wide = Math.random() < 0.5 ? rand(-0.36, 0.36) : rand(-0.14, 0.14);
+      const angle = core ? Math.random() * TAU : arm * TAU / 3 + rn * 8.6 + wide * (1 - rn * 0.18);
+      const y = core ? rand(-0.09, 0.09) : rand(-0.11, 0.11) * (1 - Math.abs(rn - 0.45) * 0.55);
       parts.push({
         r: rn, angle, y,
-        glyph: Math.random() < (core ? 0.22 : 0.68),
+        glyph: Math.random() < (core ? 0.22 : 0.66),
         ch: CHARS[(Math.random() * CHARS.length) | 0],
         chNext: 0,
         size: rand(0.55, 1.05),
@@ -1915,42 +1921,76 @@
         twS: rand(0.7, 2.4), twP: rand(0, TAU)
       });
     }
-    galaxy3D = { parts };
+    const nc = small ? 56 : 96;
+    for (let i = 0; i < nc; i++) {
+      const arm = (Math.random() * 3) | 0;
+      const rn = 0.1 + 0.88 * Math.pow(Math.random(), 0.62);
+      clouds.push({
+        r: rn,
+        angle: arm * TAU / 3 + rn * 8.6 + rand(-0.46, 0.46),
+        y: rand(-0.17, 0.17),
+        size: rand(0.16, 0.34),
+        lum: rand(0.25, 0.55),
+        hueSeed: rand(0, 360),
+        alpha: rand(0.035, 0.085),
+        twS: rand(0.3, 1.0), twP: rand(0, TAU)
+      });
+    }
+    galaxy3D = { parts, clouds };
   }
-
+  function projectGalaxyPoint(x0, y0, z0, cosY, sinY, cosP, sinP, focal) {
+    const x1 = x0 * cosY - z0 * sinY;
+    const z1 = x0 * sinY + z0 * cosY;
+    const y2 = y0 * cosP - z1 * sinP;
+    const z2 = y0 * sinP + z1 * cosP;
+    const sc = focal / (focal - z2);
+    return { x: cx + x1 * sc, y: cy - y2 * sc, sc, z: z2 };
+  }
+  function galaxyBasis() {
+    const yaw = galaxyRot.yaw, pitch = galaxyRot.pitch;
+    const small = Math.min(w, h) < 560;
+    const R = Math.min(w * (small ? 0.5 : 0.43), h * 0.44, 400);
+    return {
+      R,
+      cosY: Math.cos(yaw), sinY: Math.sin(yaw),
+      cosP: Math.cos(pitch), sinP: Math.sin(pitch),
+      focal: R * 3.3
+    };
+  }
   function drawGalaxy3D(elapsed, now, dt) {
     initGalaxy3D();
-    if (!galaxyDrag.active) galaxyRot.yaw -= dt * 0.22;
-    const small = Math.min(w, h) < 560;
-    const R = Math.min(w * (small ? 0.46 : 0.4), h * 0.42, 360);
-    const yaw = galaxyRot.yaw, pitch = galaxyRot.pitch;
-    const cyG = cy;
-    const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
-    const cosP = Math.cos(pitch), sinP = Math.sin(pitch);
-    const focal = R * 3.2;
+    if (!galaxyDrag.active) galaxyRot.yaw -= dt * 0.17;
+    const G = galaxyBasis();
+    const R = G.R, cyG = cy, focal = G.focal;
+    const birthP = smoothstep(0, 1, clamp((now - galaxyBornAt) / 2.4, 0, 1));
     ctx.globalCompositeOperation = 'lighter';
     const acc = themeRgbAt(currentTheme, now, 0.55, 20);
-    const auraR = R * 1.25;
+    const auraR = R * 1.35;
     const aur = ctx.createRadialGradient(cx, cyG, 0, cx, cyG, auraR);
-    aur.addColorStop(0, `rgba(${acc.r},${acc.g},${acc.b},0.22)`);
-    aur.addColorStop(0.45, `rgba(${acc.r},${acc.g},${acc.b},0.09)`);
+    aur.addColorStop(0, `rgba(${acc.r},${acc.g},${acc.b},0.24)`);
+    aur.addColorStop(0.48, `rgba(${acc.r},${acc.g},${acc.b},0.1)`);
     aur.addColorStop(1, `rgba(${acc.r},${acc.g},${acc.b},0)`);
     ctx.fillStyle = aur; ctx.fillRect(cx - auraR, cyG - auraR, auraR * 2, auraR * 2);
+
+    // туманность: объёмные газовые облака вдоль рукавов
+    for (let i = 0; i < galaxy3D.clouds.length; i++) {
+      const c = galaxy3D.clouds[i];
+      const r = c.r * R;
+      const pr = projectGalaxyPoint(Math.cos(c.angle) * r, c.y * R, Math.sin(c.angle) * r, G.cosY, G.sinY, G.cosP, G.sinP, focal);
+      const tw = 0.72 + 0.28 * Math.sin(now * c.twS + c.twP);
+      const sizePx = c.size * R * pr.sc * 2.7;
+      ctx.globalAlpha = clamp(c.alpha * tw * (0.75 + 0.25 * birthP), 0, 1);
+      const sp = getThemedSprite(currentTheme, c.lum, now, c.hueSeed);
+      ctx.drawImage(sp, pr.x - sizePx / 2, pr.y - sizePx / 2, sizePx, sizePx);
+    }
 
     const parts = galaxy3D.parts;
     for (let i = 0; i < parts.length; i++) {
       const p = parts[i];
       const r = p.r * R;
-      const x0 = Math.cos(p.angle) * r, z0 = Math.sin(p.angle) * r, y0 = p.y * R;
-      const x1 = x0 * cosY - z0 * sinY;
-      const z1 = x0 * sinY + z0 * cosY;
-      const y2 = y0 * cosP - z1 * sinP;
-      const z2 = y0 * sinP + z1 * cosP;
-      const sc = focal / (focal - z2);
-      const sx = cx + x1 * sc;
-      const sy = cyG - y2 * sc;
-      if (sx < -30 || sx > w + 30 || sy < -30 || sy > h + 30) continue;
-      const depth = clamp(0.5 + 0.5 * (z2 / R), 0, 1);
+      const pr = projectGalaxyPoint(Math.cos(p.angle) * r, p.y * R, Math.sin(p.angle) * r, G.cosY, G.sinY, G.cosP, G.sinP, focal);
+      if (pr.x < -30 || pr.x > w + 30 || pr.y < -30 || pr.y > h + 30) continue;
+      const depth = clamp(0.5 + 0.5 * (pr.z / R), 0, 1);
       const tw = 0.72 + 0.28 * Math.sin(now * p.twS + p.twP);
       const alpha = (0.22 + 0.78 * depth) * tw;
       if (p.glyph) {
@@ -1960,45 +2000,62 @@
         ctx.font = `bold ${px}px Consolas, "Courier New", monospace`;
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillStyle = themeCssAt(currentTheme, now, p.lum, p.hueSeed);
-        ctx.fillText(p.ch, sx, sy);
+        ctx.fillText(p.ch, pr.x, pr.y);
       } else {
         const sz = clamp(R * 0.024 * p.size * (0.6 + 0.7 * depth), 1.6, 8);
         ctx.globalAlpha = clamp(alpha, 0, 1);
         const sp = getThemedSprite(currentTheme, p.lum, now, p.hueSeed);
-        ctx.drawImage(sp, sx - sz / 2, sy - sz / 2, sz, sz);
+        ctx.drawImage(sp, pr.x - sz / 2, pr.y - sz / 2, sz, sz);
       }
     }
     ctx.globalAlpha = 1;
 
-    // чёрная дыра в центре
-    const hi = themeRgbAt(currentTheme, now, 0.97, 10);
-    const ac = themeRgbAt(currentTheme, now, 0.6, 10);
-    const bhR = Math.max(9, R * 0.068);
-    ctx.globalCompositeOperation = 'lighter';
-    const hg = ctx.createRadialGradient(cx, cyG, bhR * 0.4, cx, cyG, bhR * 4.6);
-    hg.addColorStop(0, `rgba(${hi.r},${hi.g},${hi.b},0.5)`);
-    hg.addColorStop(0.32, `rgba(${ac.r},${ac.g},${ac.b},0.25)`);
-    hg.addColorStop(1, `rgba(${ac.r},${ac.g},${ac.b},0)`);
-    ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(cx, cyG, bhR * 4.6, 0, TAU); ctx.fill();
-    const discSq = Math.max(0.12, Math.abs(Math.cos(pitch)));
-    const discTilt = Math.sin(yaw) * 0.12;
-    for (let k = 0; k < 3; k++) {
-      const dx = R * (0.23 - k * 0.045), dy = dx * discSq;
-      ctx.beginPath(); ctx.ellipse(cx, cyG, dx, dy, discTilt, 0, TAU);
-      ctx.strokeStyle = `rgba(${hi.r},${hi.g},${hi.b},${0.3 - k * 0.07})`;
-      ctx.lineWidth = Math.max(1.2, bhR * (0.26 - k * 0.05));
-      ctx.shadowColor = `rgba(${hi.r},${hi.g},${hi.b},0.8)`; ctx.shadowBlur = 14;
-      ctx.stroke();
+    // рождение чёрной дыры
+    if (birthP > 0.01) {
+      const hi = themeRgbAt(currentTheme, now, 0.97, 10);
+      const ac = themeRgbAt(currentTheme, now, 0.6, 10);
+      const grow = 1 - Math.pow(1 - birthP, 3);
+      const bhR = Math.max(2, R * 0.072 * grow);
+      ctx.globalCompositeOperation = 'lighter';
+      if (birthP < 0.8) {
+        const fp = birthP / 0.8;
+        const br = R * (0.03 + 0.26 * (1 - Math.pow(1 - fp, 2)));
+        const fg = ctx.createRadialGradient(cx, cyG, 0, cx, cyG, br * 1.7);
+        fg.addColorStop(0, `rgba(${hi.r},${hi.g},${hi.b},${0.45 * (1 - fp)})`);
+        fg.addColorStop(1, `rgba(${ac.r},${ac.g},${ac.b},0)`);
+        ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(cx, cyG, br * 1.7, 0, TAU); ctx.fill();
+        ctx.beginPath(); ctx.arc(cx, cyG, br, 0, TAU);
+        ctx.strokeStyle = `rgba(${hi.r},${hi.g},${hi.b},${0.65 * (1 - fp)})`;
+        ctx.lineWidth = 2 + 4 * (1 - fp);
+        ctx.shadowColor = `rgba(${hi.r},${hi.g},${hi.b},0.8)`; ctx.shadowBlur = 14; ctx.stroke(); ctx.shadowBlur = 0;
+      }
+      const hg = ctx.createRadialGradient(cx, cyG, bhR * 0.4, cx, cyG, bhR * 4.6);
+      hg.addColorStop(0, `rgba(${hi.r},${hi.g},${hi.b},0.5)`);
+      hg.addColorStop(0.32, `rgba(${ac.r},${ac.g},${ac.b},0.25)`);
+      hg.addColorStop(1, `rgba(${ac.r},${ac.g},${ac.b},0)`);
+      ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(cx, cyG, bhR * 4.6, 0, TAU); ctx.fill();
+      const discSq = Math.max(0.12, Math.abs(G.cosP));
+      const discTilt = G.sinY * 0.12;
+      for (let k = 0; k < 3; k++) {
+        const dx = R * (0.24 - k * 0.045) * grow, dy = dx * discSq;
+        ctx.beginPath(); ctx.ellipse(cx, cyG, dx, dy, discTilt, 0, TAU);
+        ctx.strokeStyle = `rgba(${hi.r},${hi.g},${hi.b},${0.3 - k * 0.07})`;
+        ctx.lineWidth = Math.max(1.2, bhR * (0.26 - k * 0.05));
+        ctx.shadowColor = `rgba(${hi.r},${hi.g},${hi.b},0.8)`; ctx.shadowBlur = 14;
+        ctx.stroke();
+      }
+      ctx.shadowBlur = 0;
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#000';
+      ctx.beginPath(); ctx.arc(cx, cyG, bhR * 1.08, 0, TAU); ctx.fill();
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.beginPath(); ctx.arc(cx, cyG, bhR * 1.16, 0, TAU);
+      ctx.strokeStyle = `rgba(${hi.r},${hi.g},${hi.b},0.95)`;
+      ctx.lineWidth = Math.max(1.3, bhR * 0.11);
+      ctx.shadowColor = `rgba(${hi.r},${hi.g},${hi.b},0.95)`; ctx.shadowBlur = 16; ctx.stroke(); ctx.shadowBlur = 0;
     }
-    ctx.shadowBlur = 0;
-    ctx.globalCompositeOperation = 'source-over';
-    ctx.fillStyle = '#000';
-    ctx.beginPath(); ctx.arc(cx, cyG, bhR * 1.08, 0, TAU); ctx.fill();
-    ctx.globalCompositeOperation = 'lighter';
-    ctx.beginPath(); ctx.arc(cx, cyG, bhR * 1.16, 0, TAU);
-    ctx.strokeStyle = `rgba(${hi.r},${hi.g},${hi.b},0.95)`;
-    ctx.lineWidth = Math.max(1.3, bhR * 0.11);
-    ctx.shadowColor = `rgba(${hi.r},${hi.g},${hi.b},0.95)`; ctx.shadowBlur = 16; ctx.stroke(); ctx.shadowBlur = 0;
+    ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'source-over';
   }
 
@@ -2073,7 +2130,121 @@
     st.addColorStop(0.5, `rgba(${hi.r},${hi.g},${hi.b},0.35)`);
     st.addColorStop(1, `rgba(${acc.r},${acc.g},${acc.b},0)`);
     ctx.fillStyle = st; ctx.fillRect(x - R * 1.8, y - Math.max(1, R * 0.018), R * 3.6, Math.max(2, R * 0.036));
+    const tapAge = now - starTapFlash;
+    if (tapAge >= 0 && tapAge < 0.55) {
+      const tp = tapAge / 0.55;
+      ctx.globalAlpha = (1 - tp) * 0.55;
+      ctx.strokeStyle = themeCssAt(currentTheme, now, 0.9, 15);
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(x, y, R * (1.05 + tp * 0.55), 0, TAU); ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
     ctx.restore();
+  }
+
+  // ─── пересборка частиц между сердцем, звездой и галактикой ───
+  function starRadiusPx() {
+    const small = Math.min(w, h) < 560;
+    return Math.min(w * (small ? 0.28 : 0.2), h * 0.24, 190);
+  }
+  function sampleHeartScreen(n, now) {
+    const pts = [];
+    if (!heartParticles.length) return pts;
+    const elapsed = Math.max(0, now - startTime);
+    for (let i = 0; i < n; i++) {
+      const p = heartParticles[(Math.random() * heartParticles.length) | 0];
+      const st = particlePos(p, heartMode, elapsed, now);
+      pts.push({ x: cx + st.u * hs, y: cy + st.v * hs });
+    }
+    return pts;
+  }
+  function sampleStarScreen(n) {
+    const R = starRadiusPx();
+    const pts = [];
+    for (let i = 0; i < n; i++) {
+      const th = Math.random() * TAU;
+      const lobe = Math.pow(Math.abs(Math.cos(2 * th)), 1.7);
+      const edge = 0.18 + 0.9 * lobe;
+      const rr = Math.random() < 0.55 ? R * (0.74 + 0.3 * Math.random()) * edge : R * 0.6 * Math.sqrt(Math.random());
+      pts.push({ x: cx + Math.cos(th) * rr, y: cy + Math.sin(th) * rr });
+    }
+    return pts;
+  }
+  function sampleGalaxyScreen(n, now) {
+    initGalaxy3D();
+    const G = galaxyBasis();
+    const parts = galaxy3D.parts;
+    const pts = [];
+    for (let i = 0; i < n; i++) {
+      const p = parts[(Math.random() * parts.length) | 0];
+      const r = p.r * G.R;
+      const pr = projectGalaxyPoint(Math.cos(p.angle) * r, p.y * G.R, Math.sin(p.angle) * r, G.cosY, G.sinY, G.cosP, G.sinP, G.focal);
+      pts.push({ x: pr.x, y: pr.y });
+    }
+    return pts;
+  }
+  function sampleObjectScreen(obj, n, now) {
+    if (obj === 'hearts') return sampleHeartScreen(n, now);
+    if (obj === 'star') return sampleStarScreen(n);
+    return sampleGalaxyScreen(n, now);
+  }
+  function startObjectTransition(from, to, now) {
+    const small = Math.min(w, h) < 560;
+    const n = small ? 360 : 620;
+    const A = sampleObjectScreen(from, n, now);
+    const B = sampleObjectScreen(to, n, now);
+    if (!A.length || !B.length) { objectTrans = null; return; }
+    const parts = [];
+    for (let i = 0; i < n; i++) {
+      parts.push({
+        x0: A[i].x, y0: A[i].y, x1: B[i].x, y1: B[i].y,
+        swirl: rand(-1.2, 1.2) * (Math.random() < 0.88 ? 1 : 0.35),
+        delay: rand(0, 0.2),
+        glyph: Math.random() < 0.55,
+        ch: CHARS[(Math.random() * CHARS.length) | 0],
+        size: rand(0.6, 1.1),
+        lum: rand(0.45, 1),
+        hueSeed: rand(0, 360),
+        twS: rand(1.2, 3.2), twP: rand(0, TAU)
+      });
+    }
+    objectTrans = { start: now, dur: OBJECT_TRANS_DUR, from, to, parts };
+  }
+  function drawObjectTransition(now) {
+    const st = objectTrans; if (!st) return;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (let i = 0; i < st.parts.length; i++) {
+      const q = st.parts[i];
+      const local = clamp((now - st.start - q.delay) / (st.dur * 0.82), 0, 1);
+      if (local <= 0.002) continue;
+      const e = local * local * (3 - 2 * local);
+      const x0 = q.x0 - cx, y0 = q.y0 - cy, x1 = q.x1 - cx, y1 = q.y1 - cy;
+      const r0 = Math.hypot(x0, y0), a0 = Math.atan2(y0, x0);
+      const r1 = Math.hypot(x1, y1), a1 = Math.atan2(y1, x1);
+      let da = a1 - a0;
+      while (da > Math.PI) da -= TAU;
+      while (da < -Math.PI) da += TAU;
+      const rr = r0 + (r1 - r0) * e;
+      const aa = a0 + da * e + q.swirl * Math.sin(Math.PI * e);
+      const x = cx + Math.cos(aa) * rr, y = cy + Math.sin(aa) * rr;
+      const alpha = smoothstep(0, 0.08, local) * (1 - smoothstep(0.82, 1, local));
+      const tw = 0.75 + 0.25 * Math.sin(now * q.twS + q.twP);
+      if (q.glyph) {
+        const px = Math.round(clamp(10 * q.size * (0.8 + 0.4 * Math.sin(Math.PI * e)), 7, 13));
+        ctx.globalAlpha = clamp(alpha * tw, 0, 1);
+        ctx.font = `bold ${px}px Consolas, "Courier New", monospace`;
+        ctx.fillStyle = themeCssAt(currentTheme, now, q.lum, q.hueSeed);
+        ctx.fillText(q.ch, x, y);
+      } else {
+        const sz = 12 * q.size * (0.7 + 0.6 * Math.sin(Math.PI * e));
+        ctx.globalAlpha = clamp(alpha * tw, 0, 1);
+        ctx.drawImage(getThemedSprite(currentTheme, q.lum, now, q.hueSeed), x - sz / 2, y - sz / 2, sz, sz);
+      }
+    }
+    ctx.restore();
+    if (now - st.start >= st.dur) objectTrans = null;
   }
 
   // ─── разметка ───
@@ -2659,7 +2830,9 @@
 
     drawRain(dt, now);
 
-    if (objectMode === 'hearts') {
+    if (objectTrans) {
+      drawObjectTransition(now);
+    } else if (objectMode === 'hearts') {
       drawOrbit(false, elapsed, now, pulse, beatEnv);
       drawRings(false, elapsed, now, pulse, beatEnv);
       drawParticleHeart(elapsed, now, pulse, beatEnv);
@@ -2739,11 +2912,18 @@
   }
   function setObject(obj) {
     if (obj === objectMode) return;
+    const now = performance.now() / 1000;
+    const prev = objectMode;
+    if (secret.active) { secret.active = false; switchView(heartMode, 0.8, 1.2); }
+    if (obj === 'galaxy') initGalaxy3D();
+    startObjectTransition(prev, obj, now);
     objectMode = obj;
     objectBtns.forEach(b => b.classList.toggle('active', b.dataset.object === obj));
     if (heartModesRow) heartModesRow.classList.toggle('hidden', obj !== 'hearts');
-    if (obj === 'galaxy') initGalaxy3D();
-    if (secret.active) { secret.active = false; switchView(heartMode, 1.2, 1.8); }
+    if (obj === 'galaxy') galaxyBornAt = now + OBJECT_TRANS_DUR;
+    starTapTimes = [];
+    galaxyDrag.active = false;
+    galaxyDrag.id = null;
     canvas.style.cursor = obj === 'galaxy' ? 'grab' : '';
     boost = Math.min(2, boost + 0.6);
     spawnSparks();
@@ -3183,15 +3363,32 @@
     pointer.active = true;
     boost = Math.min(2, boost + 1);
     spawnSparks();
+    const now = performance.now() / 1000;
     if (objectMode === 'galaxy') {
+      if (objectTrans) return;
       galaxyDrag.active = true;
+      galaxyDrag.id = e.pointerId;
       galaxyDrag.x = e.clientX;
       galaxyDrag.y = e.clientY;
+      try { if (e.target && e.target.setPointerCapture) e.target.setPointerCapture(e.pointerId); } catch (err) {}
       canvas.style.cursor = 'grabbing';
       return;
     }
-    if (objectMode !== 'hearts') return;
-    const now = performance.now() / 1000;
+    if (objectMode === 'star') {
+      if (objectTrans) return;
+      const R = starRadiusPx();
+      if (Math.hypot(e.clientX - cx, e.clientY - cy) <= Math.max(120, R * 1.6)) {
+        starTapTimes = starTapTimes.filter(t0 => now - t0 < 2.2);
+        starTapTimes.push(now);
+        starTapFlash = now;
+        if (starTapTimes.length >= 3) {
+          starTapTimes = [];
+          setObject('hearts');
+        }
+      }
+      return;
+    }
+    if (objectMode !== 'hearts' || objectTrans) return;
     const inHeart = Math.hypot(e.clientX - cx, e.clientY - cy) < hs * 0.47;
     if (inHeart) {
       clickTimes = clickTimes.filter(t0 => now - t0 < 1.5);
@@ -3207,12 +3404,14 @@
     pointer.y = e.clientY;
     pointer.active = true;
     if (!bootDone || storyActive) return;
-    if (objectMode === 'galaxy' && galaxyDrag.active) {
+    if (objectMode === 'galaxy' && galaxyDrag.active && (galaxyDrag.id === null || galaxyDrag.id === e.pointerId)) {
+      if (objectTrans) return;
       const dx = e.clientX - galaxyDrag.x, dy = e.clientY - galaxyDrag.y;
       galaxyDrag.x = e.clientX;
       galaxyDrag.y = e.clientY;
-      galaxyRot.yaw -= dx * 0.0085;
-      galaxyRot.pitch = clamp(galaxyRot.pitch - dy * 0.006, 0.14, 1.46);
+      galaxyRot.yaw -= dx * 0.0075;
+      galaxyRot.pitch = clamp(galaxyRot.pitch - dy * 0.0055, 0.22, 1.38);
+      if (e.cancelable) e.preventDefault();
       return;
     }
     const now = performance.now() / 1000;
@@ -3222,17 +3421,22 @@
       spawnTrailSpark(e.clientX, e.clientY);
     }
   });
+  function endGalaxyDrag(e) {
+    if (!galaxyDrag.active) return;
+    if (e && galaxyDrag.id !== null && e.pointerId !== undefined && e.pointerId !== galaxyDrag.id) return;
+    galaxyDrag.active = false;
+    galaxyDrag.id = null;
+    canvas.style.cursor = objectMode === 'galaxy' ? 'grab' : '';
+  }
   window.addEventListener('pointerup', (e) => {
     if (e.pointerType !== 'mouse') pointer.active = false;
-    galaxyDrag.active = false;
-    canvas.style.cursor = objectMode === 'galaxy' ? 'grab' : '';
+    endGalaxyDrag(e);
   });
-  window.addEventListener('pointercancel', () => {
-    pointer.active = false; galaxyDrag.active = false;
-    canvas.style.cursor = objectMode === 'galaxy' ? 'grab' : '';
+  window.addEventListener('pointercancel', (e) => {
+    pointer.active = false; endGalaxyDrag(e);
   });
-  window.addEventListener('blur', () => { pointer.active = false; galaxyDrag.active = false; });
-  document.documentElement.addEventListener('mouseleave', () => { pointer.active = false; galaxyDrag.active = false; });
+  window.addEventListener('blur', () => { pointer.active = false; galaxyDrag.active = false; galaxyDrag.id = null; });
+  document.documentElement.addEventListener('mouseleave', () => { pointer.active = false; galaxyDrag.active = false; galaxyDrag.id = null; });
 
   window.addEventListener('keydown', (e) => {
     if (!bootDone) {
